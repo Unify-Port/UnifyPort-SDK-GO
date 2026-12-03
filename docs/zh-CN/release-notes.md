@@ -2,6 +2,14 @@
 
 [English](../release-notes.md) | [简体中文](release-notes.md)
 
+## 0.3.0（待发布）
+
+本版新增 WhatsApp 协议号本人资料更新 `UpdateAccountProfile` 和 WhatsApp 会话删除 `DeleteConversation`。资料更新返回 HTTP 207 时须逐项检查结果。删除请求受理后，通过设备回调确认结果。写入结果未知时请先核对。
+
+托管授权会话新增可选 HTTPS `redirect_url`，旧调用仍可省略请求体。TikTok 支持 Cookie 会话导入，私聊历史从会话的 `history_cursor` 开始，传入 `before.cursor`，续页使用 `next_cursor`。WhatsApp 历史仍使用原生消息锚点。本版同时支持 WhatsApp 群邀请卡片和语音播放回执。
+
+Webhook 类型新增引用消息、全员提及、PIX 支付卡、TikTok 作品分享和联系人局部更新。缺省字段保留旧值，明确的空字符串按字段约定清空。已有 Facebook 回调类型继续可用。
+
 ## 0.2.0 — 已准备，未发布
 
 准备日期为 2026-11-03，不是发布日期。此 1.0 之前的 minor 版本包含相对 `0.1.0` 的响应/类型不兼容变化，升级前请阅读[迁移指南](migration.md)。

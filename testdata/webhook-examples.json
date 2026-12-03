@@ -355,6 +355,107 @@
     }
   },
   {
+    "name": "contactUpdated/nicknameChanged",
+    "schema": "ContactUpdatedWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "contact": {
+          "conversation_id": "100000000000002@lid",
+          "id": "100000000000002@lid",
+          "push_name": "Example nickname"
+        },
+        "event": {
+          "changed_fields": [
+            "push_name"
+          ],
+          "kind": "contact_updated",
+          "source": "push_name"
+        }
+      },
+      "id": "evt_example_194",
+      "occurred_at": "2026-11-06T03:00:00Z",
+      "provider": "whatsapp",
+      "type": "contact.updated"
+    }
+  },
+  {
+    "name": "contactUpdated/avatarChanged",
+    "schema": "ContactUpdatedWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "contact": {
+          "avatar_url": "https://assets.example.com/contact-avatar.jpg",
+          "id": "100000000000002@lid"
+        },
+        "event": {
+          "changed_fields": [
+            "avatar_url"
+          ],
+          "kind": "contact_updated",
+          "source": "avatar_change"
+        }
+      },
+      "id": "evt_example_195",
+      "occurred_at": "2026-11-06T03:05:00Z",
+      "provider": "whatsapp",
+      "type": "contact.updated"
+    }
+  },
+  {
+    "name": "contactUpdated/noteChanged",
+    "schema": "ContactUpdatedWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "contact": {
+          "conversation_id": "100000000000002@lid",
+          "id": "100000000000002@lid",
+          "note": "Follow up tomorrow"
+        },
+        "event": {
+          "changed_at": "2026-11-06T03:06:00.123Z",
+          "changed_fields": [
+            "note"
+          ],
+          "kind": "contact_updated",
+          "source": "note"
+        }
+      },
+      "id": "evt_example_196",
+      "occurred_at": "2026-11-06T03:06:00.123Z",
+      "provider": "whatsapp",
+      "type": "contact.updated"
+    }
+  },
+  {
+    "name": "contactUpdated/noteCleared",
+    "schema": "ContactUpdatedWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "contact": {
+          "conversation_id": "100000000000002@lid",
+          "id": "100000000000002@lid",
+          "note": ""
+        },
+        "event": {
+          "changed_at": "2026-11-06T03:06:01.123Z",
+          "changed_fields": [
+            "note"
+          ],
+          "kind": "contact_updated",
+          "source": "note"
+        }
+      },
+      "id": "evt_example_197",
+      "occurred_at": "2026-11-06T03:06:01.123Z",
+      "provider": "whatsapp",
+      "type": "contact.updated"
+    }
+  },
+  {
     "name": "conversationDisappearingMessagesUpdated/enabled",
     "schema": "ConversationDisappearingMessagesUpdatedWebhookEvent",
     "body": {
@@ -1739,6 +1840,52 @@
     }
   },
   {
+    "name": "conversationHistory/pixPaymentInfo",
+    "schema": "ConversationHistoryWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "conversation": {
+          "id": "100000000001@lid",
+          "type": "user"
+        },
+        "messages": [
+          {
+            "direction": "inbound",
+            "id": "MSG_EXAMPLE_02",
+            "payment": {
+              "currency": "BRL",
+              "kind": "payment_info",
+              "order": {
+                "status": "pending"
+              },
+              "pix_static_code": {
+                "key": "+5500000000000",
+                "key_type": "PHONE",
+                "merchant_name": "Example Store"
+              },
+              "reference_id": "REF_EXAMPLE_02",
+              "total_amount": {
+                "offset": 100,
+                "value": 0
+              }
+            },
+            "sender": {
+              "id": "100000000001@lid"
+            },
+            "sent_at": "2026-11-19T00:43:40Z",
+            "text": "Example Store: +5500000000000",
+            "type": "payment"
+          }
+        ]
+      },
+      "id": "evt_example_72",
+      "occurred_at": "2026-11-19T00:43:40Z",
+      "provider": "whatsapp",
+      "type": "conversation.history"
+    }
+  },
+  {
     "name": "messageReferralHistory/historyWithAdReferral",
     "schema": "MessageReferralHistoryWebhookEvent",
     "body": {
@@ -2034,6 +2181,194 @@
       "occurred_at": "2026-06-08T13:21:00Z",
       "provider": "whatsapp",
       "type": "account.started"
+    }
+  },
+  {
+    "name": "quotedMessage/example",
+    "schema": "QuotedMessageWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "conversation": {
+          "id": "200@lid",
+          "type": "user"
+        },
+        "message": {
+          "direction": "inbound",
+          "id": "REPLY_EXAMPLE",
+          "quoted_message": {
+            "attachments": [
+              {
+                "mimetype": "image/jpeg",
+                "type": "image",
+                "url": "https://media.example.com/original.jpg"
+              }
+            ],
+            "conversation": {
+              "id": "status@broadcast",
+              "type": "channel"
+            },
+            "id": "STATUS_EXAMPLE",
+            "kind": "status",
+            "sender": {
+              "id": "300@lid",
+              "type": "user"
+            },
+            "text": "Example offer"
+          },
+          "reply_to_message_id": "STATUS_EXAMPLE",
+          "text": "Hy"
+        },
+        "sender": {
+          "id": "200@lid",
+          "type": "user"
+        }
+      },
+      "id": "evt_example_8",
+      "occurred_at": "2026-11-04T03:00:00Z",
+      "provider": "whatsapp",
+      "type": "message.received"
+    }
+  },
+  {
+    "name": "whatsappGroupMentionAll/mentionAllAndMember",
+    "schema": "WhatsAppGroupMentionAllWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "conversation": {
+          "id": "120363000000000001@g.us",
+          "type": "group"
+        },
+        "event": {
+          "kind": "message_received"
+        },
+        "message": {
+          "direction": "inbound",
+          "id": "MSG_GROUP_EXAMPLE",
+          "mention_all": true,
+          "mentions": [
+            {
+              "id": "100000000000002@lid"
+            }
+          ],
+          "text": "@all @100000000000002 Please read the notice"
+        },
+        "sender": {
+          "id": "100000000000001@lid",
+          "type": "user"
+        }
+      },
+      "id": "evt_example_207",
+      "occurred_at": "2026-11-12T10:19:07Z",
+      "provider": "whatsapp",
+      "type": "message.received"
+    }
+  },
+  {
+    "name": "whatsappGroupMentionAll/mentionAllCleared",
+    "schema": "WhatsAppGroupMentionAllWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "conversation": {
+          "id": "120363000000000001@g.us",
+          "type": "group"
+        },
+        "event": {
+          "kind": "message_updated"
+        },
+        "message": {
+          "id": "MSG_GROUP_EXAMPLE",
+          "link_preview": {
+            "title": "Example notice",
+            "url": "https://example.com/notice"
+          },
+          "mention_all": false,
+          "text": "Please read https://example.com/notice",
+          "type": "link_preview"
+        }
+      },
+      "id": "evt_example_208",
+      "occurred_at": "2026-11-12T10:19:37Z",
+      "provider": "whatsapp",
+      "type": "message.updated"
+    }
+  },
+  {
+    "name": "messagePaymentReceived/reviewAndPay",
+    "schema": "MessagePaymentReceivedWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "conversation": {
+          "id": "100000000001@lid",
+          "type": "user"
+        },
+        "event": {
+          "kind": "message_received"
+        },
+        "message": {
+          "direction": "inbound",
+          "id": "MSG_EXAMPLE_01",
+          "payment": {
+            "currency": "BRL",
+            "kind": "review_and_pay",
+            "pix_static_code": {
+              "key": "+5500000000000",
+              "key_type": "PHONE",
+              "merchant_name": "Example Store"
+            },
+            "reference_id": "REF_EXAMPLE_01",
+            "total_amount": {
+              "offset": 100,
+              "value": 8000
+            }
+          },
+          "sent_at": "2026-11-19T00:43:33Z",
+          "text": "Example Store: +5500000000000",
+          "type": "payment"
+        },
+        "sender": {
+          "id": "100000000001@lid",
+          "type": "user"
+        }
+      },
+      "id": "evt_example_71",
+      "occurred_at": "2026-11-19T00:43:33Z",
+      "provider": "whatsapp",
+      "type": "message.received"
+    }
+  },
+  {
+    "name": "tiktokSharedPostReceived/example",
+    "schema": "TikTokSharedPostReceivedWebhookEvent",
+    "body": {
+      "account_id": "acc_example",
+      "data": {
+        "conversation": {
+          "id": "0:1:1001:1002",
+          "type": "user"
+        },
+        "message": {
+          "direction": "inbound",
+          "id": "7000000000000000081",
+          "shared_post": {
+            "cover_url": "https://media.example.com/cover.webp",
+            "post_id": "7000000000000000012",
+            "video_url": "https://www.tiktok.com/@example_creator/video/7000000000000000012"
+          },
+          "type": "shared_post"
+        },
+        "sender": {
+          "id": "1002",
+          "type": "user"
+        }
+      },
+      "id": "evt_example_81",
+      "occurred_at": "2026-11-01T09:00:00Z",
+      "provider": "tiktok",
+      "type": "message.received"
     }
   }
 ]

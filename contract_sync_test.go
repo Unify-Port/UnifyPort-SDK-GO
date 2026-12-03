@@ -7,8 +7,11 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
+	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
 
 func TestIncomingCallLiteralFieldsRemainTyped(t *testing.T) {
@@ -68,5 +71,78 @@ func TestIdempotentAccountCreationDoesNotEnableAutomaticRetry(t *testing.T) {
 	var apiError *APIError
 	if !errors.As(err, &apiError) || apiError.NumericCode != "20028" || attempts.Load() != 1 {
 		t.Fatalf("creation retry policy: %#v attempts=%d", err, attempts.Load())
+	}
+}
+
+func TestProfileResponseAndOptionalAuthRequest(t *testing.T) {
+	for _, tc := range []struct {
+		status int
+		json   string
+	}{
+		{200, `{"data":{"status":"sent"}}`},
+		{207, `{"data":{"display_name":"rejected","avatar_url":"confirmed"}}`},
+	} {
+		response := &http.Response{StatusCode: tc.status, Header: http.Header{"Content-Type": {"application/json"}}, Body: io.NopCloser(strings.NewReader(tc.json))}
+		result, err := parseUpdateAccountProfileResponse(response)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if tc.status == 207 {
+			if result.Data.Status200 != nil || result.Data.Status207 == nil || result.Data.Status207.AvatarURL != "confirmed" || result.Data.Status207.DisplayName != "rejected" {
+				t.Fatal("partial result lost")
+			}
+		} else if result.Data.Status200 == nil || result.Data.Status207 != nil {
+			t.Fatal("missing successful profile result")
+		}
+	}
+	var authRequests atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		data, err := io.ReadAll(r.Body)
+		if err != nil {
+			t.Error(err)
+		}
+		want := ""
+		if authRequests.Add(1) == 2 {
+			want = `{"redirect_url":"https://example.com/done"}`
+		}
+		if string(data) != want {
+			t.Errorf("unexpected auth body %s", data)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(201)
+		_, _ = io.WriteString(w, `{"data":{}}`)
+	}))
+	defer server.Close()
+	client, err := NewClient(Config{BaseURL: server.URL, APIKeyProvider: StaticAPIKey("test-key"), AllowInsecureHTTP: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	redirect := "https://example.com/done"
+	for _, body := range []*CreateAccountAuthSessionRequestBody{nil, {RedirectURL: &redirect}} {
+		if _, err := client.CreateAccountAuthSession(context.Background(), CreateAccountAuthSessionInput{AccountID: "acc_example", Body: body}); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestConversationHistoryAnchorCompatibility(t *testing.T) {
+	// 原调用方继续直接构造 WhatsApp 锚点，TikTok 游标不能与消息位置混发。
+	cursor := "earlier"
+	for _, body := range []ConversationHistoryRequest{
+		{ConversationID: "chat", Before: ConversationHistoryBefore{MessageID: "msg", Direction: "inbound", SentAt: time.Unix(1, 0).UTC()}},
+		{ConversationID: "chat", BeforeCursor: &cursor},
+	} {
+		raw, err := json.Marshal(body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var decoded ConversationHistoryRequest
+		if err := json.Unmarshal(raw, &decoded); err != nil || !reflect.DeepEqual(body, decoded) {
+			t.Fatalf("history round trip: %s %v", raw, err)
+		}
+	}
+	both := ConversationHistoryRequest{Before: ConversationHistoryBefore{MessageID: "msg"}, BeforeCursor: &cursor}
+	if _, err := both.wireBody(); err == nil {
+		t.Fatal("accepted ambiguous anchor")
 	}
 }

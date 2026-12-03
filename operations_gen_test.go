@@ -4,8 +4,8 @@ import "testing"
 
 func TestGeneratedOperationCatalogIsCompleteAndDefensive(t *testing.T) {
 	operations := Operations()
-	if len(operations) != 78 {
-		t.Fatalf("len(Operations()) = %d, want 78", len(operations))
+	if len(operations) != 80 {
+		t.Fatalf("len(Operations()) = %d, want 80", len(operations))
 	}
 	counts := struct {
 		retryable    int
@@ -39,7 +39,7 @@ func TestGeneratedOperationCatalogIsCompleteAndDefensive(t *testing.T) {
 			t.Fatalf("LookupOperation(%q) = %#v, %t", operation.ID, lookedUp, ok)
 		}
 	}
-	if counts.retryable != 19 || counts.destructive != 8 || counts.secretInput != 9 || counts.secretOutput != 16 {
+	if counts.retryable != 19 || counts.destructive != 9 || counts.secretInput != 10 || counts.secretOutput != 16 {
 		t.Fatalf("operation policy counts = %#v", counts)
 	}
 

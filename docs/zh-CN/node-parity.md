@@ -8,12 +8,12 @@
 
 | 项目 | 值 |
 | --- | --- |
-| Node package | `@unifyport/sdk-node` `0.4.0` |
+| Node package | `@unifyport/sdk-node` `0.6.0` |
 | 公开 Node repository | `https://github.com/Unify-Port/UnifyPort-SDK-Nodejs.git` |
-| 公开 Node commit | `ce60499d7169c860ed3f64a686e04bff44316f35` |
-| Contract SHA-256 | `8190a34dc8ed60476f79e00b37d9dea418082886724ee6d64efa389f440adffc` |
-| Operation | 78 |
-| Component schema | 225 |
+| 公开 Node commit | `e63d3345ec530329ef368e833bc55d0c9e7385f9` |
+| Contract SHA-256 | `58fa939f26be37b12eaf34b8772bfc66c90a9bfcf7bdd568b9d286f9d24d8afb` |
+| Operation | 80 |
+| Component schema | 245 |
 | Resource tag | 13 |
 
 仓库内契约和生成 manifest 是权威信息。本文数量是验收预期；baseline 变化时必须重新生成。
@@ -23,7 +23,7 @@ Baseline kind 为 `approved-source`。表中的包版本是该 commit 的源码�
 ## 覆盖预期
 
 Go SDK 必须保留 workspace、API key、provider、account、account authorization、account runtime、
-conversation、contact、group、message 和 webhook endpoint 的全部 78 个公开 operation。不能因为路由属于
+conversation、contact、group、message 和 webhook endpoint 的全部 80 个公开 operation。不能因为路由属于
 provider 账号或安全策略保守而遗漏 operation。
 
 Policy baseline 包含：
@@ -31,8 +31,8 @@ Policy baseline 包含：
 | 分类 | 预期数量 |
 | --- | ---: |
 | 显式 retryable operation | 19 |
-| Destructive operation | 8 |
-| Secret-input operation | 9 |
+| Destructive operation | 9 |
+| Secret-input operation | 10 |
 | Secret-output operation | 16 |
 
 每个 operation 的 method、path、tag、Go method、request/response type、retry flag、mutability 和 secret flag
@@ -43,8 +43,8 @@ Policy baseline 包含：
 | Node SDK 概念 | Go SDK 概念 | Parity 规则 |
 | --- | --- | --- |
 | `contracts/device.openapi.yaml` | `contracts/device.openapi.yaml` | 精确已批准公开快照 |
-| `UnifyPortDeviceClient` | `Client` | 同样 78 个 operation ID，使用 Go 风格名称 |
-| 生成 schema | 生成 public model 和 `internal/wire` model | 225 个 schema 全部可追踪 |
+| `UnifyPortDeviceClient` | `Client` | 同样 80 个 operation ID，使用 Go 风格名称 |
+| 生成 schema | 生成 public model 和 `internal/wire` model | 245 个 schema 全部可追踪 |
 | 生成 operation catalog | 生成 Go operation 和 parity manifest | Method/path/policy 精确一致 |
 | `DeviceClientConfig` | `Config` | 相同安全默认值和有限上限 |
 | `RetryConfig` | `RetryConfig` | 相同默认值与硬上限意图 |

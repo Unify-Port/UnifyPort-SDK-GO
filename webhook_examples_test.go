@@ -23,10 +23,14 @@ func TestPublicWebhookExamplesPreserveEveryField(t *testing.T) {
 	if err := json.Unmarshal(payloads, &cases); err != nil {
 		t.Fatal(err)
 	}
-	if len(cases) != 57 {
+	if len(cases) != 67 {
 		t.Fatalf("example coverage: %d", len(cases))
 	}
 	factories := map[string]func() any{
+		"QuotedMessageWebhookEvent":                           func() any { return new(QuotedMessageWebhookEvent) },
+		"WhatsAppGroupMentionAllWebhookEvent":                 func() any { return new(WhatsAppGroupMentionAllWebhookEvent) },
+		"MessagePaymentReceivedWebhookEvent":                  func() any { return new(MessagePaymentReceivedWebhookEvent) },
+		"TikTokSharedPostReceivedWebhookEvent":                func() any { return new(TikTokSharedPostReceivedWebhookEvent) },
 		"FacebookMessageReceivedWebhookEvent":                 func() any { return new(FacebookMessageReceivedWebhookEvent) },
 		"FacebookAccountAuthSucceededWebhookEvent":            func() any { return new(FacebookAccountAuthSucceededWebhookEvent) },
 		"FacebookAccountStatusUpdatedWebhookEvent":            func() any { return new(FacebookAccountStatusUpdatedWebhookEvent) },

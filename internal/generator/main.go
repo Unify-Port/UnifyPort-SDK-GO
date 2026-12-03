@@ -117,6 +117,7 @@ type operationManifest struct {
 	SuccessStatuses       []string                  `json:"successStatuses"`
 	ResponseSchemas       []string                  `json:"responseSchemas"`
 	HasSuccessContent     bool                      `json:"hasSuccessContent"`
+	StatusDataTypes       map[string]string         `json:"statusDataTypes,omitempty"`
 	DataGoType            string                    `json:"dataGoType"`
 	InputGoType           string                    `json:"inputGoType,omitempty"`
 	RequestArguments      []requestArgumentManifest `json:"requestArguments"`
@@ -399,7 +400,7 @@ func buildOperationManifest(document *openapi3.T, operationID string, source ope
 	if err != nil {
 		return operationManifest{}, fmt.Errorf("operation %q: %w", operationID, err)
 	}
-	dataGoType, err := successDataGoType(source.Operation, wire)
+	dataGoType, variants, err := successDataGoType(source.Operation, goMethod, wire)
 	if err != nil {
 		return operationManifest{}, fmt.Errorf("operation %q: %w", operationID, err)
 	}
@@ -453,6 +454,7 @@ func buildOperationManifest(document *openapi3.T, operationID string, source ope
 		ResponseSchemas:       responseSchemas,
 		HasSuccessContent:     hasContent,
 		DataGoType:            dataGoType,
+		StatusDataTypes:       variants,
 		RequestArguments:      requestArguments,
 		DependentRequirements: dependentRequirements,
 	}

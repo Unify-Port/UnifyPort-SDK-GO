@@ -118,6 +118,11 @@ var operationDeleteAccount = Operation{
 	Mutability: MutabilityDestructive, Retryable: false, SecretInput: false, SecretOutput: false, MCPExposure: MCPExposureNever,
 }
 
+var operationDeleteConversation = Operation{
+	ID: "deleteConversation", Method: "POST", Path: "/v1/accounts/{account_id}/conversations/delete", Tag: "Conversations", Summary: "删除会话",
+	Mutability: MutabilityDestructive, Retryable: false, SecretInput: false, SecretOutput: false, MCPExposure: MCPExposureNever,
+}
+
 var operationDeleteConversationLabel = Operation{
 	ID: "deleteConversationLabel", Method: "POST", Path: "/v1/accounts/{account_id}/conversations/labels/delete", Tag: "Conversations", Summary: "删除会话标签",
 	Mutability: MutabilityDestructive, Retryable: false, SecretInput: false, SecretOutput: false, MCPExposure: MCPExposureNever,
@@ -408,6 +413,11 @@ var operationUpdateAccount = Operation{
 	Mutability: MutabilityWrite, Retryable: false, SecretInput: true, SecretOutput: true, MCPExposure: MCPExposureNever,
 }
 
+var operationUpdateAccountProfile = Operation{
+	ID: "updateAccountProfile", Method: "PATCH", Path: "/v1/accounts/{account_id}/profile", Tag: "Accounts", Summary: "修改渠道账号本人资料",
+	Mutability: MutabilityWrite, Retryable: false, SecretInput: true, SecretOutput: false, MCPExposure: MCPExposureNever,
+}
+
 var operationUpdateAPIKeyStatus = Operation{
 	ID: "updateApiKeyStatus", Method: "PATCH", Path: "/v1/api-keys/{key_id}", Tag: "API Keys", Summary: "更新 API Key 状态",
 	Mutability: MutabilityWrite, Retryable: false, SecretInput: false, SecretOutput: false, MCPExposure: MCPExposureWrite,
@@ -457,6 +467,7 @@ var operationCatalog = [...]Operation{
 	operationCreateWebhookEndpoint,
 	operationDeactivateWebhookEndpoint,
 	operationDeleteAccount,
+	operationDeleteConversation,
 	operationDeleteConversationLabel,
 	operationDeleteWebhookEndpoint,
 	operationEditMessage,
@@ -515,6 +526,7 @@ var operationCatalog = [...]Operation{
 	operationUnmuteConversation,
 	operationUnpinConversation,
 	operationUpdateAccount,
+	operationUpdateAccountProfile,
 	operationUpdateAPIKeyStatus,
 	operationUpdateGroupInfo,
 	operationUpdateGroupJoinRequests,
@@ -689,12 +701,17 @@ func parseCreateAccountResponse(response *http.Response) (operationData[Account]
 type CreateAccountAuthSessionInput struct {
 	// AccountID 对应必填 path parameter。
 	AccountID AccountID
+	// Body 对应 application/json request body。
+	Body *CreateAccountAuthSessionRequestBody
 }
 
 // CreateAccountAuthSession 创建 Provider 授权会话。
 func (c *Client) CreateAccountAuthSession(ctx context.Context, input CreateAccountAuthSessionInput, options ...CallOption) (Result[ProviderAuthSession], error) {
 	return executeOperation(ctx, c, operationCreateAccountAuthSession, func(baseURL string) (*http.Request, error) {
-		return wire.NewCreateAccountAuthSessionRequest(baseURL, input.AccountID)
+		if input.Body == nil {
+			return wire.NewCreateAccountAuthSessionRequestWithBody(baseURL, input.AccountID, "application/json", nil)
+		}
+		return wire.NewCreateAccountAuthSessionRequest(baseURL, input.AccountID, *input.Body)
 	}, parseCreateAccountAuthSessionResponse, options...)
 }
 
@@ -898,6 +915,34 @@ func parseDeleteAccountResponse(response *http.Response) (operationData[*Account
 	}
 	if parsed.StatusCode() == 204 {
 		return operationData[*AccountOperation]{}, nil
+	}
+	return zero, errUnexpectedSuccessResponse
+}
+
+// DeleteConversationInput 汇集 DeleteConversation 所需的 path、query/header 与 body 输入。
+type DeleteConversationInput struct {
+	// AccountID 对应必填 path parameter。
+	AccountID AccountID
+	// Body 对应 application/json request body。
+	Body DeleteConversationRequestBody
+}
+
+// DeleteConversation 删除会话。
+func (c *Client) DeleteConversation(ctx context.Context, input DeleteConversationInput, options ...CallOption) (Result[OkData], error) {
+	return executeOperation(ctx, c, operationDeleteConversation, func(baseURL string) (*http.Request, error) {
+		return wire.NewDeleteConversationRequest(baseURL, input.AccountID, input.Body)
+	}, parseDeleteConversationResponse, options...)
+}
+
+func parseDeleteConversationResponse(response *http.Response) (operationData[OkData], error) {
+	var zero operationData[OkData]
+	parsed, err := wire.ParseDeleteConversationResponse(response)
+	if err != nil {
+		return zero, err
+	}
+	if parsed.JSON200 != nil {
+		payload := parsed.JSON200
+		return operationData[OkData]{Data: payload.Data, RequestID: payload.RequestID, ClientRequestID: payload.ClientRequestID}, nil
 	}
 	return zero, errUnexpectedSuccessResponse
 }
@@ -2003,7 +2048,11 @@ type RequestConversationHistoryInput struct {
 // RequestConversationHistory 请求补拉会话历史消息。
 func (c *Client) RequestConversationHistory(ctx context.Context, input RequestConversationHistoryInput, options ...CallOption) (Result[ConversationHistoryAccepted], error) {
 	return executeOperation(ctx, c, operationRequestConversationHistory, func(baseURL string) (*http.Request, error) {
-		return wire.NewRequestConversationHistoryRequest(baseURL, input.AccountID, input.Body)
+		body, err := input.Body.wireBody()
+		if err != nil {
+			return nil, err
+		}
+		return wire.NewRequestConversationHistoryRequest(baseURL, input.AccountID, body)
 	}, parseRequestConversationHistoryResponse, options...)
 }
 
@@ -2506,6 +2555,44 @@ func parseUpdateAccountResponse(response *http.Response) (operationData[Account]
 	if parsed.JSON200 != nil {
 		payload := parsed.JSON200
 		return operationData[Account]{Data: payload.Data, RequestID: payload.RequestID, ClientRequestID: payload.ClientRequestID}, nil
+	}
+	return zero, errUnexpectedSuccessResponse
+}
+
+// UpdateAccountProfileResponseData 只填充与 HTTP 成功状态相符的载荷。
+type UpdateAccountProfileResponseData struct {
+	Status200 *AccountProfileUpdateResult
+	Status207 *AccountProfileFieldResults
+}
+
+// UpdateAccountProfileInput 汇集 UpdateAccountProfile 所需的 path、query/header 与 body 输入。
+type UpdateAccountProfileInput struct {
+	// AccountID 对应必填 path parameter。
+	AccountID AccountID
+	// Body 对应 application/json request body。
+	Body UpdateAccountProfileRequestBody
+}
+
+// UpdateAccountProfile 修改渠道账号本人资料。
+func (c *Client) UpdateAccountProfile(ctx context.Context, input UpdateAccountProfileInput, options ...CallOption) (Result[UpdateAccountProfileResponseData], error) {
+	return executeOperation(ctx, c, operationUpdateAccountProfile, func(baseURL string) (*http.Request, error) {
+		return wire.NewUpdateAccountProfileRequest(baseURL, input.AccountID, input.Body)
+	}, parseUpdateAccountProfileResponse, options...)
+}
+
+func parseUpdateAccountProfileResponse(response *http.Response) (operationData[UpdateAccountProfileResponseData], error) {
+	var zero operationData[UpdateAccountProfileResponseData]
+	parsed, err := wire.ParseUpdateAccountProfileResponse(response)
+	if err != nil {
+		return zero, err
+	}
+	if parsed.JSON200 != nil {
+		payload := parsed.JSON200
+		return operationData[UpdateAccountProfileResponseData]{Data: UpdateAccountProfileResponseData{Status200: &payload.Data}, RequestID: payload.RequestID, ClientRequestID: payload.ClientRequestID}, nil
+	}
+	if parsed.JSON207 != nil {
+		payload := parsed.JSON207
+		return operationData[UpdateAccountProfileResponseData]{Data: UpdateAccountProfileResponseData{Status207: &payload.Data}, RequestID: payload.RequestID, ClientRequestID: payload.ClientRequestID}, nil
 	}
 	return zero, errUnexpectedSuccessResponse
 }
