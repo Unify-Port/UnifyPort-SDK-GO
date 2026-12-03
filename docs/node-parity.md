@@ -9,12 +9,12 @@ SDK. At the current baseline:
 
 | Item | Value |
 | --- | --- |
-| Node package | `@unifyport/sdk-node` `0.4.0` |
+| Node package | `@unifyport/sdk-node` `0.6.0` |
 | Public Node repository | `https://github.com/Unify-Port/UnifyPort-SDK-Nodejs.git` |
-| Public Node commit | `ce60499d7169c860ed3f64a686e04bff44316f35` |
-| Contract SHA-256 | `8190a34dc8ed60476f79e00b37d9dea418082886724ee6d64efa389f440adffc` |
-| Operations | 78 |
-| Component schemas | 225 |
+| Public Node commit | `e63d3345ec530329ef368e833bc55d0c9e7385f9` |
+| Contract SHA-256 | `58fa939f26be37b12eaf34b8772bfc66c90a9bfcf7bdd568b9d286f9d24d8afb` |
+| Operations | 80 |
+| Component schemas | 245 |
 | Resource tags | 13 |
 
 The checked-in contract and generated manifest are authoritative. Counts in this document are
@@ -24,7 +24,7 @@ The baseline kind is `approved-source`. The package version above is source meta
 
 ## Coverage expectations
 
-The Go SDK must preserve all 78 public operations across workspace, API keys, providers, accounts,
+The Go SDK must preserve all 80 public operations across workspace, API keys, providers, accounts,
 account authorization, account runtime, conversations, contacts, groups, messages, and webhook
 endpoints. No operation may disappear because its route belongs to a provider account or because its
 security policy is conservative.
@@ -34,8 +34,8 @@ The policy baseline contains:
 | Classification | Expected count |
 | --- | ---: |
 | Explicitly retryable operations | 19 |
-| Destructive operations | 8 |
-| Secret-input operations | 9 |
+| Destructive operations | 9 |
+| Secret-input operations | 10 |
 | Secret-output operations | 16 |
 
 The generated parity manifest, rather than these prose counts, must enumerate every operation and its
@@ -46,8 +46,8 @@ method, path, tag, Go method, request/response type, retry flag, mutability, and
 | Node SDK concept | Go SDK concept | Parity rule |
 | --- | --- | --- |
 | `contracts/device.openapi.yaml` | `contracts/device.openapi.yaml` | Exact approved public snapshot |
-| `UnifyPortDeviceClient` | `Client` | Same 78 operation IDs through Go-style names |
-| Generated schemas | Generated public models and `internal/wire` models | All 225 schemas traceable |
+| `UnifyPortDeviceClient` | `Client` | Same 80 operation IDs through Go-style names |
+| Generated schemas | Generated public models and `internal/wire` models | All 245 schemas traceable |
 | Generated operation catalog | Generated Go operations and parity manifest | Method/path/policy exact |
 | `DeviceClientConfig` | `Config` | Same security defaults and finite limits |
 | `RetryConfig` | `RetryConfig` | Same default and hard-limit intent |

@@ -6,9 +6,11 @@
 
 创建账号时指定 `provider=facebook`、`auth_mode=session` 和可分配的 `region`。通过 `POST /v1/accounts/{account_id}/auth/session` 提交短期有效的 HTTPS `session_url`，随后查询 `POST /v1/accounts/{account_id}/runtime/refresh`。会话材料导入或 authorized 不证明运行就绪；发送前需确认 `runtime_status=running`。会话材料及其 URL 属于凭证，不进入日志或模型输入。
 
-使用 `GET /v1/accounts/{account_id}/conversations`，指定 `type=user`。列表只覆盖当前同步且可发送的 E2EE 单聊，不代表完整历史。原样保留不透明游标；过滤后的空页在 `has_more=true` 时不表示结束。发送时原样使用返回的字符串会话 ID。
+使用 `GET /v1/accounts/{account_id}/conversations`，指定 `type=user`。列表只覆盖当前同步且可发送的个人 E2EE 单聊和主页私信，不代表完整历史。原样保留不透明游标；过滤后的空页在 `has_more=true` 时不表示结束。发送时原样使用返回的字符串会话 ID。
 
-每次只发送一条文本或一个图片、视频、音频、document/file 附件。群、频道、扫码或验证码授权、caption、mentions、引用回复、会话详情和写动作、联系人、消息操作、帖子评论及通话不在首期能力范围。共用请求类型不表示每个渠道支持全部选项。`accepted` 只表示渠道确认受理，不证明送达或已读。结果未知时不自动重发，不扩大重试 allowlist。
+每次只发送一条文本或一个图片、视频、音频、document/file 附件。群、频道、扫码或验证码授权、caption、mentions、引用回复、会话详情和写动作、联系人、消息操作及通话不在首期能力范围。共用请求类型不表示每个渠道支持全部选项。`accepted` 只表示渠道确认受理，不证明送达或已读。结果未知时不自动重发，不扩大重试 allowlist。
+
+公共主页使用独立账号及对应主页的会话。主页私信支持文本；个人 E2EE 私聊支持上述媒体。帖子接口支持时间线、帖子详情、一级文字评论及回复。
 
 ## 标准 Webhook
 

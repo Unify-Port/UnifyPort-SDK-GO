@@ -195,11 +195,13 @@ func resolveWireJSONFields(typeName string, wire wireIndex, seen map[string]stru
 	}
 }
 
-func successDataGoType(operation *openapi3.Operation, wire wireIndex) (string, error) {
+func successDataGoType(operation *openapi3.Operation, goMethod string, wire wireIndex) (string, map[string]string, error) {
 	if operation.Responses == nil {
-		return "", errors.New("responses are missing")
+		return "", nil, errors.New("responses are missing")
 	}
 	dataType := ""
+	byStatus := map[string]string{}
+	multiple := false
 	hasEmpty := false
 	for _, status := range operation.Responses.Keys() {
 		if !isSuccessStatus(status) {
@@ -207,7 +209,7 @@ func successDataGoType(operation *openapi3.Operation, wire wireIndex) (string, e
 		}
 		responseRef := operation.Responses.Value(status)
 		if responseRef == nil || responseRef.Value == nil {
-			return "", fmt.Errorf("success response %q is unresolved", status)
+			return "", nil, fmt.Errorf("success response %q is unresolved", status)
 		}
 		current := ""
 		if len(responseRef.Value.Content) == 0 {
@@ -217,36 +219,41 @@ func successDataGoType(operation *openapi3.Operation, wire wireIndex) (string, e
 		if len(responseRef.Value.Content) > 0 {
 			mediaType := responseRef.Value.Content["application/json"]
 			if mediaType == nil || mediaType.Schema == nil {
-				return "", fmt.Errorf("success response %q must use application/json", status)
+				return "", nil, fmt.Errorf("success response %q must use application/json", status)
 			}
 			dataSchema, err := findEnvelopeDataSchema(mediaType.Schema)
 			if err != nil {
-				return "", fmt.Errorf("success response %q: %w", status, err)
+				return "", nil, fmt.Errorf("success response %q: %w", status, err)
 			}
 			current, err = schemaGoType(dataSchema, wire)
 			if err != nil {
 				current, err = responseDataWireType(operation.OperationID, status, wire)
 			}
 			if err != nil {
-				return "", fmt.Errorf("success response %q data: %w", status, err)
+				return "", nil, fmt.Errorf("success response %q data: %w", status, err)
 			}
 		}
 		if dataType != "" && dataType != current {
-			return "", fmt.Errorf("success responses use incompatible data types %q and %q", dataType, current)
+			multiple = true
 		}
+		byStatus[status] = current
 		dataType = current
 	}
+	// 不同成功状态可能有不同的载荷；只保留当前状态的类型，避免把部分成功当作全部成功。
+	if multiple {
+		return goMethod + "ResponseData", byStatus, nil
+	}
 	if dataType == "" && !hasEmpty {
-		return "", errors.New("no success response data type")
+		return "", nil, errors.New("no success response data type")
 	}
 	// 混合 202/204 用指针保留空响应，不能把异步删除误报为已完成。
 	if hasEmpty && dataType != "" {
-		return "*" + dataType, nil
+		return "*" + dataType, nil, nil
 	}
 	if dataType == "" {
-		return "NoContent", nil
+		return "NoContent", nil, nil
 	}
-	return dataType, nil
+	return dataType, nil, nil
 }
 
 func findEnvelopeDataSchema(root *openapi3.SchemaRef) (*openapi3.SchemaRef, error) {
@@ -407,6 +414,10 @@ func generateModels(value *manifest) ([]byte, error) {
 	output.WriteString("package unifyport\n\n")
 	output.WriteString("import wire \"github.com/Unify-Port/UnifyPort-SDK-GO/internal/wire\"\n\n")
 	for _, publicType := range publicTypes {
+		// 公开历史请求保留 v0.2 的原生锚点构造方式，并在请求边界转换游标分支。
+		if publicType == "ConversationHistoryRequest" || publicType == "RequestConversationHistoryRequestBody" {
+			continue
+		}
 		wireType := publicOwners[publicType]
 		fmt.Fprintf(&output, "// %s 是由公开 OpenAPI 契约生成的类型别名。\n", publicType)
 		fmt.Fprintf(&output, "type %s = wire.%s\n\n", publicType, wireType)
@@ -511,6 +522,16 @@ func generateOperations(value *manifest) ([]byte, error) {
 }
 
 func writeOperationFacade(output *strings.Builder, operation operationManifest) {
+	if len(operation.StatusDataTypes) > 0 {
+		fmt.Fprintf(output, "// %s 只填充与 HTTP 成功状态相符的载荷。\n", operation.DataGoType)
+		fmt.Fprintf(output, "type %s struct {\n", operation.DataGoType)
+		for _, status := range operation.SuccessStatuses {
+			if payload, exists := operation.StatusDataTypes[status]; exists {
+				fmt.Fprintf(output, "\tStatus%s *%s\n", status, payload)
+			}
+		}
+		output.WriteString("}\n\n")
+	}
 	if operation.InputGoType != "" {
 		fmt.Fprintf(output, "// %s 汇集 %s 所需的 path、query/header 与 body 输入。\n", operation.InputGoType, operation.GoMethod)
 		fmt.Fprintf(output, "type %s struct {\n", operation.InputGoType)
@@ -552,7 +573,9 @@ func writeOperationFacade(output *strings.Builder, operation operationManifest) 
 			fmt.Fprintf(output, "\tif parsed.JSON%s != nil {\n", status)
 			fmt.Fprintf(output, "\t\tpayload := parsed.JSON%s\n", status)
 			dataExpression := "payload.Data"
-			if strings.HasPrefix(operation.DataGoType, "*") {
+			if _, variant := operation.StatusDataTypes[status]; variant {
+				dataExpression = fmt.Sprintf("%s{Status%s: &payload.Data}", operation.DataGoType, status)
+			} else if strings.HasPrefix(operation.DataGoType, "*") {
 				dataExpression = "&payload.Data"
 			}
 			fmt.Fprintf(output, "\t\treturn operationData[%s]{Data: %s, RequestID: payload.RequestID, ClientRequestID: payload.ClientRequestID}, nil\n", operation.DataGoType, dataExpression)
@@ -591,6 +614,11 @@ func writeDependentRequirementGuards(output *strings.Builder, operation operatio
 }
 
 func writeRequestBuilder(output *strings.Builder, operation operationManifest) {
+	if operation.OperationID == "requestConversationHistory" {
+		output.WriteString("\t\tbody, err := input.Body.wireBody()\n\t\tif err != nil { return nil, err }\n")
+		output.WriteString("\t\treturn wire.NewRequestConversationHistoryRequest(baseURL, input.AccountID, body)\n")
+		return
+	}
 	optionalBody := false
 	for _, argument := range operation.RequestArguments {
 		if argument.Kind == "body" && !argument.Required {

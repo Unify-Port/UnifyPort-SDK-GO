@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "nodeSdk": {
     "package": "@unifyport/sdk-node",
-    "version": "0.4.0",
+    "version": "0.6.0",
     "repository": "https://github.com/Unify-Port/UnifyPort-SDK-Nodejs.git",
-    "commit": "ce60499d7169c860ed3f64a686e04bff44316f35",
+    "commit": "e63d3345ec530329ef368e833bc55d0c9e7385f9",
     "baselineKind": "approved-source"
   },
-  "contractSha256": "8190a34dc8ed60476f79e00b37d9dea418082886724ee6d64efa389f440adffc",
-  "operationCount": 78,
-  "schemaCount": 225,
+  "contractSha256": "58fa939f26be37b12eaf34b8772bfc66c90a9bfcf7bdd568b9d286f9d24d8afb",
+  "operationCount": 80,
+  "schemaCount": 245,
   "policyCounts": {
     "retryable": 19,
-    "destructive": 8,
-    "secretInput": 9,
+    "destructive": 9,
+    "secretInput": 10,
     "secretOutput": 16
   },
   "operations": {
@@ -327,6 +327,11 @@
           "schemaRefs": []
         }
       ],
+      "requestBody": {
+        "required": false,
+        "goType": "CreateAccountAuthSessionJSONRequestBody",
+        "schemaRefs": []
+      },
       "successStatuses": [
         "201"
       ],
@@ -345,6 +350,14 @@
           "wireName": "accountID",
           "wireType": "AccountID",
           "required": true
+        },
+        {
+          "field": "Body",
+          "kind": "body",
+          "goType": "*CreateAccountAuthSessionRequestBody",
+          "wireName": "body",
+          "wireType": "CreateAccountAuthSessionJSONRequestBody",
+          "required": false
         }
       ]
     },
@@ -708,6 +721,64 @@
           "goType": "AccountID",
           "wireName": "accountID",
           "wireType": "AccountID",
+          "required": true
+        }
+      ]
+    },
+    "deleteConversation": {
+      "operationId": "deleteConversation",
+      "goMethod": "DeleteConversation",
+      "requestFunction": "NewDeleteConversationRequest",
+      "responseType": "DeleteConversationResponse",
+      "parseResponseFunction": "ParseDeleteConversationResponse",
+      "method": "POST",
+      "path": "/v1/accounts/{account_id}/conversations/delete",
+      "tag": "Conversations",
+      "summary": "删除会话",
+      "authRequired": true,
+      "mutability": "destructive",
+      "retryable": false,
+      "secretInput": false,
+      "secretOutput": false,
+      "mcpExposure": "never",
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "schemaRefs": []
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "goType": "DeleteConversationJSONRequestBody",
+        "schemaRefs": []
+      },
+      "successStatuses": [
+        "200"
+      ],
+      "responseSchemas": [
+        "OkData",
+        "ResponseMeta"
+      ],
+      "hasSuccessContent": true,
+      "dataGoType": "OkData",
+      "inputGoType": "DeleteConversationInput",
+      "requestArguments": [
+        {
+          "field": "AccountID",
+          "kind": "path",
+          "goType": "AccountID",
+          "wireName": "accountID",
+          "wireType": "AccountID",
+          "required": true
+        },
+        {
+          "field": "Body",
+          "kind": "body",
+          "goType": "DeleteConversationRequestBody",
+          "wireName": "body",
+          "wireType": "DeleteConversationJSONRequestBody",
           "required": true
         }
       ]
@@ -4024,6 +4095,72 @@
         }
       ]
     },
+    "updateAccountProfile": {
+      "operationId": "updateAccountProfile",
+      "goMethod": "UpdateAccountProfile",
+      "requestFunction": "NewUpdateAccountProfileRequest",
+      "responseType": "UpdateAccountProfileResponse",
+      "parseResponseFunction": "ParseUpdateAccountProfileResponse",
+      "method": "PATCH",
+      "path": "/v1/accounts/{account_id}/profile",
+      "tag": "Accounts",
+      "summary": "修改渠道账号本人资料",
+      "authRequired": true,
+      "mutability": "write",
+      "retryable": false,
+      "secretInput": true,
+      "secretOutput": false,
+      "mcpExposure": "never",
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "schemaRefs": []
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "goType": "UpdateAccountProfileJSONRequestBody",
+        "schemaRefs": [
+          "AccountProfileUpdateRequest"
+        ]
+      },
+      "successStatuses": [
+        "200",
+        "207"
+      ],
+      "responseSchemas": [
+        "AccountProfileFieldResults",
+        "AccountProfileUpdateResult",
+        "ResponseMeta"
+      ],
+      "hasSuccessContent": true,
+      "statusDataTypes": {
+        "200": "AccountProfileUpdateResult",
+        "207": "AccountProfileFieldResults"
+      },
+      "dataGoType": "UpdateAccountProfileResponseData",
+      "inputGoType": "UpdateAccountProfileInput",
+      "requestArguments": [
+        {
+          "field": "AccountID",
+          "kind": "path",
+          "goType": "AccountID",
+          "wireName": "accountID",
+          "wireType": "AccountID",
+          "required": true
+        },
+        {
+          "field": "Body",
+          "kind": "body",
+          "goType": "UpdateAccountProfileRequestBody",
+          "wireName": "body",
+          "wireType": "UpdateAccountProfileJSONRequestBody",
+          "required": true
+        }
+      ]
+    },
     "updateApiKeyStatus": {
       "operationId": "updateApiKeyStatus",
       "goMethod": "UpdateAPIKeyStatus",
@@ -4458,6 +4595,18 @@
     "AccountOperation": {
       "goType": "AccountOperation"
     },
+    "AccountProfileFieldResults": {
+      "goType": "AccountProfileFieldResults"
+    },
+    "AccountProfileFieldStatus": {
+      "goType": "AccountProfileFieldStatus"
+    },
+    "AccountProfileUpdateRequest": {
+      "goType": "AccountProfileUpdateRequest"
+    },
+    "AccountProfileUpdateResult": {
+      "goType": "AccountProfileUpdateResult"
+    },
     "AccountProfileUpdatedWebhookEvent": {
       "goType": "AccountProfileUpdatedWebhookEvent"
     },
@@ -4704,6 +4853,9 @@
     "GroupInviteLinkChange": {
       "goType": "GroupInviteLinkChange"
     },
+    "GroupInviteMessagePayload": {
+      "goType": "GroupInviteMessagePayload"
+    },
     "GroupJoinApprovalModeRequest": {
       "goType": "GroupJoinApprovalModeRequest"
     },
@@ -4854,6 +5006,12 @@
     "MessagePayload": {
       "goType": "MessagePayload"
     },
+    "MessagePayment": {
+      "goType": "MessagePayment"
+    },
+    "MessagePaymentReceivedWebhookEvent": {
+      "goType": "MessagePaymentReceivedWebhookEvent"
+    },
     "MessagePinChange": {
       "goType": "MessagePinChange"
     },
@@ -4950,6 +5108,9 @@
     "MessageWithOptionalPoll": {
       "goType": "MessageWithOptionalPoll"
     },
+    "MessageWithOptionalQuotedMessage": {
+      "goType": "MessageWithOptionalQuotedMessage"
+    },
     "MessageWithOptionalReferral": {
       "goType": "MessageWithOptionalReferral"
     },
@@ -4958,6 +5119,9 @@
     },
     "PasskeyResponseRequest": {
       "goType": "PasskeyResponseRequest"
+    },
+    "PaymentCardMessage": {
+      "goType": "PaymentCardMessage"
     },
     "PollMessagePayload": {
       "goType": "PollMessagePayload"
@@ -5016,6 +5180,24 @@
     "QRAuthCheckPayload": {
       "goType": "QRAuthCheckPayload"
     },
+    "QuotedMessage": {
+      "goType": "QuotedMessage"
+    },
+    "QuotedMessageAttachment": {
+      "goType": "QuotedMessageAttachment"
+    },
+    "QuotedMessageConversation": {
+      "goType": "QuotedMessageConversation"
+    },
+    "QuotedMessageDimensions": {
+      "goType": "QuotedMessageDimensions"
+    },
+    "QuotedMessageSender": {
+      "goType": "QuotedMessageSender"
+    },
+    "QuotedMessageWebhookEvent": {
+      "goType": "QuotedMessageWebhookEvent"
+    },
     "ReceivedContactCard": {
       "goType": "ReceivedContactCard"
     },
@@ -5070,6 +5252,18 @@
     "TextMessagePayload": {
       "goType": "TextMessagePayload"
     },
+    "TikTokSessionCookie": {
+      "goType": "TikTokSessionCookie"
+    },
+    "TikTokSessionImportParams": {
+      "goType": "TikTokSessionImportParams"
+    },
+    "TikTokSharedPostMessage": {
+      "goType": "TikTokSharedPostMessage"
+    },
+    "TikTokSharedPostReceivedWebhookEvent": {
+      "goType": "TikTokSharedPostReceivedWebhookEvent"
+    },
     "WebhookEndpoint": {
       "goType": "WebhookEndpoint"
     },
@@ -5084,6 +5278,9 @@
     },
     "WhatsAppDeviceID": {
       "goType": "WhatsAppDeviceID"
+    },
+    "WhatsAppGroupMentionAllWebhookEvent": {
+      "goType": "WhatsAppGroupMentionAllWebhookEvent"
     },
     "WhatsAppMessageDeviceSender": {
       "goType": "WhatsAppMessageDeviceSender"

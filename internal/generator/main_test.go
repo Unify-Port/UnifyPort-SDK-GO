@@ -18,14 +18,14 @@ func TestBuildManifestMatchesApprovedBaseline(t *testing.T) {
 		t.Fatalf("buildManifest() error = %v", err)
 	}
 
-	if result.OperationCount != 78 {
-		t.Fatalf("OperationCount = %d, want 78", result.OperationCount)
+	if result.OperationCount != 80 {
+		t.Fatalf("OperationCount = %d, want 80", result.OperationCount)
 	}
-	// FB 接收模型增加覆盖量，不应扩大 HTTP operation 或放宽安全策略。
-	if result.SchemaCount != 225 {
-		t.Fatalf("SchemaCount = %d, want 225", result.SchemaCount)
+	// 保留旧 Facebook 类型，同时将新增的两个写操作排除在重试和 MCP 白名单之外。
+	if result.SchemaCount != 245 {
+		t.Fatalf("SchemaCount = %d, want 245", result.SchemaCount)
 	}
-	wantCounts := policyCounts{Retryable: 19, Destructive: 8, SecretInput: 9, SecretOutput: 16}
+	wantCounts := policyCounts{Retryable: 19, Destructive: 9, SecretInput: 10, SecretOutput: 16}
 	if result.PolicyCounts != wantCounts {
 		t.Fatalf("PolicyCounts = %#v, want %#v", result.PolicyCounts, wantCounts)
 	}
@@ -75,8 +75,8 @@ func TestBuildManifestMatchesApprovedBaseline(t *testing.T) {
 	if err != nil {
 		t.Fatalf("generateOperations() error = %v", err)
 	}
-	if count := len(regexp.MustCompile(`(?m)^func \(c \*Client\) [A-Za-z0-9]+\(`).FindAll(operations, -1)); count != 78 {
-		t.Fatalf("generated Client method count = %d, want 78", count)
+	if count := len(regexp.MustCompile(`(?m)^func \(c \*Client\) [A-Za-z0-9]+\(`).FindAll(operations, -1)); count != 80 {
+		t.Fatalf("generated Client method count = %d, want 80", count)
 	}
 	if strings.Contains(string(operations), `Reason: "up_to_message_sender_id is required when up_to_message_id is provided"`) {
 		t.Fatal("generated facade rejects the legal Telegram read boundary")

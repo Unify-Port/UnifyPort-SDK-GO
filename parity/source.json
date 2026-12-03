@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "nodeSdk": {
     "package": "@unifyport/sdk-node",
-    "version": "0.4.0",
+    "version": "0.6.0",
     "repository": "https://github.com/Unify-Port/UnifyPort-SDK-Nodejs.git",
-    "commit": "ce60499d7169c860ed3f64a686e04bff44316f35",
+    "commit": "e63d3345ec530329ef368e833bc55d0c9e7385f9",
     "baselineKind": "approved-source"
   },
   "contract": {
     "path": "contracts/device.openapi.yaml",
-    "sha256": "8190a34dc8ed60476f79e00b37d9dea418082886724ee6d64efa389f440adffc"
+    "sha256": "58fa939f26be37b12eaf34b8772bfc66c90a9bfcf7bdd568b9d286f9d24d8afb"
   }
 }

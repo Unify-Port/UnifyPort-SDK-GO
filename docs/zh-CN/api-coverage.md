@@ -4,9 +4,9 @@
 
 本表把 `parity/manifest.gen.json` 中每个公开 Device API `operationId` 映射到 Go method 和已审查 operation
 policy。仓库内契约是 parameter、request/response field、status 和 schema 描述的权威来源。Manifest 记录生成
-Go request/response type，以及全部 225 个 component-schema 映射。
+Go request/response type，以及全部 245 个 component-schema 映射。
 
-只有两种语言的表格都与生成 manifest 包含完全相同的 78 个 operation ID，
+只有两种语言的表格都与生成 manifest 包含完全相同的 80 个 operation ID，
 `bash scripts/check-public-docs.sh` 才会通过。
 
 | operationId | Go method | 资源 | HTTP path | Retry | 分类 |
@@ -24,6 +24,7 @@ Go request/response type，以及全部 225 个 component-schema 映射。
 | `createWebhookEndpoint` | `CreateWebhookEndpoint` | Webhook Endpoints | `POST /v1/webhook-endpoints` | 否 | write; secret input |
 | `deactivateWebhookEndpoint` | `DeactivateWebhookEndpoint` | Webhook Endpoints | `POST /v1/webhook-endpoints/{endpoint_id}/deactivate` | 否 | write |
 | `deleteAccount` | `DeleteAccount` | Accounts | `DELETE /v1/accounts/{account_id}` | 否 | destructive |
+| `deleteConversation` | `DeleteConversation` | Conversations | `POST /v1/accounts/{account_id}/conversations/delete` | 否 | destructive |
 | `deleteConversationLabel` | `DeleteConversationLabel` | Conversations | `POST /v1/accounts/{account_id}/conversations/labels/delete` | 否 | destructive |
 | `deleteWebhookEndpoint` | `DeleteWebhookEndpoint` | Webhook Endpoints | `DELETE /v1/webhook-endpoints/{endpoint_id}` | 否 | destructive |
 | `editMessage` | `EditMessage` | Messages | `POST /v1/messages/edit` | 否 | write |
@@ -82,6 +83,7 @@ Go request/response type，以及全部 225 个 component-schema 映射。
 | `unmuteConversation` | `UnmuteConversation` | Conversations | `POST /v1/accounts/{account_id}/conversations/unmute` | 否 | write |
 | `unpinConversation` | `UnpinConversation` | Conversations | `POST /v1/accounts/{account_id}/conversations/unpin` | 否 | write |
 | `updateAccount` | `UpdateAccount` | Accounts | `PATCH /v1/accounts/{account_id}` | 否 | write; secret input; secret output |
+| `updateAccountProfile` | `UpdateAccountProfile` | Accounts | `PATCH /v1/accounts/{account_id}/profile` | 否 | write; secret input |
 | `updateApiKeyStatus` | `UpdateAPIKeyStatus` | API Keys | `PATCH /v1/api-keys/{key_id}` | 否 | write |
 | `updateGroupInfo` | `UpdateGroupInfo` | Groups | `POST /v1/accounts/{account_id}/groups/update-info` | 否 | write |
 | `updateGroupJoinRequests` | `UpdateGroupJoinRequests` | Groups | `POST /v1/accounts/{account_id}/groups/join-requests/update` | 否 | destructive |

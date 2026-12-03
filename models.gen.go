@@ -56,6 +56,18 @@ type AccountOperationKind = wire.AccountOperationKind
 // AccountOperationState 是由公开 OpenAPI 契约生成的类型别名。
 type AccountOperationState = wire.AccountOperationState
 
+// AccountProfileFieldResults 是由公开 OpenAPI 契约生成的类型别名。
+type AccountProfileFieldResults = wire.AccountProfileFieldResults
+
+// AccountProfileFieldStatus 是由公开 OpenAPI 契约生成的类型别名。
+type AccountProfileFieldStatus = wire.AccountProfileFieldStatus
+
+// AccountProfileUpdateRequest 是由公开 OpenAPI 契约生成的类型别名。
+type AccountProfileUpdateRequest = wire.AccountProfileUpdateRequest
+
+// AccountProfileUpdateResult 是由公开 OpenAPI 契约生成的类型别名。
+type AccountProfileUpdateResult = wire.AccountProfileUpdateResult
+
 // AccountProfileUpdatedWebhookEvent 是由公开 OpenAPI 契约生成的类型别名。
 type AccountProfileUpdatedWebhookEvent = wire.AccountProfileUpdatedWebhookEvent
 
@@ -404,8 +416,8 @@ type ConversationHistoryMessage = wire.ConversationHistoryMessage
 // ConversationHistoryMessageDirection 是由公开 OpenAPI 契约生成的类型别名。
 type ConversationHistoryMessageDirection = wire.ConversationHistoryMessageDirection
 
-// ConversationHistoryRequest 是由公开 OpenAPI 契约生成的类型别名。
-type ConversationHistoryRequest = wire.ConversationHistoryRequest
+// ConversationHistoryRequest_Before 是由公开 OpenAPI 契约生成的类型别名。
+type ConversationHistoryRequest_Before = wire.ConversationHistoryRequest_Before
 
 // ConversationHistorySource 是由公开 OpenAPI 契约生成的类型别名。
 type ConversationHistorySource = wire.ConversationHistorySource
@@ -503,6 +515,12 @@ type Conversation_Extra = wire.Conversation_Extra
 // CreateAPIKeyRequestBody 是由公开 OpenAPI 契约生成的类型别名。
 type CreateAPIKeyRequestBody = wire.CreateAPIKeyJSONRequestBody
 
+// CreateAccountAuthSessionJSONBody 是由公开 OpenAPI 契约生成的类型别名。
+type CreateAccountAuthSessionJSONBody = wire.CreateAccountAuthSessionJSONBody
+
+// CreateAccountAuthSessionRequestBody 是由公开 OpenAPI 契约生成的类型别名。
+type CreateAccountAuthSessionRequestBody = wire.CreateAccountAuthSessionJSONRequestBody
+
 // CreateAccountParams 是由公开 OpenAPI 契约生成的类型别名。
 type CreateAccountParams = wire.CreateAccountParams
 
@@ -545,8 +563,17 @@ type Cursor = wire.Cursor
 // DeactivateWebhookEndpointParams 是由公开 OpenAPI 契约生成的类型别名。
 type DeactivateWebhookEndpointParams = wire.DeactivateWebhookEndpointParams
 
+// DeleteConversationJSONBody 是由公开 OpenAPI 契约生成的类型别名。
+type DeleteConversationJSONBody = wire.DeleteConversationJSONBody
+
+// DeleteConversationJSONBodyProviderDataLastMessageDirection 是由公开 OpenAPI 契约生成的类型别名。
+type DeleteConversationJSONBodyProviderDataLastMessageDirection = wire.DeleteConversationJSONBodyProviderDataLastMessageDirection
+
 // DeleteConversationLabelRequestBody 是由公开 OpenAPI 契约生成的类型别名。
 type DeleteConversationLabelRequestBody = wire.DeleteConversationLabelJSONRequestBody
+
+// DeleteConversationRequestBody 是由公开 OpenAPI 契约生成的类型别名。
+type DeleteConversationRequestBody = wire.DeleteConversationJSONRequestBody
 
 // DeleteWebhookEndpointParams 是由公开 OpenAPI 契约生成的类型别名。
 type DeleteWebhookEndpointParams = wire.DeleteWebhookEndpointParams
@@ -757,6 +784,15 @@ type GroupInviteLinkChange = wire.GroupInviteLinkChange
 
 // GroupInviteLinkChangeKind 是由公开 OpenAPI 契约生成的类型别名。
 type GroupInviteLinkChangeKind = wire.GroupInviteLinkChangeKind
+
+// GroupInviteMessagePayload 是由公开 OpenAPI 契约生成的类型别名。
+type GroupInviteMessagePayload = wire.GroupInviteMessagePayload
+
+// GroupInviteMessagePayloadGroupInvitePreviewSize 是由公开 OpenAPI 契约生成的类型别名。
+type GroupInviteMessagePayloadGroupInvitePreviewSize = wire.GroupInviteMessagePayloadGroupInvitePreviewSize
+
+// GroupInviteMessagePayloadType 是由公开 OpenAPI 契约生成的类型别名。
+type GroupInviteMessagePayloadType = wire.GroupInviteMessagePayloadType
 
 // GroupJoinApprovalModeRequest 是由公开 OpenAPI 契约生成的类型别名。
 type GroupJoinApprovalModeRequest = wire.GroupJoinApprovalModeRequest
@@ -1151,6 +1187,30 @@ type MessageOrderStatus = wire.MessageOrderStatus
 // MessagePayload 是由公开 OpenAPI 契约生成的类型别名。
 type MessagePayload = wire.MessagePayload
 
+// MessagePayment 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePayment = wire.MessagePayment
+
+// MessagePaymentKind 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePaymentKind = wire.MessagePaymentKind
+
+// MessagePaymentReceivedWebhookEvent 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePaymentReceivedWebhookEvent = wire.MessagePaymentReceivedWebhookEvent
+
+// MessagePaymentReceivedWebhookEventDataMessageType 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePaymentReceivedWebhookEventDataMessageType = wire.MessagePaymentReceivedWebhookEventDataMessageType
+
+// MessagePaymentReceivedWebhookEventProvider 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePaymentReceivedWebhookEventProvider = wire.MessagePaymentReceivedWebhookEventProvider
+
+// MessagePaymentReceivedWebhookEventType 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePaymentReceivedWebhookEventType = wire.MessagePaymentReceivedWebhookEventType
+
+// MessagePaymentReceivedWebhookEvent_Data 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePaymentReceivedWebhookEvent_Data = wire.MessagePaymentReceivedWebhookEvent_Data
+
+// MessagePaymentReceivedWebhookEvent_Data_Message 是由公开 OpenAPI 契约生成的类型别名。
+type MessagePaymentReceivedWebhookEvent_Data_Message = wire.MessagePaymentReceivedWebhookEvent_Data_Message
+
 // MessagePinChange 是由公开 OpenAPI 契约生成的类型别名。
 type MessagePinChange = wire.MessagePinChange
 
@@ -1355,6 +1415,9 @@ type MessageWithOptionalLiveLocation = wire.MessageWithOptionalLiveLocation
 // MessageWithOptionalPoll 是由公开 OpenAPI 契约生成的类型别名。
 type MessageWithOptionalPoll = wire.MessageWithOptionalPoll
 
+// MessageWithOptionalQuotedMessage 是由公开 OpenAPI 契约生成的类型别名。
+type MessageWithOptionalQuotedMessage = wire.MessageWithOptionalQuotedMessage
+
 // MessageWithOptionalReferral 是由公开 OpenAPI 契约生成的类型别名。
 type MessageWithOptionalReferral = wire.MessageWithOptionalReferral
 
@@ -1369,6 +1432,12 @@ type OkDataOk = wire.OkDataOk
 
 // PasskeyResponseRequest 是由公开 OpenAPI 契约生成的类型别名。
 type PasskeyResponseRequest = wire.PasskeyResponseRequest
+
+// PaymentCardMessage 是由公开 OpenAPI 契约生成的类型别名。
+type PaymentCardMessage = wire.PaymentCardMessage
+
+// PaymentCardMessageType 是由公开 OpenAPI 契约生成的类型别名。
+type PaymentCardMessageType = wire.PaymentCardMessageType
 
 // PinConversationRequestBody 是由公开 OpenAPI 契约生成的类型别名。
 type PinConversationRequestBody = wire.PinConversationJSONRequestBody
@@ -1451,6 +1520,45 @@ type QRAuthCheckDataAction = wire.QRAuthCheckDataAction
 // QRAuthCheckPayload 是由公开 OpenAPI 契约生成的类型别名。
 type QRAuthCheckPayload = wire.QRAuthCheckPayload
 
+// QuotedMessage 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessage = wire.QuotedMessage
+
+// QuotedMessageAttachment 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageAttachment = wire.QuotedMessageAttachment
+
+// QuotedMessageAttachmentType 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageAttachmentType = wire.QuotedMessageAttachmentType
+
+// QuotedMessageConversation 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageConversation = wire.QuotedMessageConversation
+
+// QuotedMessageDimensions 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageDimensions = wire.QuotedMessageDimensions
+
+// QuotedMessageKind 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageKind = wire.QuotedMessageKind
+
+// QuotedMessageSender 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageSender = wire.QuotedMessageSender
+
+// QuotedMessageSenderType 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageSenderType = wire.QuotedMessageSenderType
+
+// QuotedMessageWebhookEvent 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageWebhookEvent = wire.QuotedMessageWebhookEvent
+
+// QuotedMessageWebhookEventProvider 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageWebhookEventProvider = wire.QuotedMessageWebhookEventProvider
+
+// QuotedMessageWebhookEventType 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageWebhookEventType = wire.QuotedMessageWebhookEventType
+
+// QuotedMessageWebhookEvent_Data 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageWebhookEvent_Data = wire.QuotedMessageWebhookEvent_Data
+
+// QuotedMessageWebhookEvent_Data_Message 是由公开 OpenAPI 契约生成的类型别名。
+type QuotedMessageWebhookEvent_Data_Message = wire.QuotedMessageWebhookEvent_Data_Message
+
 // ReactMessageRequestBody 是由公开 OpenAPI 契约生成的类型别名。
 type ReactMessageRequestBody = wire.ReactMessageJSONRequestBody
 
@@ -1474,9 +1582,6 @@ type ReplyPostCommentRequestBody = wire.ReplyPostCommentJSONRequestBody
 
 // ReplyTo 是由公开 OpenAPI 契约生成的类型别名。
 type ReplyTo = wire.ReplyTo
-
-// RequestConversationHistoryRequestBody 是由公开 OpenAPI 契约生成的类型别名。
-type RequestConversationHistoryRequestBody = wire.RequestConversationHistoryJSONRequestBody
 
 // ResponseMeta 是由公开 OpenAPI 契约生成的类型别名。
 type ResponseMeta = wire.ResponseMeta
@@ -1574,6 +1679,36 @@ type TextMessagePayload = wire.TextMessagePayload
 // TextMessagePayloadType 是由公开 OpenAPI 契约生成的类型别名。
 type TextMessagePayloadType = wire.TextMessagePayloadType
 
+// TikTokSessionCookie 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSessionCookie = wire.TikTokSessionCookie
+
+// TikTokSessionImportParams 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSessionImportParams = wire.TikTokSessionImportParams
+
+// TikTokSharedPostMessage 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostMessage = wire.TikTokSharedPostMessage
+
+// TikTokSharedPostMessageType 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostMessageType = wire.TikTokSharedPostMessageType
+
+// TikTokSharedPostReceivedWebhookEvent 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostReceivedWebhookEvent = wire.TikTokSharedPostReceivedWebhookEvent
+
+// TikTokSharedPostReceivedWebhookEventDataMessageType 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostReceivedWebhookEventDataMessageType = wire.TikTokSharedPostReceivedWebhookEventDataMessageType
+
+// TikTokSharedPostReceivedWebhookEventProvider 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostReceivedWebhookEventProvider = wire.TikTokSharedPostReceivedWebhookEventProvider
+
+// TikTokSharedPostReceivedWebhookEventType 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostReceivedWebhookEventType = wire.TikTokSharedPostReceivedWebhookEventType
+
+// TikTokSharedPostReceivedWebhookEvent_Data 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostReceivedWebhookEvent_Data = wire.TikTokSharedPostReceivedWebhookEvent_Data
+
+// TikTokSharedPostReceivedWebhookEvent_Data_Message 是由公开 OpenAPI 契约生成的类型别名。
+type TikTokSharedPostReceivedWebhookEvent_Data_Message = wire.TikTokSharedPostReceivedWebhookEvent_Data_Message
+
 // UnblockContactRequestBody 是由公开 OpenAPI 契约生成的类型别名。
 type UnblockContactRequestBody = wire.UnblockContactJSONRequestBody
 
@@ -1585,6 +1720,9 @@ type UnpinConversationRequestBody = wire.UnpinConversationJSONRequestBody
 
 // UpdateAPIKeyStatusRequestBody 是由公开 OpenAPI 契约生成的类型别名。
 type UpdateAPIKeyStatusRequestBody = wire.UpdateAPIKeyStatusJSONRequestBody
+
+// UpdateAccountProfileRequestBody 是由公开 OpenAPI 契约生成的类型别名。
+type UpdateAccountProfileRequestBody = wire.UpdateAccountProfileJSONRequestBody
 
 // UpdateAccountRequestBody 是由公开 OpenAPI 契约生成的类型别名。
 type UpdateAccountRequestBody = wire.UpdateAccountJSONRequestBody
@@ -1657,6 +1795,27 @@ type WhatsAppContactCreateOptions = wire.WhatsAppContactCreateOptions
 
 // WhatsAppDeviceID 是由公开 OpenAPI 契约生成的类型别名。
 type WhatsAppDeviceID = wire.WhatsAppDeviceID
+
+// WhatsAppGroupMentionAllWebhookEvent 是由公开 OpenAPI 契约生成的类型别名。
+type WhatsAppGroupMentionAllWebhookEvent = wire.WhatsAppGroupMentionAllWebhookEvent
+
+// WhatsAppGroupMentionAllWebhookEventDataConversationType 是由公开 OpenAPI 契约生成的类型别名。
+type WhatsAppGroupMentionAllWebhookEventDataConversationType = wire.WhatsAppGroupMentionAllWebhookEventDataConversationType
+
+// WhatsAppGroupMentionAllWebhookEventProvider 是由公开 OpenAPI 契约生成的类型别名。
+type WhatsAppGroupMentionAllWebhookEventProvider = wire.WhatsAppGroupMentionAllWebhookEventProvider
+
+// WhatsAppGroupMentionAllWebhookEventType 是由公开 OpenAPI 契约生成的类型别名。
+type WhatsAppGroupMentionAllWebhookEventType = wire.WhatsAppGroupMentionAllWebhookEventType
+
+// WhatsAppGroupMentionAllWebhookEvent_Data 是由公开 OpenAPI 契约生成的类型别名。
+type WhatsAppGroupMentionAllWebhookEvent_Data = wire.WhatsAppGroupMentionAllWebhookEvent_Data
+
+// WhatsAppGroupMentionAllWebhookEvent_Data_Conversation 是由公开 OpenAPI 契约生成的类型别名。
+type WhatsAppGroupMentionAllWebhookEvent_Data_Conversation = wire.WhatsAppGroupMentionAllWebhookEvent_Data_Conversation
+
+// WhatsAppGroupMentionAllWebhookEvent_Data_Message 是由公开 OpenAPI 契约生成的类型别名。
+type WhatsAppGroupMentionAllWebhookEvent_Data_Message = wire.WhatsAppGroupMentionAllWebhookEvent_Data_Message
 
 // WhatsAppMessageDeviceSender 是由公开 OpenAPI 契约生成的类型别名。
 type WhatsAppMessageDeviceSender = wire.WhatsAppMessageDeviceSender
@@ -1748,14 +1907,28 @@ const (
 	AccountOperationStateREVIEW AccountOperationState = wire.AccountOperationStateREVIEW
 	// AccountOperationStateSUCCEEDED 是 AccountOperationState 的受支持枚举值。
 	AccountOperationStateSUCCEEDED AccountOperationState = wire.AccountOperationStateSUCCEEDED
+	// AccountProfileFieldStatusConfirmed 是 AccountProfileFieldStatus 的受支持枚举值。
+	AccountProfileFieldStatusConfirmed AccountProfileFieldStatus = wire.AccountProfileFieldStatusConfirmed
+	// AccountProfileFieldStatusNotAttempted 是 AccountProfileFieldStatus 的受支持枚举值。
+	AccountProfileFieldStatusNotAttempted AccountProfileFieldStatus = wire.AccountProfileFieldStatusNotAttempted
+	// AccountProfileFieldStatusNotReady 是 AccountProfileFieldStatus 的受支持枚举值。
+	AccountProfileFieldStatusNotReady AccountProfileFieldStatus = wire.AccountProfileFieldStatusNotReady
+	// AccountProfileFieldStatusRejected 是 AccountProfileFieldStatus 的受支持枚举值。
+	AccountProfileFieldStatusRejected AccountProfileFieldStatus = wire.AccountProfileFieldStatusRejected
+	// AccountProfileFieldStatusSent 是 AccountProfileFieldStatus 的受支持枚举值。
+	AccountProfileFieldStatusSent AccountProfileFieldStatus = wire.AccountProfileFieldStatusSent
+	// AccountProfileFieldStatusUnknown 是 AccountProfileFieldStatus 的受支持枚举值。
+	AccountProfileFieldStatusUnknown AccountProfileFieldStatus = wire.AccountProfileFieldStatusUnknown
+	// AccountProfileFieldStatusUnsupported 是 AccountProfileFieldStatus 的受支持枚举值。
+	AccountProfileFieldStatusUnsupported AccountProfileFieldStatus = wire.AccountProfileFieldStatusUnsupported
 	// AccountProfileUpdatedWebhookEventDataEventChangedFieldsAvatarURL 是 AccountProfileUpdatedWebhookEventDataEventChangedFields 的受支持枚举值。
-	AccountProfileUpdatedWebhookEventDataEventChangedFieldsAvatarURL AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.AvatarURL
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsAvatarURL AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.AccountProfileUpdatedWebhookEventDataEventChangedFieldsAvatarURL
 	// AccountProfileUpdatedWebhookEventDataEventChangedFieldsBusinessName 是 AccountProfileUpdatedWebhookEventDataEventChangedFields 的受支持枚举值。
-	AccountProfileUpdatedWebhookEventDataEventChangedFieldsBusinessName AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.BusinessName
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsBusinessName AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.AccountProfileUpdatedWebhookEventDataEventChangedFieldsBusinessName
 	// AccountProfileUpdatedWebhookEventDataEventChangedFieldsDisplayName 是 AccountProfileUpdatedWebhookEventDataEventChangedFields 的受支持枚举值。
-	AccountProfileUpdatedWebhookEventDataEventChangedFieldsDisplayName AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.DisplayName
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsDisplayName AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.AccountProfileUpdatedWebhookEventDataEventChangedFieldsDisplayName
 	// AccountProfileUpdatedWebhookEventDataEventChangedFieldsPushName 是 AccountProfileUpdatedWebhookEventDataEventChangedFields 的受支持枚举值。
-	AccountProfileUpdatedWebhookEventDataEventChangedFieldsPushName AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.PushName
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsPushName AccountProfileUpdatedWebhookEventDataEventChangedFields = wire.AccountProfileUpdatedWebhookEventDataEventChangedFieldsPushName
 	// AccountProfileUpdatedWebhookEventDataEventKindAccountProfileUpdated 是 AccountProfileUpdatedWebhookEventDataEventKind 的受支持枚举值。
 	AccountProfileUpdatedWebhookEventDataEventKindAccountProfileUpdated AccountProfileUpdatedWebhookEventDataEventKind = wire.AccountProfileUpdatedWebhookEventDataEventKindAccountProfileUpdated
 	// AccountProfileUpdatedWebhookEventDataEventSourceAvatarChange 是 AccountProfileUpdatedWebhookEventDataEventSource 的受支持枚举值。
@@ -1961,15 +2134,27 @@ const (
 	// ContactMessagePayloadTypeContact 是 ContactMessagePayloadType 的受支持枚举值。
 	ContactMessagePayloadTypeContact ContactMessagePayloadType = wire.ContactMessagePayloadTypeContact
 	// ContactUpdateChangeChangedFieldsAddressBookFirstName 是 ContactUpdateChangeChangedFields 的受支持枚举值。
-	ContactUpdateChangeChangedFieldsAddressBookFirstName ContactUpdateChangeChangedFields = wire.AddressBookFirstName
+	ContactUpdateChangeChangedFieldsAddressBookFirstName ContactUpdateChangeChangedFields = wire.ContactUpdateChangeChangedFieldsAddressBookFirstName
 	// ContactUpdateChangeChangedFieldsAddressBookFullName 是 ContactUpdateChangeChangedFields 的受支持枚举值。
-	ContactUpdateChangeChangedFieldsAddressBookFullName ContactUpdateChangeChangedFields = wire.AddressBookFullName
+	ContactUpdateChangeChangedFieldsAddressBookFullName ContactUpdateChangeChangedFields = wire.ContactUpdateChangeChangedFieldsAddressBookFullName
+	// ContactUpdateChangeChangedFieldsAvatarURL 是 ContactUpdateChangeChangedFields 的受支持枚举值。
+	ContactUpdateChangeChangedFieldsAvatarURL ContactUpdateChangeChangedFields = wire.ContactUpdateChangeChangedFieldsAvatarURL
+	// ContactUpdateChangeChangedFieldsNote 是 ContactUpdateChangeChangedFields 的受支持枚举值。
+	ContactUpdateChangeChangedFieldsNote ContactUpdateChangeChangedFields = wire.ContactUpdateChangeChangedFieldsNote
+	// ContactUpdateChangeChangedFieldsPushName 是 ContactUpdateChangeChangedFields 的受支持枚举值。
+	ContactUpdateChangeChangedFieldsPushName ContactUpdateChangeChangedFields = wire.ContactUpdateChangeChangedFieldsPushName
 	// ContactUpdateChangeKindContactUpdated 是 ContactUpdateChangeKind 的受支持枚举值。
 	ContactUpdateChangeKindContactUpdated ContactUpdateChangeKind = wire.ContactUpdateChangeKindContactUpdated
 	// ContactUpdateChangeSourceAddressBook 是 ContactUpdateChangeSource 的受支持枚举值。
 	ContactUpdateChangeSourceAddressBook ContactUpdateChangeSource = wire.ContactUpdateChangeSourceAddressBook
+	// ContactUpdateChangeSourceAvatarChange 是 ContactUpdateChangeSource 的受支持枚举值。
+	ContactUpdateChangeSourceAvatarChange ContactUpdateChangeSource = wire.ContactUpdateChangeSourceAvatarChange
 	// ContactUpdateChangeSourceFullSync 是 ContactUpdateChangeSource 的受支持枚举值。
 	ContactUpdateChangeSourceFullSync ContactUpdateChangeSource = wire.ContactUpdateChangeSourceFullSync
+	// ContactUpdateChangeSourceNote 是 ContactUpdateChangeSource 的受支持枚举值。
+	ContactUpdateChangeSourceNote ContactUpdateChangeSource = wire.ContactUpdateChangeSourceNote
+	// ContactUpdateChangeSourcePushName 是 ContactUpdateChangeSource 的受支持枚举值。
+	ContactUpdateChangeSourcePushName ContactUpdateChangeSource = wire.ContactUpdateChangeSourcePushName
 	// ContactUpdatedWebhookEventTypeContactUpdated 是 ContactUpdatedWebhookEventType 的受支持枚举值。
 	ContactUpdatedWebhookEventTypeContactUpdated ContactUpdatedWebhookEventType = wire.ContactUpdatedWebhookEventTypeContactUpdated
 	// ConversationDisappearingMessagesChangeChangeTypeDisappearingMessages 是 ConversationDisappearingMessagesChangeChangeType 的受支持枚举值。
@@ -2028,6 +2213,10 @@ const (
 	CreateCallRequestMediaTypeVideo CreateCallRequestMediaType = wire.CreateCallRequestMediaTypeVideo
 	// CreateCallRequestMediaTypeVoice 是 CreateCallRequestMediaType 的受支持枚举值。
 	CreateCallRequestMediaTypeVoice CreateCallRequestMediaType = wire.CreateCallRequestMediaTypeVoice
+	// DeleteConversationJSONBodyProviderDataLastMessageDirectionInbound 是 DeleteConversationJSONBodyProviderDataLastMessageDirection 的受支持枚举值。
+	DeleteConversationJSONBodyProviderDataLastMessageDirectionInbound DeleteConversationJSONBodyProviderDataLastMessageDirection = wire.DeleteConversationJSONBodyProviderDataLastMessageDirectionInbound
+	// DeleteConversationJSONBodyProviderDataLastMessageDirectionOutbound 是 DeleteConversationJSONBodyProviderDataLastMessageDirection 的受支持枚举值。
+	DeleteConversationJSONBodyProviderDataLastMessageDirectionOutbound DeleteConversationJSONBodyProviderDataLastMessageDirection = wire.DeleteConversationJSONBodyProviderDataLastMessageDirectionOutbound
 	// EndedCallDataDirectionInbound 是 EndedCallDataDirection 的受支持枚举值。
 	EndedCallDataDirectionInbound EndedCallDataDirection = wire.EndedCallDataDirectionInbound
 	// EndedCallDataDirectionOutbound 是 EndedCallDataDirection 的受支持枚举值。
@@ -2100,6 +2289,12 @@ const (
 	GroupAnnouncementChangeKindAnnouncementChanged GroupAnnouncementChangeKind = wire.AnnouncementChanged
 	// GroupInviteLinkChangeKindInviteLinkChanged 是 GroupInviteLinkChangeKind 的受支持枚举值。
 	GroupInviteLinkChangeKindInviteLinkChanged GroupInviteLinkChangeKind = wire.InviteLinkChanged
+	// GroupInviteMessagePayloadGroupInvitePreviewSizeLarge 是 GroupInviteMessagePayloadGroupInvitePreviewSize 的受支持枚举值。
+	GroupInviteMessagePayloadGroupInvitePreviewSizeLarge GroupInviteMessagePayloadGroupInvitePreviewSize = wire.Large
+	// GroupInviteMessagePayloadGroupInvitePreviewSizeSmall 是 GroupInviteMessagePayloadGroupInvitePreviewSize 的受支持枚举值。
+	GroupInviteMessagePayloadGroupInvitePreviewSizeSmall GroupInviteMessagePayloadGroupInvitePreviewSize = wire.Small
+	// GroupInviteMessagePayloadTypeGroupInvite 是 GroupInviteMessagePayloadType 的受支持枚举值。
+	GroupInviteMessagePayloadTypeGroupInvite GroupInviteMessagePayloadType = wire.GroupInvite
 	// GroupJoinRequestsUpdateRequestActionApprove 是 GroupJoinRequestsUpdateRequestAction 的受支持枚举值。
 	GroupJoinRequestsUpdateRequestActionApprove GroupJoinRequestsUpdateRequestAction = wire.Approve
 	// GroupJoinRequestsUpdateRequestActionReject 是 GroupJoinRequestsUpdateRequestAction 的受支持枚举值。
@@ -2228,6 +2423,16 @@ const (
 	MessageOrderStatusDeclined MessageOrderStatus = wire.MessageOrderStatusDeclined
 	// MessageOrderStatusInquiry 是 MessageOrderStatus 的受支持枚举值。
 	MessageOrderStatusInquiry MessageOrderStatus = wire.MessageOrderStatusInquiry
+	// MessagePaymentKindPaymentInfo 是 MessagePaymentKind 的受支持枚举值。
+	MessagePaymentKindPaymentInfo MessagePaymentKind = wire.PaymentInfo
+	// MessagePaymentKindReviewAndPay 是 MessagePaymentKind 的受支持枚举值。
+	MessagePaymentKindReviewAndPay MessagePaymentKind = wire.ReviewAndPay
+	// MessagePaymentReceivedWebhookEventDataMessageTypePayment 是 MessagePaymentReceivedWebhookEventDataMessageType 的受支持枚举值。
+	MessagePaymentReceivedWebhookEventDataMessageTypePayment MessagePaymentReceivedWebhookEventDataMessageType = wire.MessagePaymentReceivedWebhookEventDataMessageTypePayment
+	// MessagePaymentReceivedWebhookEventProviderWhatsapp 是 MessagePaymentReceivedWebhookEventProvider 的受支持枚举值。
+	MessagePaymentReceivedWebhookEventProviderWhatsapp MessagePaymentReceivedWebhookEventProvider = wire.MessagePaymentReceivedWebhookEventProviderWhatsapp
+	// MessagePaymentReceivedWebhookEventTypeMessageReceived 是 MessagePaymentReceivedWebhookEventType 的受支持枚举值。
+	MessagePaymentReceivedWebhookEventTypeMessageReceived MessagePaymentReceivedWebhookEventType = wire.MessagePaymentReceivedWebhookEventTypeMessageReceived
 	// MessagePinChangeChangeTypeMessagePin 是 MessagePinChangeChangeType 的受支持枚举值。
 	MessagePinChangeChangeTypeMessagePin MessagePinChangeChangeType = wire.MessagePin
 	// MessagePinChangeKindMessageUpdated 是 MessagePinChangeKind 的受支持枚举值。
@@ -2304,6 +2509,8 @@ const (
 	MessageReferralWebhookEventTypeMessageUpdated MessageReferralWebhookEventType = wire.MessageReferralWebhookEventTypeMessageUpdated
 	// OkDataOkTrue 是 OkDataOk 的受支持枚举值。
 	OkDataOkTrue OkDataOk = wire.OkDataOkTrue
+	// PaymentCardMessageTypePayment 是 PaymentCardMessageType 的受支持枚举值。
+	PaymentCardMessageTypePayment PaymentCardMessageType = wire.PaymentCardMessageTypePayment
 	// PollMessagePayloadTypePoll 是 PollMessagePayloadType 的受支持枚举值。
 	PollMessagePayloadTypePoll PollMessagePayloadType = wire.PollMessagePayloadTypePoll
 	// PostCommentCreatedWebhookEventProviderTiktok 是 PostCommentCreatedWebhookEventProvider 的受支持枚举值。
@@ -2352,6 +2559,30 @@ const (
 	ProviderNameZalo ProviderName = wire.ProviderNameZalo
 	// QRAuthCheckDataActionCheckQRAuth 是 QRAuthCheckDataAction 的受支持枚举值。
 	QRAuthCheckDataActionCheckQRAuth QRAuthCheckDataAction = wire.CheckQRAuth
+	// QuotedMessageAttachmentTypeAudio 是 QuotedMessageAttachmentType 的受支持枚举值。
+	QuotedMessageAttachmentTypeAudio QuotedMessageAttachmentType = wire.QuotedMessageAttachmentTypeAudio
+	// QuotedMessageAttachmentTypeDocument 是 QuotedMessageAttachmentType 的受支持枚举值。
+	QuotedMessageAttachmentTypeDocument QuotedMessageAttachmentType = wire.QuotedMessageAttachmentTypeDocument
+	// QuotedMessageAttachmentTypeImage 是 QuotedMessageAttachmentType 的受支持枚举值。
+	QuotedMessageAttachmentTypeImage QuotedMessageAttachmentType = wire.QuotedMessageAttachmentTypeImage
+	// QuotedMessageAttachmentTypeVideo 是 QuotedMessageAttachmentType 的受支持枚举值。
+	QuotedMessageAttachmentTypeVideo QuotedMessageAttachmentType = wire.QuotedMessageAttachmentTypeVideo
+	// QuotedMessageKindMessage 是 QuotedMessageKind 的受支持枚举值。
+	QuotedMessageKindMessage QuotedMessageKind = wire.Message
+	// QuotedMessageKindStatus 是 QuotedMessageKind 的受支持枚举值。
+	QuotedMessageKindStatus QuotedMessageKind = wire.Status
+	// QuotedMessageSenderTypeBot 是 QuotedMessageSenderType 的受支持枚举值。
+	QuotedMessageSenderTypeBot QuotedMessageSenderType = wire.QuotedMessageSenderTypeBot
+	// QuotedMessageSenderTypeUser 是 QuotedMessageSenderType 的受支持枚举值。
+	QuotedMessageSenderTypeUser QuotedMessageSenderType = wire.QuotedMessageSenderTypeUser
+	// QuotedMessageWebhookEventProviderWhatsapp 是 QuotedMessageWebhookEventProvider 的受支持枚举值。
+	QuotedMessageWebhookEventProviderWhatsapp QuotedMessageWebhookEventProvider = wire.QuotedMessageWebhookEventProviderWhatsapp
+	// QuotedMessageWebhookEventTypeConversationHistory 是 QuotedMessageWebhookEventType 的受支持枚举值。
+	QuotedMessageWebhookEventTypeConversationHistory QuotedMessageWebhookEventType = wire.QuotedMessageWebhookEventTypeConversationHistory
+	// QuotedMessageWebhookEventTypeMessageReceived 是 QuotedMessageWebhookEventType 的受支持枚举值。
+	QuotedMessageWebhookEventTypeMessageReceived QuotedMessageWebhookEventType = wire.QuotedMessageWebhookEventTypeMessageReceived
+	// QuotedMessageWebhookEventTypeMessageUpdated 是 QuotedMessageWebhookEventType 的受支持枚举值。
+	QuotedMessageWebhookEventTypeMessageUpdated QuotedMessageWebhookEventType = wire.QuotedMessageWebhookEventTypeMessageUpdated
 	// RuntimeActionResultActionReconnect 是 RuntimeActionResultAction 的受支持枚举值。
 	RuntimeActionResultActionReconnect RuntimeActionResultAction = wire.Reconnect
 	// RuntimeActionResultActionRefreshStatus 是 RuntimeActionResultAction 的受支持枚举值。
@@ -2432,6 +2663,14 @@ const (
 	StickerMessagePayloadTypeSticker StickerMessagePayloadType = wire.StickerMessagePayloadTypeSticker
 	// TextMessagePayloadTypeText 是 TextMessagePayloadType 的受支持枚举值。
 	TextMessagePayloadTypeText TextMessagePayloadType = wire.TextMessagePayloadTypeText
+	// TikTokSharedPostMessageTypeSharedPost 是 TikTokSharedPostMessageType 的受支持枚举值。
+	TikTokSharedPostMessageTypeSharedPost TikTokSharedPostMessageType = wire.TikTokSharedPostMessageTypeSharedPost
+	// TikTokSharedPostReceivedWebhookEventDataMessageTypeSharedPost 是 TikTokSharedPostReceivedWebhookEventDataMessageType 的受支持枚举值。
+	TikTokSharedPostReceivedWebhookEventDataMessageTypeSharedPost TikTokSharedPostReceivedWebhookEventDataMessageType = wire.TikTokSharedPostReceivedWebhookEventDataMessageTypeSharedPost
+	// TikTokSharedPostReceivedWebhookEventProviderTiktok 是 TikTokSharedPostReceivedWebhookEventProvider 的受支持枚举值。
+	TikTokSharedPostReceivedWebhookEventProviderTiktok TikTokSharedPostReceivedWebhookEventProvider = wire.TikTokSharedPostReceivedWebhookEventProviderTiktok
+	// TikTokSharedPostReceivedWebhookEventTypeMessageReceived 是 TikTokSharedPostReceivedWebhookEventType 的受支持枚举值。
+	TikTokSharedPostReceivedWebhookEventTypeMessageReceived TikTokSharedPostReceivedWebhookEventType = wire.TikTokSharedPostReceivedWebhookEventTypeMessageReceived
 	// WebhookEndpointRequestStatusActive 是 WebhookEndpointRequestStatus 的受支持枚举值。
 	WebhookEndpointRequestStatusActive WebhookEndpointRequestStatus = wire.WebhookEndpointRequestStatusActive
 	// WebhookEndpointRequestStatusInactive 是 WebhookEndpointRequestStatus 的受支持枚举值。
@@ -2466,6 +2705,14 @@ const (
 	WhatsAppAccountAuthFailedWebhookEventProviderWhatsapp WhatsAppAccountAuthFailedWebhookEventProvider = wire.WhatsAppAccountAuthFailedWebhookEventProviderWhatsapp
 	// WhatsAppAccountAuthFailedWebhookEventTypeAccountAuthFailed 是 WhatsAppAccountAuthFailedWebhookEventType 的受支持枚举值。
 	WhatsAppAccountAuthFailedWebhookEventTypeAccountAuthFailed WhatsAppAccountAuthFailedWebhookEventType = wire.WhatsAppAccountAuthFailedWebhookEventTypeAccountAuthFailed
+	// WhatsAppGroupMentionAllWebhookEventDataConversationTypeGroup 是 WhatsAppGroupMentionAllWebhookEventDataConversationType 的受支持枚举值。
+	WhatsAppGroupMentionAllWebhookEventDataConversationTypeGroup WhatsAppGroupMentionAllWebhookEventDataConversationType = wire.WhatsAppGroupMentionAllWebhookEventDataConversationTypeGroup
+	// WhatsAppGroupMentionAllWebhookEventProviderWhatsapp 是 WhatsAppGroupMentionAllWebhookEventProvider 的受支持枚举值。
+	WhatsAppGroupMentionAllWebhookEventProviderWhatsapp WhatsAppGroupMentionAllWebhookEventProvider = wire.WhatsAppGroupMentionAllWebhookEventProviderWhatsapp
+	// WhatsAppGroupMentionAllWebhookEventTypeMessageReceived 是 WhatsAppGroupMentionAllWebhookEventType 的受支持枚举值。
+	WhatsAppGroupMentionAllWebhookEventTypeMessageReceived WhatsAppGroupMentionAllWebhookEventType = wire.WhatsAppGroupMentionAllWebhookEventTypeMessageReceived
+	// WhatsAppGroupMentionAllWebhookEventTypeMessageUpdated 是 WhatsAppGroupMentionAllWebhookEventType 的受支持枚举值。
+	WhatsAppGroupMentionAllWebhookEventTypeMessageUpdated WhatsAppGroupMentionAllWebhookEventType = wire.WhatsAppGroupMentionAllWebhookEventTypeMessageUpdated
 	// WhatsAppMessageDeviceWebhookEventDataMessageDirectionInbound 是 WhatsAppMessageDeviceWebhookEventDataMessageDirection 的受支持枚举值。
 	WhatsAppMessageDeviceWebhookEventDataMessageDirectionInbound WhatsAppMessageDeviceWebhookEventDataMessageDirection = wire.WhatsAppMessageDeviceWebhookEventDataMessageDirectionInbound
 	// WhatsAppMessageDeviceWebhookEventDataMessageDirectionOutbound 是 WhatsAppMessageDeviceWebhookEventDataMessageDirection 的受支持枚举值。

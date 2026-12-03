@@ -1,8 +1,20 @@
-# Migration to 0.2.0
+# Upgrade to 0.3.0
 
 [English](migration.md) | [简体中文](zh-CN/migration.md)
 
-This guide covers `github.com/Unify-Port/UnifyPort-SDK-GO` `0.1.0` → `0.2.0`. Version `0.2.0` is prepared in source and remains unreleased. Review these changes before upgrading: pre-1.0 minor versions can contain breaking changes.
+For the upgrade from `0.2.0` to `0.3.0`, review the method and type changes below.
+
+## 0.3.0 (unreleased)
+
+This version adds `UpdateAccountProfile` for online WhatsApp Protocol accounts and `DeleteConversation` for WhatsApp. On HTTP 207 inspect both profile field outcomes. An acknowledged deletion is confirmed separately by the device event. Verify an uncertain write before repeating it.
+
+Hosted authorization accepts an optional HTTPS `redirect_url`; calls without a body remain valid. TikTok session imports support cookies, and private history uses the conversation's `history_cursor` in `before.cursor`, followed by `next_cursor`. WhatsApp history continues to use native message anchors. WhatsApp group invite cards and voice playback receipts are included.
+
+Webhook types now cover quoted messages, group-wide mentions, PIX payment cards, TikTok shared posts and sparse contact changes. Treat missing fields as unchanged and empty strings as explicit clears where documented. Existing Facebook receiver types remain available.
+
+In Go, read the matching `result.Data.Status200` or `result.Data.Status207` branch. Set `RequestConversationHistoryRequestBody.BeforeCursor` for TikTok or keep `Before` for WhatsApp. Check `AddressBook != nil` before reading a contact patch.
+
+## Earlier migrations
 
 ## Account and response changes
 

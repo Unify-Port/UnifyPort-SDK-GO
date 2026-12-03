@@ -177,24 +177,111 @@ func (e AccountOperationState) Valid() bool {
 	}
 }
 
+// Defines values for AccountProfileFieldStatus.
+const (
+	AccountProfileFieldStatusConfirmed    AccountProfileFieldStatus = "confirmed"
+	AccountProfileFieldStatusNotAttempted AccountProfileFieldStatus = "not_attempted"
+	AccountProfileFieldStatusNotReady     AccountProfileFieldStatus = "not_ready"
+	AccountProfileFieldStatusRejected     AccountProfileFieldStatus = "rejected"
+	AccountProfileFieldStatusSent         AccountProfileFieldStatus = "sent"
+	AccountProfileFieldStatusUnknown      AccountProfileFieldStatus = "unknown"
+	AccountProfileFieldStatusUnsupported  AccountProfileFieldStatus = "unsupported"
+)
+
+// Valid indicates whether the value is a known member of the AccountProfileFieldStatus enum.
+func (e AccountProfileFieldStatus) Valid() bool {
+	switch e {
+	case AccountProfileFieldStatusConfirmed:
+		return true
+	case AccountProfileFieldStatusNotAttempted:
+		return true
+	case AccountProfileFieldStatusNotReady:
+		return true
+	case AccountProfileFieldStatusRejected:
+		return true
+	case AccountProfileFieldStatusSent:
+		return true
+	case AccountProfileFieldStatusUnknown:
+		return true
+	case AccountProfileFieldStatusUnsupported:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccountProfileUpdateResult0Status.
+const (
+	AccountProfileUpdateResult0StatusConfirmed AccountProfileUpdateResult0Status = "confirmed"
+	AccountProfileUpdateResult0StatusSent      AccountProfileUpdateResult0Status = "sent"
+)
+
+// Valid indicates whether the value is a known member of the AccountProfileUpdateResult0Status enum.
+func (e AccountProfileUpdateResult0Status) Valid() bool {
+	switch e {
+	case AccountProfileUpdateResult0StatusConfirmed:
+		return true
+	case AccountProfileUpdateResult0StatusSent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccountProfileUpdateResult1AvatarURL.
+const (
+	AccountProfileUpdateResult1AvatarURLConfirmed AccountProfileUpdateResult1AvatarURL = "confirmed"
+	AccountProfileUpdateResult1AvatarURLSent      AccountProfileUpdateResult1AvatarURL = "sent"
+)
+
+// Valid indicates whether the value is a known member of the AccountProfileUpdateResult1AvatarURL enum.
+func (e AccountProfileUpdateResult1AvatarURL) Valid() bool {
+	switch e {
+	case AccountProfileUpdateResult1AvatarURLConfirmed:
+		return true
+	case AccountProfileUpdateResult1AvatarURLSent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccountProfileUpdateResult1DisplayName.
+const (
+	AccountProfileUpdateResult1DisplayNameConfirmed AccountProfileUpdateResult1DisplayName = "confirmed"
+	AccountProfileUpdateResult1DisplayNameSent      AccountProfileUpdateResult1DisplayName = "sent"
+)
+
+// Valid indicates whether the value is a known member of the AccountProfileUpdateResult1DisplayName enum.
+func (e AccountProfileUpdateResult1DisplayName) Valid() bool {
+	switch e {
+	case AccountProfileUpdateResult1DisplayNameConfirmed:
+		return true
+	case AccountProfileUpdateResult1DisplayNameSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AccountProfileUpdatedWebhookEventDataEventChangedFields.
 const (
-	AvatarURL    AccountProfileUpdatedWebhookEventDataEventChangedFields = "avatar_url"
-	BusinessName AccountProfileUpdatedWebhookEventDataEventChangedFields = "business_name"
-	DisplayName  AccountProfileUpdatedWebhookEventDataEventChangedFields = "display_name"
-	PushName     AccountProfileUpdatedWebhookEventDataEventChangedFields = "push_name"
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsAvatarURL    AccountProfileUpdatedWebhookEventDataEventChangedFields = "avatar_url"
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsBusinessName AccountProfileUpdatedWebhookEventDataEventChangedFields = "business_name"
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsDisplayName  AccountProfileUpdatedWebhookEventDataEventChangedFields = "display_name"
+	AccountProfileUpdatedWebhookEventDataEventChangedFieldsPushName     AccountProfileUpdatedWebhookEventDataEventChangedFields = "push_name"
 )
 
 // Valid indicates whether the value is a known member of the AccountProfileUpdatedWebhookEventDataEventChangedFields enum.
 func (e AccountProfileUpdatedWebhookEventDataEventChangedFields) Valid() bool {
 	switch e {
-	case AvatarURL:
+	case AccountProfileUpdatedWebhookEventDataEventChangedFieldsAvatarURL:
 		return true
-	case BusinessName:
+	case AccountProfileUpdatedWebhookEventDataEventChangedFieldsBusinessName:
 		return true
-	case DisplayName:
+	case AccountProfileUpdatedWebhookEventDataEventChangedFieldsDisplayName:
 		return true
-	case PushName:
+	case AccountProfileUpdatedWebhookEventDataEventChangedFieldsPushName:
 		return true
 	default:
 		return false
@@ -1193,16 +1280,25 @@ func (e ContactMessagePayloadType) Valid() bool {
 
 // Defines values for ContactUpdateChangeChangedFields.
 const (
-	AddressBookFirstName ContactUpdateChangeChangedFields = "address_book.first_name"
-	AddressBookFullName  ContactUpdateChangeChangedFields = "address_book.full_name"
+	ContactUpdateChangeChangedFieldsAddressBookFirstName ContactUpdateChangeChangedFields = "address_book.first_name"
+	ContactUpdateChangeChangedFieldsAddressBookFullName  ContactUpdateChangeChangedFields = "address_book.full_name"
+	ContactUpdateChangeChangedFieldsAvatarURL            ContactUpdateChangeChangedFields = "avatar_url"
+	ContactUpdateChangeChangedFieldsNote                 ContactUpdateChangeChangedFields = "note"
+	ContactUpdateChangeChangedFieldsPushName             ContactUpdateChangeChangedFields = "push_name"
 )
 
 // Valid indicates whether the value is a known member of the ContactUpdateChangeChangedFields enum.
 func (e ContactUpdateChangeChangedFields) Valid() bool {
 	switch e {
-	case AddressBookFirstName:
+	case ContactUpdateChangeChangedFieldsAddressBookFirstName:
 		return true
-	case AddressBookFullName:
+	case ContactUpdateChangeChangedFieldsAddressBookFullName:
+		return true
+	case ContactUpdateChangeChangedFieldsAvatarURL:
+		return true
+	case ContactUpdateChangeChangedFieldsNote:
+		return true
+	case ContactUpdateChangeChangedFieldsPushName:
 		return true
 	default:
 		return false
@@ -1226,8 +1322,11 @@ func (e ContactUpdateChangeKind) Valid() bool {
 
 // Defines values for ContactUpdateChangeSource.
 const (
-	ContactUpdateChangeSourceAddressBook ContactUpdateChangeSource = "address_book"
-	ContactUpdateChangeSourceFullSync    ContactUpdateChangeSource = "full_sync"
+	ContactUpdateChangeSourceAddressBook  ContactUpdateChangeSource = "address_book"
+	ContactUpdateChangeSourceAvatarChange ContactUpdateChangeSource = "avatar_change"
+	ContactUpdateChangeSourceFullSync     ContactUpdateChangeSource = "full_sync"
+	ContactUpdateChangeSourceNote         ContactUpdateChangeSource = "note"
+	ContactUpdateChangeSourcePushName     ContactUpdateChangeSource = "push_name"
 )
 
 // Valid indicates whether the value is a known member of the ContactUpdateChangeSource enum.
@@ -1235,7 +1334,58 @@ func (e ContactUpdateChangeSource) Valid() bool {
 	switch e {
 	case ContactUpdateChangeSourceAddressBook:
 		return true
+	case ContactUpdateChangeSourceAvatarChange:
+		return true
 	case ContactUpdateChangeSourceFullSync:
+		return true
+	case ContactUpdateChangeSourceNote:
+		return true
+	case ContactUpdateChangeSourcePushName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactUpdatedData1EventSource.
+const (
+	ContactUpdatedData1EventSourcePushName ContactUpdatedData1EventSource = "push_name"
+)
+
+// Valid indicates whether the value is a known member of the ContactUpdatedData1EventSource enum.
+func (e ContactUpdatedData1EventSource) Valid() bool {
+	switch e {
+	case ContactUpdatedData1EventSourcePushName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactUpdatedData2EventSource.
+const (
+	ContactUpdatedData2EventSourceAvatarChange ContactUpdatedData2EventSource = "avatar_change"
+)
+
+// Valid indicates whether the value is a known member of the ContactUpdatedData2EventSource enum.
+func (e ContactUpdatedData2EventSource) Valid() bool {
+	switch e {
+	case ContactUpdatedData2EventSourceAvatarChange:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactUpdatedData3EventSource.
+const (
+	ContactUpdatedData3EventSourceNote ContactUpdatedData3EventSource = "note"
+)
+
+// Valid indicates whether the value is a known member of the ContactUpdatedData3EventSource enum.
+func (e ContactUpdatedData3EventSource) Valid() bool {
+	switch e {
+	case ContactUpdatedData3EventSourceNote:
 		return true
 	default:
 		return false
@@ -1947,6 +2097,39 @@ const (
 func (e GroupInviteLinkChangeKind) Valid() bool {
 	switch e {
 	case InviteLinkChanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GroupInviteMessagePayloadGroupInvitePreviewSize.
+const (
+	Large GroupInviteMessagePayloadGroupInvitePreviewSize = "large"
+	Small GroupInviteMessagePayloadGroupInvitePreviewSize = "small"
+)
+
+// Valid indicates whether the value is a known member of the GroupInviteMessagePayloadGroupInvitePreviewSize enum.
+func (e GroupInviteMessagePayloadGroupInvitePreviewSize) Valid() bool {
+	switch e {
+	case Large:
+		return true
+	case Small:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GroupInviteMessagePayloadType.
+const (
+	GroupInvite GroupInviteMessagePayloadType = "group_invite"
+)
+
+// Valid indicates whether the value is a known member of the GroupInviteMessagePayloadType enum.
+func (e GroupInviteMessagePayloadType) Valid() bool {
+	switch e {
+	case GroupInvite:
 		return true
 	default:
 		return false
@@ -2838,6 +3021,69 @@ func (e MessageOrderStatus) Valid() bool {
 	}
 }
 
+// Defines values for MessagePaymentKind.
+const (
+	PaymentInfo  MessagePaymentKind = "payment_info"
+	ReviewAndPay MessagePaymentKind = "review_and_pay"
+)
+
+// Valid indicates whether the value is a known member of the MessagePaymentKind enum.
+func (e MessagePaymentKind) Valid() bool {
+	switch e {
+	case PaymentInfo:
+		return true
+	case ReviewAndPay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MessagePaymentReceivedWebhookEventDataMessageType.
+const (
+	MessagePaymentReceivedWebhookEventDataMessageTypePayment MessagePaymentReceivedWebhookEventDataMessageType = "payment"
+)
+
+// Valid indicates whether the value is a known member of the MessagePaymentReceivedWebhookEventDataMessageType enum.
+func (e MessagePaymentReceivedWebhookEventDataMessageType) Valid() bool {
+	switch e {
+	case MessagePaymentReceivedWebhookEventDataMessageTypePayment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MessagePaymentReceivedWebhookEventProvider.
+const (
+	MessagePaymentReceivedWebhookEventProviderWhatsapp MessagePaymentReceivedWebhookEventProvider = "whatsapp"
+)
+
+// Valid indicates whether the value is a known member of the MessagePaymentReceivedWebhookEventProvider enum.
+func (e MessagePaymentReceivedWebhookEventProvider) Valid() bool {
+	switch e {
+	case MessagePaymentReceivedWebhookEventProviderWhatsapp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MessagePaymentReceivedWebhookEventType.
+const (
+	MessagePaymentReceivedWebhookEventTypeMessageReceived MessagePaymentReceivedWebhookEventType = "message.received"
+)
+
+// Valid indicates whether the value is a known member of the MessagePaymentReceivedWebhookEventType enum.
+func (e MessagePaymentReceivedWebhookEventType) Valid() bool {
+	switch e {
+	case MessagePaymentReceivedWebhookEventTypeMessageReceived:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MessagePinChangeChangeType.
 const (
 	MessagePin MessagePinChangeChangeType = "message_pin"
@@ -3252,6 +3498,21 @@ func (e OkDataOk) Valid() bool {
 	}
 }
 
+// Defines values for PaymentCardMessageType.
+const (
+	PaymentCardMessageTypePayment PaymentCardMessageType = "payment"
+)
+
+// Valid indicates whether the value is a known member of the PaymentCardMessageType enum.
+func (e PaymentCardMessageType) Valid() bool {
+	switch e {
+	case PaymentCardMessageTypePayment:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PollMessagePayloadType.
 const (
 	PollMessagePayloadTypePoll PollMessagePayloadType = "poll"
@@ -3468,6 +3729,117 @@ func (e QRAuthCheckDataAction) Valid() bool {
 	}
 }
 
+// Defines values for QuotedMessageKind.
+const (
+	Message QuotedMessageKind = "message"
+	Status  QuotedMessageKind = "status"
+)
+
+// Valid indicates whether the value is a known member of the QuotedMessageKind enum.
+func (e QuotedMessageKind) Valid() bool {
+	switch e {
+	case Message:
+		return true
+	case Status:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuotedMessageAttachmentType.
+const (
+	QuotedMessageAttachmentTypeAudio    QuotedMessageAttachmentType = "audio"
+	QuotedMessageAttachmentTypeDocument QuotedMessageAttachmentType = "document"
+	QuotedMessageAttachmentTypeImage    QuotedMessageAttachmentType = "image"
+	QuotedMessageAttachmentTypeVideo    QuotedMessageAttachmentType = "video"
+)
+
+// Valid indicates whether the value is a known member of the QuotedMessageAttachmentType enum.
+func (e QuotedMessageAttachmentType) Valid() bool {
+	switch e {
+	case QuotedMessageAttachmentTypeAudio:
+		return true
+	case QuotedMessageAttachmentTypeDocument:
+		return true
+	case QuotedMessageAttachmentTypeImage:
+		return true
+	case QuotedMessageAttachmentTypeVideo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuotedMessageSenderType.
+const (
+	QuotedMessageSenderTypeBot  QuotedMessageSenderType = "bot"
+	QuotedMessageSenderTypeUser QuotedMessageSenderType = "user"
+)
+
+// Valid indicates whether the value is a known member of the QuotedMessageSenderType enum.
+func (e QuotedMessageSenderType) Valid() bool {
+	switch e {
+	case QuotedMessageSenderTypeBot:
+		return true
+	case QuotedMessageSenderTypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuotedMessageWebhookEventProvider.
+const (
+	QuotedMessageWebhookEventProviderWhatsapp QuotedMessageWebhookEventProvider = "whatsapp"
+)
+
+// Valid indicates whether the value is a known member of the QuotedMessageWebhookEventProvider enum.
+func (e QuotedMessageWebhookEventProvider) Valid() bool {
+	switch e {
+	case QuotedMessageWebhookEventProviderWhatsapp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuotedMessageWebhookEventType.
+const (
+	QuotedMessageWebhookEventTypeConversationHistory QuotedMessageWebhookEventType = "conversation.history"
+	QuotedMessageWebhookEventTypeMessageReceived     QuotedMessageWebhookEventType = "message.received"
+	QuotedMessageWebhookEventTypeMessageUpdated      QuotedMessageWebhookEventType = "message.updated"
+)
+
+// Valid indicates whether the value is a known member of the QuotedMessageWebhookEventType enum.
+func (e QuotedMessageWebhookEventType) Valid() bool {
+	switch e {
+	case QuotedMessageWebhookEventTypeConversationHistory:
+		return true
+	case QuotedMessageWebhookEventTypeMessageReceived:
+		return true
+	case QuotedMessageWebhookEventTypeMessageUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for QuotedMessageWebhookEvent1Type.
+const (
+	QuotedMessageWebhookEvent1TypeConversationHistory QuotedMessageWebhookEvent1Type = "conversation.history"
+)
+
+// Valid indicates whether the value is a known member of the QuotedMessageWebhookEvent1Type enum.
+func (e QuotedMessageWebhookEvent1Type) Valid() bool {
+	switch e {
+	case QuotedMessageWebhookEvent1TypeConversationHistory:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RuntimeActionResultAction.
 const (
 	Reconnect     RuntimeActionResultAction = "reconnect"
@@ -3660,6 +4032,66 @@ func (e TextMessagePayloadType) Valid() bool {
 	}
 }
 
+// Defines values for TikTokSharedPostMessageType.
+const (
+	TikTokSharedPostMessageTypeSharedPost TikTokSharedPostMessageType = "shared_post"
+)
+
+// Valid indicates whether the value is a known member of the TikTokSharedPostMessageType enum.
+func (e TikTokSharedPostMessageType) Valid() bool {
+	switch e {
+	case TikTokSharedPostMessageTypeSharedPost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TikTokSharedPostReceivedWebhookEventDataMessageType.
+const (
+	TikTokSharedPostReceivedWebhookEventDataMessageTypeSharedPost TikTokSharedPostReceivedWebhookEventDataMessageType = "shared_post"
+)
+
+// Valid indicates whether the value is a known member of the TikTokSharedPostReceivedWebhookEventDataMessageType enum.
+func (e TikTokSharedPostReceivedWebhookEventDataMessageType) Valid() bool {
+	switch e {
+	case TikTokSharedPostReceivedWebhookEventDataMessageTypeSharedPost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TikTokSharedPostReceivedWebhookEventProvider.
+const (
+	TikTokSharedPostReceivedWebhookEventProviderTiktok TikTokSharedPostReceivedWebhookEventProvider = "tiktok"
+)
+
+// Valid indicates whether the value is a known member of the TikTokSharedPostReceivedWebhookEventProvider enum.
+func (e TikTokSharedPostReceivedWebhookEventProvider) Valid() bool {
+	switch e {
+	case TikTokSharedPostReceivedWebhookEventProviderTiktok:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TikTokSharedPostReceivedWebhookEventType.
+const (
+	TikTokSharedPostReceivedWebhookEventTypeMessageReceived TikTokSharedPostReceivedWebhookEventType = "message.received"
+)
+
+// Valid indicates whether the value is a known member of the TikTokSharedPostReceivedWebhookEventType enum.
+func (e TikTokSharedPostReceivedWebhookEventType) Valid() bool {
+	switch e {
+	case TikTokSharedPostReceivedWebhookEventTypeMessageReceived:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WebhookEndpointStatus.
 const (
 	WebhookEndpointStatusActive   WebhookEndpointStatus = "active"
@@ -3843,6 +4275,54 @@ func (e WhatsAppAccountAuthFailedWebhookEventType) Valid() bool {
 	}
 }
 
+// Defines values for WhatsAppGroupMentionAllWebhookEventDataConversationType.
+const (
+	WhatsAppGroupMentionAllWebhookEventDataConversationTypeGroup WhatsAppGroupMentionAllWebhookEventDataConversationType = "group"
+)
+
+// Valid indicates whether the value is a known member of the WhatsAppGroupMentionAllWebhookEventDataConversationType enum.
+func (e WhatsAppGroupMentionAllWebhookEventDataConversationType) Valid() bool {
+	switch e {
+	case WhatsAppGroupMentionAllWebhookEventDataConversationTypeGroup:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WhatsAppGroupMentionAllWebhookEventProvider.
+const (
+	WhatsAppGroupMentionAllWebhookEventProviderWhatsapp WhatsAppGroupMentionAllWebhookEventProvider = "whatsapp"
+)
+
+// Valid indicates whether the value is a known member of the WhatsAppGroupMentionAllWebhookEventProvider enum.
+func (e WhatsAppGroupMentionAllWebhookEventProvider) Valid() bool {
+	switch e {
+	case WhatsAppGroupMentionAllWebhookEventProviderWhatsapp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WhatsAppGroupMentionAllWebhookEventType.
+const (
+	WhatsAppGroupMentionAllWebhookEventTypeMessageReceived WhatsAppGroupMentionAllWebhookEventType = "message.received"
+	WhatsAppGroupMentionAllWebhookEventTypeMessageUpdated  WhatsAppGroupMentionAllWebhookEventType = "message.updated"
+)
+
+// Valid indicates whether the value is a known member of the WhatsAppGroupMentionAllWebhookEventType enum.
+func (e WhatsAppGroupMentionAllWebhookEventType) Valid() bool {
+	switch e {
+	case WhatsAppGroupMentionAllWebhookEventTypeMessageReceived:
+		return true
+	case WhatsAppGroupMentionAllWebhookEventTypeMessageUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WhatsAppMessageDeviceWebhookEventDataMessageDirection.
 const (
 	WhatsAppMessageDeviceWebhookEventDataMessageDirectionInbound  WhatsAppMessageDeviceWebhookEventDataMessageDirection = "inbound"
@@ -3912,6 +4392,24 @@ func (e WorkspaceStatus) Valid() bool {
 	}
 }
 
+// Defines values for DeleteConversationJSONBodyProviderDataLastMessageDirection.
+const (
+	DeleteConversationJSONBodyProviderDataLastMessageDirectionInbound  DeleteConversationJSONBodyProviderDataLastMessageDirection = "inbound"
+	DeleteConversationJSONBodyProviderDataLastMessageDirectionOutbound DeleteConversationJSONBodyProviderDataLastMessageDirection = "outbound"
+)
+
+// Valid indicates whether the value is a known member of the DeleteConversationJSONBodyProviderDataLastMessageDirection enum.
+func (e DeleteConversationJSONBodyProviderDataLastMessageDirection) Valid() bool {
+	switch e {
+	case DeleteConversationJSONBodyProviderDataLastMessageDirectionInbound:
+		return true
+	case DeleteConversationJSONBodyProviderDataLastMessageDirectionOutbound:
+		return true
+	default:
+		return false
+	}
+}
+
 // APIKey defines model for APIKey.
 type APIKey struct {
 	// ID Examples: ak_xxx
@@ -3951,7 +4449,7 @@ type APIKeyStatusUpdateRequestStatus string
 
 // Account defines model for Account.
 type Account struct {
-	// AuthMode 授权模式，例如 qrcode、code、session。
+	// AuthMode 授权模式，例如 qrcode、code、session；TikTok 支持 qrcode 和 session，不支持两种模式原地切换。
 	AuthMode *string `json:"auth_mode,omitempty"`
 
 	// Billing 独立的资金业务状态，不与 runtime_status 混用；周期时间按 RFC 3339 UTC Z 返回。
@@ -3963,10 +4461,10 @@ type Account struct {
 	Metadata *FreeFormObject `json:"metadata,omitempty"`
 	Name     string          `json:"name"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName `json:"provider"`
 
-	// ProviderAccountRef 渠道侧账号公开标识。
+	// ProviderAccountRef 渠道侧账号公开标识。Facebook 个人账号使用个人 UID，公共主页使用各自的主页 ID。
 	ProviderAccountRef *string `json:"provider_account_ref,omitempty"`
 
 	// ProviderProfile 账号在渠道侧的资料。下列为标准字段，其他字段因渠道而异。
@@ -3999,7 +4497,7 @@ type AccountBillingCurrency string
 // AccountBillingState defines model for AccountBilling.State.
 type AccountBillingState string
 
-// AccountCreateRequest 创建账号请求。`whatsapp-protocol` 凭证只能提交到 `/v1/accounts/{account_id}/auth/session` 的嵌套 `whatsapp-protocol` 对象；不能通过 provider_data 提交。`whatsapp-protocol` 账号不能在该 provider 与其他 provider 之间切换。
+// AccountCreateRequest 创建账号请求。TikTok 支持 qrcode/session；session 需对应地区有可用容量， 不支持两种模式原地切换。Cookie 登录凭证通过会话导入接口提交。 `whatsapp-protocol` 凭证只能提交到 `/v1/accounts/{account_id}/auth/session` 的嵌套 `whatsapp-protocol` 对象；不能通过 provider_data 提交。`whatsapp-protocol` 账号不能在该 provider 与其他 provider 之间切换。
 type AccountCreateRequest struct {
 	AuthMode     AccountCreateRequestAuthMode `json:"auth_mode"`
 	Capabilities *[]string                    `json:"capabilities,omitempty"`
@@ -4046,6 +4544,52 @@ type AccountOperationKind string
 // AccountOperationState defines model for AccountOperation.State.
 type AccountOperationState string
 
+// AccountProfileFieldResults defines model for AccountProfileFieldResults.
+type AccountProfileFieldResults struct {
+	// AvatarURL sent 已发送，confirmed 已确认，rejected 渠道拒绝参数，not_ready 账号或会话未就绪，unsupported 渠道不支持该字段，unknown 写入结果未知，not_attempted 尚未发送。
+	AvatarURL AccountProfileFieldStatus `json:"avatar_url"`
+
+	// DisplayName sent 已发送，confirmed 已确认，rejected 渠道拒绝参数，not_ready 账号或会话未就绪，unsupported 渠道不支持该字段，unknown 写入结果未知，not_attempted 尚未发送。
+	DisplayName AccountProfileFieldStatus `json:"display_name"`
+}
+
+// AccountProfileFieldStatus sent 已发送，confirmed 已确认，rejected 渠道拒绝参数，not_ready 账号或会话未就绪，unsupported 渠道不支持该字段，unknown 写入结果未知，not_attempted 尚未发送。
+type AccountProfileFieldStatus string
+
+// AccountProfileUpdateRequest defines model for AccountProfileUpdateRequest.
+type AccountProfileUpdateRequest struct {
+	// AvatarURL 渠道可直接下载的 HTTPS 图片 URL，支持业务方自有域名和签名参数。WhatsApp 协议号支持 JPEG 和 PNG，原文件和转换后的 JPEG 均限 5 MiB。
+	AvatarURL *string `json:"avatar_url,omitempty"`
+
+	// DisplayName 渠道昵称。WhatsApp 协议号去除首尾空白后须为 1 至 25 个 Unicode 字符。
+	DisplayName *string `json:"display_name,omitempty"`
+}
+
+// AccountProfileUpdateResult defines model for AccountProfileUpdateResult.
+type AccountProfileUpdateResult struct {
+	union json.RawMessage
+}
+
+// AccountProfileUpdateResult0 defines model for AccountProfileUpdateResult.0.
+type AccountProfileUpdateResult0 struct {
+	Status AccountProfileUpdateResult0Status `json:"status"`
+}
+
+// AccountProfileUpdateResult0Status defines model for AccountProfileUpdateResult.0.Status.
+type AccountProfileUpdateResult0Status string
+
+// AccountProfileUpdateResult1 defines model for AccountProfileUpdateResult.1.
+type AccountProfileUpdateResult1 struct {
+	AvatarURL   AccountProfileUpdateResult1AvatarURL   `json:"avatar_url"`
+	DisplayName AccountProfileUpdateResult1DisplayName `json:"display_name"`
+}
+
+// AccountProfileUpdateResult1AvatarURL defines model for AccountProfileUpdateResult.1.AvatarURL.
+type AccountProfileUpdateResult1AvatarURL string
+
+// AccountProfileUpdateResult1DisplayName defines model for AccountProfileUpdateResult.1.DisplayName.
+type AccountProfileUpdateResult1DisplayName string
+
 // AccountProfileUpdatedWebhookEvent defines model for AccountProfileUpdatedWebhookEvent.
 type AccountProfileUpdatedWebhookEvent struct {
 	// AccountID device-api 签发的账号 public_id。
@@ -4083,7 +4627,7 @@ type AccountProfileUpdatedWebhookEvent struct {
 	ID         string    `json:"id"`
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName                          `json:"provider"`
 	Type     AccountProfileUpdatedWebhookEventType `json:"type"`
 }
@@ -4105,7 +4649,7 @@ type AccountSession struct {
 	AccountID  string       `json:"account_id"`
 	AuthFields *[]AuthField `json:"auth_fields,omitempty"`
 
-	// AuthPayload 当前授权步骤所需的渠道载荷。Passkey 流程可能返回 `type=passkey` 和 `public_key`，或返回 `type=passkey_confirmation` 及确认提示字段。
+	// AuthPayload 当前授权步骤所需的渠道载荷。Passkey 流程可能返回 `type=passkey` 和 `public_key`，或返回 `type=passkey_confirmation` 及确认提示字段。 TikTok session 在需要交互时可能返回二维码或验证码提示；HTTP 200 不代表授权成功。
 	AuthPayload *map[string]interface{} `json:"auth_payload,omitempty"`
 	ExpiresAt   *time.Time              `json:"expires_at,omitempty"`
 	LastError   *string                 `json:"last_error,omitempty"`
@@ -4130,7 +4674,7 @@ type AccountStartedWebhookEvent struct {
 	ID         string    `json:"id"`
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName                   `json:"provider"`
 	Type     AccountStartedWebhookEventType `json:"type"`
 }
@@ -4212,7 +4756,7 @@ type AuthField struct {
 	Type        string  `json:"type"`
 }
 
-// CallAnsweredWebhookEvent 仅内测工作区订阅匹配时投递，`*`、空数组或省略订阅均可匹配，具体事件列表须包含 call.answered；每次投递及重试重新核验资格，与 message.* 通话记录独立。呼入暂未开放。
+// CallAnsweredWebhookEvent 普通工作区须显式订阅 call.answered 才能接收 WhatsApp 外呼事件；内测工作区也可使用通配、空数组或省略订阅。每次投递及重试重新核验资格及订阅。呼入暂未开放。
 type CallAnsweredWebhookEvent struct {
 	AccountID string `json:"account_id"`
 	Data      struct {
@@ -4224,7 +4768,7 @@ type CallAnsweredWebhookEvent struct {
 	ID         string    `json:"id"`
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName                 `json:"provider"`
 	Type     CallAnsweredWebhookEventType `json:"type"`
 }
@@ -4232,7 +4776,7 @@ type CallAnsweredWebhookEvent struct {
 // CallAnsweredWebhookEventType defines model for CallAnsweredWebhookEvent.Type.
 type CallAnsweredWebhookEventType string
 
-// CallEndedWebhookEvent 仅内测工作区订阅匹配时投递，`*`、空数组或省略订阅均可匹配，具体事件列表须包含 call.ended；每次投递及重试重新核验资格，与 message.* 通话记录独立。呼入暂未开放。外呼在尚无对端标识时结束，省略 data.sender；来电结束仍必须提供 sender，提供时必须包含真实 id。
+// CallEndedWebhookEvent 普通工作区须显式订阅 call.ended 才能接收 WhatsApp 外呼事件；内测工作区也可使用通配、空数组或省略订阅。每次投递及重试重新核验资格及订阅。呼入暂未开放。外呼在尚无对端标识时结束，省略 data.sender；来电结束仍必须提供 sender，提供时必须包含真实 id。
 type CallEndedWebhookEvent struct {
 	AccountID string `json:"account_id"`
 	Data      struct {
@@ -4246,7 +4790,7 @@ type CallEndedWebhookEvent struct {
 	ID         string    `json:"id"`
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName              `json:"provider"`
 	Type     CallEndedWebhookEventType `json:"type"`
 }
@@ -4307,7 +4851,7 @@ type CallIncomingWebhookEvent struct {
 	ID         string    `json:"id"`
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName                 `json:"provider"`
 	Type     CallIncomingWebhookEventType `json:"type"`
 }
@@ -4730,7 +5274,7 @@ type ContactExtra struct {
 	// RedactedPhone Provider 仅返回部分号码时的遮蔽手机号。
 	RedactedPhone *string `json:"redacted_phone,omitempty"`
 
-	// Username WhatsApp 联系人的用户名（provider=whatsapp），与个人名称 push_name 独立。列表和详情仅在已获取到非空用户名时返回；缺失表示当前未知，不代表对方未设置，也不应据此清空已保存的用户名。
+	// Username WhatsApp 或 TikTok 联系人的用户名。WhatsApp 列表和详情、TikTok 详情仅在取得非空用户名时返回。用户名独立于昵称，缺失时应保留已保存的用户名。
 	Username             *string                `json:"username,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
@@ -4782,14 +5326,14 @@ type ContactPhone struct {
 
 // ContactUpdateChange defines model for ContactUpdateChange.
 type ContactUpdateChange struct {
-	// ChangedAt 可靠的名称变更时间，以 RFC3339 UTC 表示并保留精度；未知时省略，不用 occurred_at 补齐。
+	// ChangedAt 可靠的原生变更信号时间，以 RFC3339 UTC 表示并保留精度；未知时省略，不用 occurred_at 补齐。头像 URL 是处理时的当前快照，不保证还原该时刻的历史图片。
 	ChangedAt *time.Time `json:"changed_at,omitempty"`
 
-	// ChangedFields 与本次 address_book 中出现的字段精确对应，顺序无含义；表示提供的更新字段，不证明服务端已比较旧值。
+	// ChangedFields 与本次 contact 补丁字段精确对应，顺序无含义；保存名来源只包含 address_book 字段，昵称、头像和备注来源分别仅包含 push_name、avatar_url 或 note。
 	ChangedFields []ContactUpdateChangeChangedFields `json:"changed_fields"`
 	Kind          ContactUpdateChangeKind            `json:"kind"`
 
-	// Source address_book 表示通讯录更新；full_sync 表示收到的同步快照，不表示刚刚手动改名，也不保证完整通讯录或同步完成通知。
+	// Source address_book 为通讯录保存名更新；full_sync 为收到的保存名同步快照，不保证完整同步；push_name 为对方昵称；avatar_change 为联系人头像；note 为联系人备注。
 	Source ContactUpdateChangeSource `json:"source"`
 }
 
@@ -4799,19 +5343,28 @@ type ContactUpdateChangeChangedFields string
 // ContactUpdateChangeKind defines model for ContactUpdateChange.Kind.
 type ContactUpdateChangeKind string
 
-// ContactUpdateChangeSource address_book 表示通讯录更新；full_sync 表示收到的同步快照，不表示刚刚手动改名，也不保证完整通讯录或同步完成通知。
+// ContactUpdateChangeSource address_book 为通讯录保存名更新；full_sync 为收到的保存名同步快照，不保证完整同步；push_name 为对方昵称；avatar_change 为联系人头像；note 为联系人备注。
 type ContactUpdateChangeSource string
 
 // ContactUpdateReference defines model for ContactUpdateReference.
 type ContactUpdateReference struct {
 	// AddressBook 本次提供的通讯录保存名；仅更新出现的字段，空字符串表示明确清空，缺省表示保持原值，null 非法。不要覆盖对方昵称。
-	AddressBook ContactAddressBook `json:"address_book"`
+	AddressBook *ContactAddressBook `json:"address_book,omitempty"`
+
+	// AvatarURL 当前联系人头像下载 URL；空字符串表示头像移除信号与重复空快照确认后的清空。非空 URL 可能带有有效期，应及时下载。
+	AvatarURL *string `json:"avatar_url,omitempty"`
 
 	// ConversationID 已可靠关联的会话 ID，未知时省略。WhatsApp 的详情查询使用此处已确认的 LID；不能从 contact.id 推算。
 	ConversationID *string `json:"conversation_id,omitempty"`
 
 	// ID 对应渠道及账号范围内的联系人不透明资源 ID，可关联联系人列表中同 ID 的资源；不保证可直接用于会话或详情查询。WhatsApp 详情可能返回映射后的不同 PN 资源 ID，不能据此自动替换事件资源键或合并不同 PN/LID 记录。
 	ID string `json:"id"`
+
+	// Note 本次变更后的完整联系人备注，空字符串表示清空。
+	Note *string `json:"note,omitempty"`
+
+	// PushName 本次提供的对方昵称；空字符串表示清空，不覆盖通讯录保存名。
+	PushName *string `json:"push_name,omitempty"`
 }
 
 // ContactUpdatedData defines model for ContactUpdatedData.
@@ -4819,7 +5372,52 @@ type ContactUpdatedData struct {
 	Account *ConversationStateAccount `json:"account,omitempty"`
 	Contact ContactUpdateReference    `json:"contact"`
 	Event   ContactUpdateChange       `json:"event"`
+	union   json.RawMessage
 }
+
+// ContactUpdatedData0 defines model for ContactUpdatedData.0.
+type ContactUpdatedData0 struct {
+	Contact interface{} `json:"contact,omitempty"`
+	Event   *struct {
+		Source interface{} `json:"source,omitempty"`
+	} `json:"event,omitempty"`
+}
+
+// ContactUpdatedData1 defines model for ContactUpdatedData.1.
+type ContactUpdatedData1 struct {
+	Contact interface{} `json:"contact,omitempty"`
+	Event   *struct {
+		ChangedFields interface{}                     `json:"changed_fields,omitempty"`
+		Source        *ContactUpdatedData1EventSource `json:"source,omitempty"`
+	} `json:"event,omitempty"`
+}
+
+// ContactUpdatedData1EventSource defines model for ContactUpdatedData.1.Event.Source.
+type ContactUpdatedData1EventSource string
+
+// ContactUpdatedData2 defines model for ContactUpdatedData.2.
+type ContactUpdatedData2 struct {
+	Contact interface{} `json:"contact,omitempty"`
+	Event   *struct {
+		ChangedFields interface{}                     `json:"changed_fields,omitempty"`
+		Source        *ContactUpdatedData2EventSource `json:"source,omitempty"`
+	} `json:"event,omitempty"`
+}
+
+// ContactUpdatedData2EventSource defines model for ContactUpdatedData.2.Event.Source.
+type ContactUpdatedData2EventSource string
+
+// ContactUpdatedData3 defines model for ContactUpdatedData.3.
+type ContactUpdatedData3 struct {
+	Contact interface{} `json:"contact,omitempty"`
+	Event   *struct {
+		ChangedFields interface{}                     `json:"changed_fields,omitempty"`
+		Source        *ContactUpdatedData3EventSource `json:"source,omitempty"`
+	} `json:"event,omitempty"`
+}
+
+// ContactUpdatedData3EventSource defines model for ContactUpdatedData.3.Event.Source.
+type ContactUpdatedData3EventSource string
 
 // ContactUpdatedWebhookEvent defines model for ContactUpdatedWebhookEvent.
 type ContactUpdatedWebhookEvent struct {
@@ -4832,7 +5430,7 @@ type ContactUpdatedWebhookEvent struct {
 	// OccurredAt 事件发生时间，未知时可为接收时间；不保证为可靠名称变更时间，不能代替 changed_at 排序。
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                   `json:"provider"`
 	Type                 ContactUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}         `json:"-"`
@@ -4849,14 +5447,17 @@ type Conversation struct {
 	Description    *string    `json:"description,omitempty"`
 
 	// Extra 渠道扩展字段；WhatsApp 群会话可包含公告群分类，会话列表不保证提供该分类。
-	Extra            *Conversation_Extra `json:"extra,omitempty"`
-	IsMuted          bool                `json:"is_muted"`
-	IsPinned         bool                `json:"is_pinned"`
-	LastMessageAt    *time.Time          `json:"last_message_at,omitempty"`
-	LastMessageText  *string             `json:"last_message_text,omitempty"`
-	MembersCount     *int64              `json:"members_count,omitempty"`
-	SubscribersCount *int64              `json:"subscribers_count,omitempty"`
-	Title            string              `json:"title"`
+	Extra *Conversation_Extra `json:"extra,omitempty"`
+
+	// HistoryCursor 可补拉的 TikTok 私聊起始游标，首次请求时原样传入 before.cursor。
+	HistoryCursor    *string    `json:"history_cursor,omitempty"`
+	IsMuted          bool       `json:"is_muted"`
+	IsPinned         bool       `json:"is_pinned"`
+	LastMessageAt    *time.Time `json:"last_message_at,omitempty"`
+	LastMessageText  *string    `json:"last_message_text,omitempty"`
+	MembersCount     *int64     `json:"members_count,omitempty"`
+	SubscribersCount *int64     `json:"subscribers_count,omitempty"`
+	Title            string     `json:"title"`
 
 	// Type 标准会话类型；WhatsApp 社群公告群继续使用 group。
 	Type        ConversationType `json:"type"`
@@ -4914,7 +5515,7 @@ type ConversationDisappearingMessagesUpdatedWebhookEvent struct {
 	// OccurredAt 事件发生时间，未知时可为接收时间；不保证是可靠设置变更时间，不能代替 changed_at 判断新旧。
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                                            `json:"provider"`
 	Type                 ConversationDisappearingMessagesUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                                  `json:"-"`
@@ -4958,6 +5559,9 @@ type ConversationHistoryMessage struct {
 	Direction *ConversationHistoryMessageDirection `json:"direction,omitempty"`
 	ID        *string                              `json:"id,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	SentAt               *time.Time             `json:"sent_at,omitempty"`
@@ -4971,18 +5575,34 @@ type ConversationHistoryMessageDirection string
 
 // ConversationHistoryRequest defines model for ConversationHistoryRequest.
 type ConversationHistoryRequest struct {
-	// Before 同一会话中同一条原生内容消息的位置；所有字段必须来自该消息，不接受 null。type=call 的合成通话记录即使三个字段完整也不能作为锚点；请求不包含 type 字段。
-	Before ConversationHistoryBefore `json:"before"`
+	Before ConversationHistoryRequest_Before `json:"before"`
 
-	// ConversationID WhatsApp 标准私聊 LID；必须属于 before 指向的会话，不接受手机号或其他会话类型。
+	// ConversationID TikTok 会话列表返回的私聊 ID，或 WhatsApp 标准私聊 LID。
 	ConversationID string `json:"conversation_id"`
 
 	// Limit 请求数量，不保证实际返回相同数量；仅省略时默认 50，显式 null、0、非整数或超过 50 均返回 invalid_request。
 	Limit *int `json:"limit,omitempty"`
 }
 
+// ConversationHistoryRequestBefore1 defines model for ConversationHistoryRequest.Before.1.
+type ConversationHistoryRequestBefore1 struct {
+	// Cursor 同一账号和会话的历史游标，按字符串原样回传。
+	Cursor string `json:"cursor"`
+}
+
+// ConversationHistoryRequest_Before defines model for ConversationHistoryRequest.Before.
+type ConversationHistoryRequest_Before struct {
+	union json.RawMessage
+}
+
 // ConversationHistorySource defines model for ConversationHistorySource.
 type ConversationHistorySource struct {
+	// HasMore TikTok 当前页是否还有更早消息。
+	HasMore *bool `json:"has_more,omitempty"`
+
+	// NextCursor 仅在 TikTok 的 has_more=true 时提供，原样传给下一次请求的 before.cursor。
+	NextCursor *string `json:"next_cursor,omitempty"`
+
 	// Source 本次批次来自按需补拉；不标识具体请求或补拉完成状态。
 	Source ConversationHistorySourceSource `json:"source"`
 }
@@ -4990,7 +5610,7 @@ type ConversationHistorySource struct {
 // ConversationHistorySourceSource 本次批次来自按需补拉；不标识具体请求或补拉完成状态。
 type ConversationHistorySourceSource string
 
-// ConversationHistoryWebhookEvent 同一会话的一批历史可通过多个 conversation.history 事件提供；按 provider、account_id、data.conversation.id 和消息 id 合并全部事件，不以事件个数或单个事件内的消息数量判断完整历史已恢复。每条消息保持完整，不截短字段；按需事件均保留 data.history.source=on_demand，不产生 account.history.synced。
+// ConversationHistoryWebhookEvent 按渠道、账号、会话和原生消息 ID 合并历史分片，回调可能重复或乱序。WhatsApp 自动同步批次完成时发送一次 account.history.synced；按需补拉沿用 source=on_demand，不产生该完成事件。
 type ConversationHistoryWebhookEvent struct {
 	AccountID string                               `json:"account_id"`
 	Data      ConversationHistoryWebhookEvent_Data `json:"data"`
@@ -5001,7 +5621,7 @@ type ConversationHistoryWebhookEvent struct {
 	// OccurredAt 事件时间，不能替代每条消息的 sent_at。
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                        `json:"provider"`
 	Type                 ConversationHistoryWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}              `json:"-"`
@@ -5130,6 +5750,9 @@ type ConversationMuteRequest struct {
 // ConversationReadRequest defines model for ConversationReadRequest.
 type ConversationReadRequest struct {
 	ConversationID string `json:"conversation_id"`
+
+	// ReceiptType 允许 read 和 played，去除首尾空白后校验，省略或为空时按 read 处理。played 仅适用于 WhatsApp，须同时提供非空 up_to_message_id 和 up_to_message_sender_id；其他值或渠道使用 played 时返回 invalid_request。
+	ReceiptType *string `json:"receipt_type,omitempty"`
 
 	// UpToMessageID 按账号所属渠道校验，字段类型始终为字符串。 Telegram 必填：当前账号在该会话收到的单个消息 ID，例如 message.received 的 data.message.id，且 data.message.direction=inbound。 去除首尾空白后必须只含 ASCII 十进制数字，数值范围为 1–2147483647； 截止该消息（含自身及此前消息）标记已读。不能使用逗号列表、正负号、小数、指数、内部空白或非 ASCII 数字，不能省略或使用 0 表示整个会话。 WhatsApp 可选：一个消息 ID，或属于同一发送者的多个消息 ID（英文逗号分隔）； 与 up_to_message_sender_id 成对提供非空值。省略两者时标记整个会话已读；两者去除首尾空白后均为空时同样标记整个会话。
 	UpToMessageID *string `json:"up_to_message_id,omitempty"`
@@ -5591,6 +6214,24 @@ type GroupInviteLinkChange struct {
 // GroupInviteLinkChangeKind defines model for GroupInviteLinkChange.Kind.
 type GroupInviteLinkChangeKind string
 
+// GroupInviteMessagePayload defines model for GroupInviteMessagePayload.
+type GroupInviteMessagePayload struct {
+	GroupInvite struct {
+		// GroupID 被邀请加入的群 JID。
+		GroupID string `json:"group_id"`
+
+		// PreviewSize 请求的卡片尺寸。最终样式由接收端决定。
+		PreviewSize *GroupInviteMessagePayloadGroupInvitePreviewSize `json:"preview_size,omitempty"`
+	} `json:"group_invite"`
+	Type GroupInviteMessagePayloadType `json:"type"`
+}
+
+// GroupInviteMessagePayloadGroupInvitePreviewSize 请求的卡片尺寸。最终样式由接收端决定。
+type GroupInviteMessagePayloadGroupInvitePreviewSize string
+
+// GroupInviteMessagePayloadType defines model for GroupInviteMessagePayload.Type.
+type GroupInviteMessagePayloadType string
+
 // GroupJoinApprovalModeRequest defines model for GroupJoinApprovalModeRequest.
 type GroupJoinApprovalModeRequest struct {
 	Enabled bool   `json:"enabled"`
@@ -5667,7 +6308,7 @@ type GroupSettingsUpdatedWebhookEvent struct {
 	ID         string    `json:"id"`
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                         `json:"provider"`
 	Type                 GroupSettingsUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}               `json:"-"`
@@ -5763,6 +6404,9 @@ type MessageCommerce struct {
 	// Product 当前消息中的商品卡片，至少包含一个已知有效字段；缺图片或价格不影响其他商品信息。
 	Product *MessageProduct `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	Type                 MessageCommerceType    `json:"type"`
@@ -5806,7 +6450,7 @@ type MessageCommerceHistoryWebhookEvent struct {
 	ID         string                                  `json:"id"`
 	OccurredAt time.Time                               `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -5834,7 +6478,7 @@ type MessageCommerceReceivedWebhookEvent struct {
 	ID         string                                   `json:"id"`
 	OccurredAt time.Time                                `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -5853,7 +6497,7 @@ type MessageCommerceUpdatedWebhookEvent struct {
 	ID         string                                  `json:"id"`
 	OccurredAt time.Time                               `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -5895,6 +6539,9 @@ type MessageCommerceUpdatedWebhookEvent_Data_Message struct {
 	// Product 当前消息中的商品卡片，至少包含一个已知有效字段；缺图片或价格不影响其他商品信息。
 	Product *MessageProduct `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral                                  `json:"referral,omitempty"`
 	Type                 MessageCommerceUpdatedWebhookEventDataMessageType `json:"type"`
@@ -5915,7 +6562,7 @@ type MessageCommerceWebhookEvent struct {
 	ID         string                           `json:"id"`
 	OccurredAt time.Time                        `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                    `json:"provider"`
 	Type                 MessageCommerceWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}          `json:"-"`
@@ -5928,6 +6575,9 @@ type MessageCommerceWebhookEventDataMessage1 struct {
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	Type                 interface{}            `json:"type,omitempty"`
@@ -5938,6 +6588,9 @@ type MessageCommerceWebhookEventDataMessage1 struct {
 type MessageCommerceWebhookEvent_Data_Message struct {
 	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
 	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
@@ -5988,7 +6641,7 @@ type MessageContactCardsHistoryWebhookEvent struct {
 	ID         string                                      `json:"id"`
 	OccurredAt time.Time                                   `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                               `json:"provider"`
 	Type                 MessageContactCardsHistoryWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                     `json:"-"`
@@ -6012,7 +6665,7 @@ type MessageContactCardsReceivedWebhookEvent struct {
 	ID         string                                       `json:"id"`
 	OccurredAt time.Time                                    `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                                `json:"provider"`
 	Type                 MessageContactCardsReceivedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                      `json:"-"`
@@ -6041,6 +6694,9 @@ type MessageContactCardsReceivedWebhookEvent_Data_Message struct {
 	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
 	ID *string `json:"id,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral                                        `json:"referral,omitempty"`
 	Type                 *MessageContactCardsReceivedWebhookEventDataMessageType `json:"type,omitempty"`
@@ -6066,7 +6722,7 @@ type MessageContactCardsUpdatedWebhookEvent struct {
 	ID         string                                      `json:"id"`
 	OccurredAt time.Time                                   `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                               `json:"provider"`
 	Type                 MessageContactCardsUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                     `json:"-"`
@@ -6322,7 +6978,7 @@ type MessageInteractiveHistoryWebhookEvent struct {
 	ID         string                                     `json:"id"`
 	OccurredAt time.Time                                  `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -6346,6 +7002,9 @@ type MessageInteractiveMessage struct {
 	InteractiveResponse *MessageInteractiveResponse `json:"interactive_response,omitempty"`
 	Order               *map[string]interface{}     `json:"order,omitempty"`
 	Product             *map[string]interface{}     `json:"product,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral              `json:"referral,omitempty"`
@@ -6387,7 +7046,7 @@ type MessageInteractiveReceivedWebhookEvent struct {
 	ID         string                                      `json:"id"`
 	OccurredAt time.Time                                   `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -6431,7 +7090,7 @@ type MessageInteractiveUpdatedWebhookEvent struct {
 	ID         string                                     `json:"id"`
 	OccurredAt time.Time                                  `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -6475,6 +7134,9 @@ type MessageInteractiveUpdatedWebhookEvent_Data_Message struct {
 	Order               *map[string]interface{}     `json:"order,omitempty"`
 	Product             *map[string]interface{}     `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral                                     `json:"referral,omitempty"`
 	Type                 MessageInteractiveUpdatedWebhookEventDataMessageType `json:"type"`
@@ -6495,7 +7157,7 @@ type MessageInteractiveWebhookEvent struct {
 	ID         string                              `json:"id"`
 	OccurredAt time.Time                           `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                       `json:"provider"`
 	Type                 MessageInteractiveWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}             `json:"-"`
@@ -6517,6 +7179,9 @@ type MessageInteractiveWebhookEventDataMessage11 struct {
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	Type                 interface{}            `json:"type,omitempty"`
@@ -6527,6 +7192,9 @@ type MessageInteractiveWebhookEventDataMessage11 struct {
 type MessageInteractiveWebhookEvent_Data_Message struct {
 	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
 	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
@@ -6567,7 +7235,7 @@ type MessageLinkPreviewHistoryWebhookEvent struct {
 	ID         string                                     `json:"id"`
 	OccurredAt time.Time                                  `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -6591,6 +7259,9 @@ type MessageLinkPreviewMessage struct {
 	Order       *map[string]interface{} `json:"order,omitempty"`
 	Product     *map[string]interface{} `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral              `json:"referral,omitempty"`
 	Text                 *string                       `json:"text,omitempty"`
@@ -6608,7 +7279,7 @@ type MessageLinkPreviewReceivedWebhookEvent struct {
 	ID         string                                      `json:"id"`
 	OccurredAt time.Time                                   `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -6643,7 +7314,7 @@ type MessageLinkPreviewUpdatedWebhookEvent struct {
 	ID         string                                     `json:"id"`
 	OccurredAt time.Time                                  `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -6669,7 +7340,7 @@ type MessageLinkPreviewWebhookEvent struct {
 	ID         string                              `json:"id"`
 	OccurredAt time.Time                           `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                       `json:"provider"`
 	Type                 MessageLinkPreviewWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}             `json:"-"`
@@ -6699,6 +7370,9 @@ type MessageLinkPreviewWebhookEventDataMessage111 struct {
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	Type                 interface{}            `json:"type,omitempty"`
@@ -6709,6 +7383,9 @@ type MessageLinkPreviewWebhookEventDataMessage111 struct {
 type MessageLinkPreviewWebhookEvent_Data_Message struct {
 	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
 	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
@@ -6751,7 +7428,7 @@ type MessageLiveLocationHistoryWebhookEvent struct {
 	ID         string                                      `json:"id"`
 	OccurredAt time.Time                                   `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                               `json:"provider"`
 	Type                 MessageLiveLocationHistoryWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                     `json:"-"`
@@ -6775,7 +7452,7 @@ type MessageLiveLocationReceivedWebhookEvent struct {
 	ID         string                                       `json:"id"`
 	OccurredAt time.Time                                    `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                                `json:"provider"`
 	Type                 MessageLiveLocationReceivedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                      `json:"-"`
@@ -6794,6 +7471,9 @@ type MessageLiveLocationReceivedWebhookEvent_Data_Message struct {
 	Latitude  *map[string]interface{} `json:"latitude,omitempty"`
 	Location  *map[string]interface{} `json:"location,omitempty"`
 	Longitude *map[string]interface{} `json:"longitude,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral                                       `json:"referral,omitempty"`
@@ -6821,7 +7501,7 @@ type MessageLiveLocationUpdatedWebhookEvent struct {
 	ID         string                                      `json:"id"`
 	OccurredAt time.Time                                   `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                               `json:"provider"`
 	Type                 MessageLiveLocationUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                     `json:"-"`
@@ -6884,6 +7564,76 @@ type MessageOrderStatus string
 
 // MessagePayload defines model for MessagePayload.
 type MessagePayload = interface{}
+
+// MessagePayment defines model for MessagePayment.
+type MessagePayment struct {
+	Currency *string            `json:"currency,omitempty"`
+	Kind     MessagePaymentKind `json:"kind"`
+	Order    *struct {
+		Status string `json:"status"`
+	} `json:"order,omitempty"`
+	PixStaticCode struct {
+		Key          string  `json:"key"`
+		KeyType      *string `json:"key_type,omitempty"`
+		MerchantName *string `json:"merchant_name,omitempty"`
+	} `json:"pix_static_code"`
+	ReferenceID *string `json:"reference_id,omitempty"`
+
+	// TotalAmount 原始整数金额和缩放因子；零值有效，字段不完整时省略整个金额对象。
+	TotalAmount *struct {
+		Offset int64 `json:"offset"`
+		Value  int64 `json:"value"`
+	} `json:"total_amount,omitempty"`
+}
+
+// MessagePaymentKind defines model for MessagePayment.Kind.
+type MessagePaymentKind string
+
+// MessagePaymentReceivedWebhookEvent defines model for MessagePaymentReceivedWebhookEvent.
+type MessagePaymentReceivedWebhookEvent struct {
+	AccountID  string                                  `json:"account_id"`
+	Data       MessagePaymentReceivedWebhookEvent_Data `json:"data"`
+	ID         string                                  `json:"id"`
+	OccurredAt time.Time                               `json:"occurred_at"`
+
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
+	Provider MessagePaymentReceivedWebhookEventProvider `json:"provider"`
+	Type     MessagePaymentReceivedWebhookEventType     `json:"type"`
+}
+
+// MessagePaymentReceivedWebhookEventDataMessageType defines model for MessagePaymentReceivedWebhookEvent.Data.Message.Type.
+type MessagePaymentReceivedWebhookEventDataMessageType string
+
+// MessagePaymentReceivedWebhookEvent_Data_Message 广告归因以可选字段补充原消息，不改变消息正文、附件及已有类型。
+type MessagePaymentReceivedWebhookEvent_Data_Message struct {
+	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
+	ID      string         `json:"id"`
+	Payment MessagePayment `json:"payment"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
+	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
+	Referral             *MessageReferral                                  `json:"referral,omitempty"`
+	ReplyToken           *map[string]interface{}                           `json:"reply_token,omitempty"`
+	Text                 string                                            `json:"text"`
+	Type                 MessagePaymentReceivedWebhookEventDataMessageType `json:"type"`
+	AdditionalProperties map[string]interface{}                            `json:"-"`
+}
+
+// MessagePaymentReceivedWebhookEvent_Data defines model for MessagePaymentReceivedWebhookEvent.Data.
+type MessagePaymentReceivedWebhookEvent_Data struct {
+	// Message 广告归因以可选字段补充原消息，不改变消息正文、附件及已有类型。
+	Message              MessagePaymentReceivedWebhookEvent_Data_Message `json:"message"`
+	Messages             *[]MessageWithOptionalReferral                  `json:"messages,omitempty"`
+	AdditionalProperties map[string]interface{}                          `json:"-"`
+}
+
+// MessagePaymentReceivedWebhookEventProvider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
+type MessagePaymentReceivedWebhookEventProvider string
+
+// MessagePaymentReceivedWebhookEventType defines model for MessagePaymentReceivedWebhookEvent.Type.
+type MessagePaymentReceivedWebhookEventType string
 
 // MessagePinChange defines model for MessagePinChange.
 type MessagePinChange struct {
@@ -6957,7 +7707,7 @@ type MessagePinUpdatedWebhookEvent struct {
 	// OccurredAt 事件发生时间，未知时可为接收时间；不保证是可靠操作时间，不用于补 changed_at 或计算有效期。
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                      `json:"provider"`
 	Type                 MessagePinUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}            `json:"-"`
@@ -7003,7 +7753,7 @@ type MessagePollHistoryWebhookEvent struct {
 	ID         string                              `json:"id"`
 	OccurredAt time.Time                           `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -7023,6 +7773,9 @@ type MessagePollMessage struct {
 
 	// Poll 原投票的静态内容，不是累计结果。保持选项顺序和原始标题；max_selections 是每人最大选择数而非参与人数。接收历史可能存在重复选项 ID，不能据此声称可以区分同名选项。
 	Poll MessagePoll `json:"poll"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral         *MessageReferral        `json:"referral,omitempty"`
@@ -7052,7 +7805,7 @@ type MessagePollReceivedWebhookEvent struct {
 	ID         string                               `json:"id"`
 	OccurredAt time.Time                            `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName           `json:"provider"`
 	Type                 interface{}            `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -7130,7 +7883,7 @@ type MessagePollVoteUpdatedWebhookEvent struct {
 	// OccurredAt 未知原生时间时可能是接收时间；判断投票新旧使用可靠 voted_at。
 	OccurredAt time.Time `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                           `json:"provider"`
 	Type                 MessagePollVoteUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                 `json:"-"`
@@ -7146,7 +7899,7 @@ type MessagePollWebhookEvent struct {
 	ID         string                       `json:"id"`
 	OccurredAt time.Time                    `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                `json:"provider"`
 	Type                 MessagePollWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}      `json:"-"`
@@ -7185,6 +7938,9 @@ type MessagePollWebhookEventDataMessage1111 struct {
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	Type                 interface{}            `json:"type,omitempty"`
@@ -7195,6 +7951,9 @@ type MessagePollWebhookEventDataMessage1111 struct {
 type MessagePollWebhookEvent_Data_Message struct {
 	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
 	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
@@ -7284,7 +8043,7 @@ type MessageReferralHistoryWebhookEvent struct {
 	ID         string                                  `json:"id"`
 	OccurredAt time.Time                               `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                           `json:"provider"`
 	Type                 MessageReferralHistoryWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                 `json:"-"`
@@ -7314,7 +8073,7 @@ type MessageReferralReceivedWebhookEvent struct {
 	ID         string                                   `json:"id"`
 	OccurredAt time.Time                                `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                            `json:"provider"`
 	Type                 MessageReferralReceivedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                  `json:"-"`
@@ -7330,6 +8089,9 @@ type MessageReferralReceivedWebhookEventDataMessageReferralSource string
 type MessageReferralReceivedWebhookEvent_Data_Message struct {
 	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
 	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral struct {
@@ -7405,7 +8167,7 @@ type MessageReferralUpdatedWebhookEvent struct {
 	ID         string                                  `json:"id"`
 	OccurredAt time.Time                               `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                           `json:"provider"`
 	Type                 MessageReferralUpdatedWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}                 `json:"-"`
@@ -7421,6 +8183,9 @@ type MessageReferralUpdatedWebhookEventDataMessageReferralSource string
 type MessageReferralUpdatedWebhookEvent_Data_Message struct {
 	// ID 被编辑消息的 ID，与该消息原记录保持一致。
 	ID string `json:"id"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral struct {
@@ -7496,7 +8261,7 @@ type MessageReferralWebhookEvent struct {
 	ID         string                           `json:"id"`
 	OccurredAt time.Time                        `json:"occurred_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider             ProviderName                    `json:"provider"`
 	Type                 MessageReferralWebhookEventType `json:"type"`
 	AdditionalProperties map[string]interface{}          `json:"-"`
@@ -7538,6 +8303,9 @@ type MessageWithOptionalCommerce1 struct {
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	Type                 interface{}            `json:"type,omitempty"`
@@ -7570,6 +8338,9 @@ type MessageWithOptionalInteractive11 struct {
 	ID      *string                 `json:"id,omitempty"`
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
@@ -7605,6 +8376,9 @@ type MessageWithOptionalLinkPreview111 struct {
 	ID      *string                 `json:"id,omitempty"`
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
@@ -7653,9 +8427,19 @@ type MessageWithOptionalPoll1111 struct {
 	Order   *map[string]interface{} `json:"order,omitempty"`
 	Product *map[string]interface{} `json:"product,omitempty"`
 
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
 	Type                 interface{}            `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// MessageWithOptionalQuotedMessage defines model for MessageWithOptionalQuotedMessage.
+type MessageWithOptionalQuotedMessage struct {
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage        *QuotedMessage         `json:"quoted_message,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
@@ -7663,6 +8447,9 @@ type MessageWithOptionalPoll1111 struct {
 type MessageWithOptionalReferral struct {
 	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
 	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
 
 	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
 	Referral             *MessageReferral       `json:"referral,omitempty"`
@@ -7682,6 +8469,19 @@ type PasskeyResponseRequest struct {
 	// WebauthnResponse 浏览器生成的 WebAuthn 凭证响应序列化后的完整 JSON 字符串。
 	WebauthnResponse string `json:"webauthn_response"`
 }
+
+// PaymentCardMessage defines model for PaymentCardMessage.
+type PaymentCardMessage struct {
+	ID                   string                  `json:"id"`
+	Payment              MessagePayment          `json:"payment"`
+	ReplyToken           *map[string]interface{} `json:"reply_token,omitempty"`
+	Text                 string                  `json:"text"`
+	Type                 PaymentCardMessageType  `json:"type"`
+	AdditionalProperties map[string]interface{}  `json:"-"`
+}
+
+// PaymentCardMessageType defines model for PaymentCardMessage.Type.
+type PaymentCardMessageType string
 
 // PollMessagePayload 创建投票；不能附带 text、媒体、名片、链接预览或其他消息载荷。渠道限制见发送接口说明。
 type PollMessagePayload struct {
@@ -7810,7 +8610,7 @@ type PostCommentReplyRequest struct {
 	// PostID 第三方字符串标识；按原值传递，不转换为数字。
 	PostID PostResourceID `json:"post_id"`
 
-	// Text 非空白正文，保留原文，不自动删除首尾空格。
+	// Text 非空白正文，保留原文，不自动删除首尾空格。Facebook 最多 16000 个 Unicode 字符；不支持附件评论。
 	Text string `json:"text"`
 }
 
@@ -7875,8 +8675,11 @@ type ProviderAuthSession struct {
 	AvailableAuthModes []string  `json:"available_auth_modes"`
 	ExpiresAt          time.Time `json:"expires_at"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName `json:"provider"`
+
+	// RedirectURL 创建时为本次会话指定的授权成功回跳地址，未指定时省略。
+	RedirectURL *string `json:"redirect_url,omitempty"`
 
 	// Status Examples: pending_auth, passkey_required, authorized
 	Status string `json:"status"`
@@ -7888,7 +8691,7 @@ type ProviderAuthSession struct {
 // ProviderInputName provider 输入名称。兼容 `x`、`x_client`、`twitter_client`，这些输入会归一化为 `twitter` 并以 `twitter` 输出；Webhook URL path 不适用该别名规则。
 type ProviderInputName string
 
-// ProviderName 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+// ProviderName 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 type ProviderName string
 
 // ProviderProfile 账号在渠道侧的资料。下列为标准字段，其他字段因渠道而异。
@@ -7907,7 +8710,7 @@ type ProviderProfile struct {
 	DisplayName *string `json:"display_name,omitempty"`
 	FirstName   *string `json:"first_name,omitempty"`
 
-	// ID 渠道侧账号标识。WhatsApp 返回 LID 格式；该字段在账号资料同步完成前可能缺失。
+	// ID 渠道侧账号标识。WhatsApp 返回 LID 格式。Facebook 个人账号返回个人 UID，公共主页返回主页 ID。该字段在账号资料同步完成前可能缺失。
 	ID       *string `json:"id,omitempty"`
 	LastName *string `json:"last_name,omitempty"`
 
@@ -7925,7 +8728,7 @@ type ProviderProfile struct {
 
 // ProviderRegionsResponse defines model for ProviderRegionsResponse.
 type ProviderRegionsResponse struct {
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName         `json:"provider"`
 	Regions  []RegionAvailability `json:"regions"`
 }
@@ -7940,7 +8743,7 @@ type QRAuthCheckData struct {
 	// AuthStatus 与当前授权步骤对应的标准状态，通常与 `status` 一致。
 	AuthStatus *string `json:"auth_status,omitempty"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider *ProviderName `json:"provider,omitempty"`
 
 	// Status 当前授权流程状态，例如 `awaiting_qr_scan`、`awaiting_code`、`pending`、`passkey_required` 或 `authorized`。
@@ -7962,6 +8765,125 @@ type QRAuthCheckPayload struct {
 	Type                 *string                `json:"type,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
+
+// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+type QuotedMessage struct {
+	Attachments  *[]QuotedMessageAttachment `json:"attachments,omitempty"`
+	Conversation *QuotedMessageConversation `json:"conversation,omitempty"`
+	ID           string                     `json:"id"`
+
+	// Kind 有可靠来源时提供；status 表示动态，message 表示普通消息。缺失表示未知，不能默认 message。
+	Kind   *QuotedMessageKind   `json:"kind,omitempty"`
+	Sender *QuotedMessageSender `json:"sender,omitempty"`
+	Text   *string              `json:"text,omitempty"`
+}
+
+// QuotedMessageKind 有可靠来源时提供；status 表示动态，message 表示普通消息。缺失表示未知，不能默认 message。
+type QuotedMessageKind string
+
+// QuotedMessageAttachment 沿用标准附件字段；资源 URL 可缺失。thumbnail_url 保留为可选公共字段，本次引用媒体取回不单独生成缩略图；缺失地址不证明媒体已过期。
+type QuotedMessageAttachment struct {
+	Description *string                  `json:"description,omitempty"`
+	DurationMs  *int                     `json:"duration_ms,omitempty"`
+	ID          *string                  `json:"id,omitempty"`
+	Metadata    *QuotedMessageDimensions `json:"metadata,omitempty"`
+	Mimetype    *string                  `json:"mimetype,omitempty"`
+	Size        *int                     `json:"size,omitempty"`
+
+	// ThumbnailURL 带主机名且不含空白的绝对 HTTP(S) URI，方括号地址仅接受 IPv6 字面量；保留原文，不保证资源可访问。
+	ThumbnailURL *MessageLinkPreviewHTTPURL  `json:"thumbnail_url,omitempty"`
+	Title        *string                     `json:"title,omitempty"`
+	Type         QuotedMessageAttachmentType `json:"type"`
+
+	// URL 带主机名且不含空白的绝对 HTTP(S) URI，方括号地址仅接受 IPv6 字面量；保留原文，不保证资源可访问。
+	URL *MessageLinkPreviewHTTPURL `json:"url,omitempty"`
+}
+
+// QuotedMessageAttachmentType defines model for QuotedMessageAttachment.Type.
+type QuotedMessageAttachmentType string
+
+// QuotedMessageConversation defines model for QuotedMessageConversation.
+type QuotedMessageConversation struct {
+	ID string `json:"id"`
+
+	// Type 标准会话类型；WhatsApp 社群公告群继续使用 group。
+	Type ConversationType `json:"type"`
+}
+
+// QuotedMessageDimensions defines model for QuotedMessageDimensions.
+type QuotedMessageDimensions struct {
+	Height *int `json:"height,omitempty"`
+	Width  *int `json:"width,omitempty"`
+}
+
+// QuotedMessageSender defines model for QuotedMessageSender.
+type QuotedMessageSender struct {
+	ID   string                   `json:"id"`
+	Name *string                  `json:"name,omitempty"`
+	Type *QuotedMessageSenderType `json:"type,omitempty"`
+}
+
+// QuotedMessageSenderType defines model for QuotedMessageSender.Type.
+type QuotedMessageSenderType string
+
+// QuotedMessageWebhookEvent defines model for QuotedMessageWebhookEvent.
+type QuotedMessageWebhookEvent struct {
+	AccountID  string                         `json:"account_id"`
+	Data       QuotedMessageWebhookEvent_Data `json:"data"`
+	ID         string                         `json:"id"`
+	OccurredAt time.Time                      `json:"occurred_at"`
+
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
+	Provider QuotedMessageWebhookEventProvider `json:"provider"`
+	Type     QuotedMessageWebhookEventType     `json:"type"`
+	union    json.RawMessage
+}
+
+// QuotedMessageWebhookEvent_Data_Message 广告归因以可选字段补充原消息，不改变消息正文、附件及已有类型。
+type QuotedMessageWebhookEvent_Data_Message struct {
+	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
+	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
+	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
+	Referral             *MessageReferral       `json:"referral,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// QuotedMessageWebhookEvent_Data defines model for QuotedMessageWebhookEvent.Data.
+type QuotedMessageWebhookEvent_Data struct {
+	// Message 广告归因以可选字段补充原消息，不改变消息正文、附件及已有类型。
+	Message              *QuotedMessageWebhookEvent_Data_Message `json:"message,omitempty"`
+	Messages             *[]MessageWithOptionalQuotedMessage     `json:"messages,omitempty"`
+	AdditionalProperties map[string]interface{}                  `json:"-"`
+}
+
+// QuotedMessageWebhookEventProvider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
+type QuotedMessageWebhookEventProvider string
+
+// QuotedMessageWebhookEventType defines model for QuotedMessageWebhookEvent.Type.
+type QuotedMessageWebhookEventType string
+
+// QuotedMessageWebhookEvent0 defines model for QuotedMessageWebhookEvent.0.
+type QuotedMessageWebhookEvent0 struct {
+	Data *struct {
+		Message interface{} `json:"message"`
+	} `json:"data,omitempty"`
+	Type interface{} `json:"type,omitempty"`
+}
+
+// QuotedMessageWebhookEvent1 defines model for QuotedMessageWebhookEvent.1.
+type QuotedMessageWebhookEvent1 struct {
+	Data *struct {
+		Messages interface{} `json:"messages"`
+	} `json:"data,omitempty"`
+	Type *QuotedMessageWebhookEvent1Type `json:"type,omitempty"`
+}
+
+// QuotedMessageWebhookEvent1Type defines model for QuotedMessageWebhookEvent.1.Type.
+type QuotedMessageWebhookEvent1Type string
 
 // ReceivedContactCard 接收名片保留完整 vCard 原文和原始顺序；与发送用结构化 ContactCard 分开，不解析重写电话等字段。
 type ReceivedContactCard struct {
@@ -8019,7 +8941,7 @@ type RuntimeActionResult struct {
 	// OperationStatus Examples: succeeded
 	OperationStatus string `json:"operation_status"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider     ProviderName `json:"provider"`
 	RuntimeError string       `json:"runtime_error"`
 
@@ -8098,6 +9020,9 @@ type SendMessageResult struct {
 type SessionImportRequest struct {
 	SessionURL *string `json:"session_url,omitempty"`
 
+	// Tiktok 仅用于 auth_mode=session 的 TikTok 账号；整个导入 JSON 不超过 65536 字节。 格式通过不表示凭证有效或授权成功。需要扫码或验证码时会返回相应等待状态，session 模式暂不提供其交互接续。
+	Tiktok *TikTokSessionImportParams `json:"tiktok,omitempty"`
+
 	// WhatsappProtocol WhatsApp Protocol 的会话导入凭证，仅可提交至账号会话导入接口。 响应不回显协议密钥或其他敏感凭证。手机号用于身份一致性校验；协议公钥、协议私钥 仅供上游启动使用。`edge_routing` 由平台固定注入，业务方不得提交。
 	WhatsappProtocol     *WhatsAppProtocolSessionImportParams `json:"whatsapp-protocol,omitempty"`
 	AdditionalProperties map[string]interface{}               `json:"-"`
@@ -8116,7 +9041,7 @@ type StartCodeAuthData struct {
 	// AuthStatus 当前授权步骤的标准状态，通常与 status 一致。
 	AuthStatus *string `json:"auth_status,omitempty"`
 
-	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
 	Provider ProviderName `json:"provider"`
 
 	// Status 当前授权流程状态；awaiting_code 表示等待用户操作，authorized 才表示授权完成。
@@ -8174,6 +9099,102 @@ type TextMessagePayload struct {
 // TextMessagePayloadType defines model for TextMessagePayload.Type.
 type TextMessagePayloadType string
 
+// TikTokSessionCookie defines model for TikTokSessionCookie.
+type TikTokSessionCookie struct {
+	// Domain 非空 Cookie 域，保留导出值。
+	Domain string `json:"domain"`
+
+	// Expires 导出的 Unix 秒时间戳或会话 Cookie 标记；不在导入阶段判断是否过期。
+	Expires              *float32               `json:"expires,omitempty"`
+	HTTPOnly             *bool                  `json:"http_only,omitempty"`
+	Name                 string                 `json:"name"`
+	Path                 string                 `json:"path"`
+	SameSite             *string                `json:"same_site,omitempty"`
+	Secure               *bool                  `json:"secure,omitempty"`
+	Value                *string                `json:"value,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// TikTokSessionImportParams 仅用于 auth_mode=session 的 TikTok 账号；整个导入 JSON 不超过 65536 字节。 格式通过不表示凭证有效或授权成功。需要扫码或验证码时会返回相应等待状态，session 模式暂不提供其交互接续。
+type TikTokSessionImportParams struct {
+	// Cookies Cookie 数组；同名同域不可重复，其他导出属性予以保留。有效性由登录结果判断。
+	Cookies *[]TikTokSessionCookie `json:"cookies,omitempty"`
+
+	// UserID 可选兼容字段，不用于身份校验或绑定；实际身份以授权结果为准。
+	UserID *string `json:"user_id,omitempty"`
+}
+
+// TikTokSharedPostMessage defines model for TikTokSharedPostMessage.
+type TikTokSharedPostMessage struct {
+	SharedPost struct {
+		// CoverURL 可选的作品封面图片地址。
+		CoverURL *string `json:"cover_url,omitempty"`
+
+		// PostID 被分享的作品 ID，按字符串保存。外层消息 id 标识这条私信。
+		PostID string `json:"post_id"`
+
+		// VideoURL 可选的 TikTok 作品网页链接，供用户点击打开。缺少封面或链接时仍可用 post_id 保留卡片。
+		VideoURL *string `json:"video_url,omitempty"`
+	} `json:"shared_post"`
+	Type TikTokSharedPostMessageType `json:"type"`
+}
+
+// TikTokSharedPostMessageType defines model for TikTokSharedPostMessage.Type.
+type TikTokSharedPostMessageType string
+
+// TikTokSharedPostReceivedWebhookEvent defines model for TikTokSharedPostReceivedWebhookEvent.
+type TikTokSharedPostReceivedWebhookEvent struct {
+	AccountID  string                                    `json:"account_id"`
+	Data       TikTokSharedPostReceivedWebhookEvent_Data `json:"data"`
+	ID         string                                    `json:"id"`
+	OccurredAt time.Time                                 `json:"occurred_at"`
+
+	// Provider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
+	Provider TikTokSharedPostReceivedWebhookEventProvider `json:"provider"`
+	Type     TikTokSharedPostReceivedWebhookEventType     `json:"type"`
+}
+
+// TikTokSharedPostReceivedWebhookEventDataMessageType defines model for TikTokSharedPostReceivedWebhookEvent.Data.Message.Type.
+type TikTokSharedPostReceivedWebhookEventDataMessageType string
+
+// TikTokSharedPostReceivedWebhookEvent_Data_Message 广告归因以可选字段补充原消息，不改变消息正文、附件及已有类型。
+type TikTokSharedPostReceivedWebhookEvent_Data_Message struct {
+	// ID 可选消息 ID；未提供时不能用顶层事件 ID、来源标识或点击标识替代。
+	ID *string `json:"id,omitempty"`
+
+	// QuotedMessage 收到当前回复时附带的一层引用快照；id 必须等于外层 reply_to_message_id，此跨字段相等约束由接收方校验。快照不是原消息的完整或最新记录，也不代表可操作的发送目标。未知字段省略，不支持嵌套引用或回复句柄。
+	QuotedMessage *QuotedMessage `json:"quoted_message,omitempty"`
+
+	// Referral 当前消息的可选来源信息；仅输出类型正确的已知字段，字符串必须非空，显式 false 保留，无可用字段时省略整个对象。所有字段均可省略，缺失不表示否定或清空。
+	Referral   *MessageReferral `json:"referral,omitempty"`
+	SharedPost struct {
+		// CoverURL 可选的作品封面图片地址。
+		CoverURL *string `json:"cover_url,omitempty"`
+
+		// PostID 被分享的作品 ID，按字符串保存。外层消息 id 标识这条私信。
+		PostID string `json:"post_id"`
+
+		// VideoURL 可选的 TikTok 作品网页链接，供用户点击打开。缺少封面或链接时仍可用 post_id 保留卡片。
+		VideoURL *string `json:"video_url,omitempty"`
+	} `json:"shared_post"`
+	Type                 TikTokSharedPostReceivedWebhookEventDataMessageType `json:"type"`
+	AdditionalProperties map[string]interface{}                              `json:"-"`
+}
+
+// TikTokSharedPostReceivedWebhookEvent_Data defines model for TikTokSharedPostReceivedWebhookEvent.Data.
+type TikTokSharedPostReceivedWebhookEvent_Data struct {
+	// Message 广告归因以可选字段补充原消息，不改变消息正文、附件及已有类型。
+	Message              TikTokSharedPostReceivedWebhookEvent_Data_Message `json:"message"`
+	Messages             *[]MessageWithOptionalReferral                    `json:"messages,omitempty"`
+	AdditionalProperties map[string]interface{}                            `json:"-"`
+}
+
+// TikTokSharedPostReceivedWebhookEventProvider 响应输出的 canonical provider 名称。`whatsapp-protocol` 仅支持 session，本期支持 text 和 image，以及联系人详情；不支持 reply、mentions、联系人列表及写动作、会话或群组能力。 Facebook 仅支持 session 授权；导入会话后需确认 runtime_status=running 才可发送消息。 支持个人 E2EE 单聊文本和媒体、公共主页文本私信，以及当前同步范围的可发送会话列表。 暂不支持群、引用回复、mentions、caption、会话详情及写动作、联系人列表及写动作。 代码侧是否可用以部署注册的 adapter 为准。
+type TikTokSharedPostReceivedWebhookEventProvider string
+
+// TikTokSharedPostReceivedWebhookEventType defines model for TikTokSharedPostReceivedWebhookEvent.Type.
+type TikTokSharedPostReceivedWebhookEventType string
+
 // WebhookEndpoint defines model for WebhookEndpoint.
 type WebhookEndpoint struct {
 	// AccountID 账号独立端点的公开账号 ID；工作空间端点省略此字段，不返回 null。
@@ -8201,7 +9222,7 @@ type WebhookEndpointRequest struct {
 	SigningSecret *string                      `json:"signing_secret,omitempty"`
 	Status        WebhookEndpointRequestStatus `json:"status"`
 
-	// SubscribedEvents 为空、省略或包含 `*` 表示接收当前工作区有权接收的全部事件，包括 contact.updated；is_beta=true 的内测工作区还包含 call.incoming、call.answered、call.ended，无需额外逐项订阅。非内测工作区可以使用通配订阅，但不会收到通话事件；明确订阅通话事件仍返回 403 beta_feature_not_enabled（41002）。非通配的具体事件列表仅接收列出的事件。每次投递、重试及死信重放均重新核验内测资格，查询异常不放行。呼入暂未开放；message.* 通话记录不受内测门禁影响。
+	// SubscribedEvents 为空、省略或包含 `*` 时匹配常规事件。订阅 message.read 同时接收 WhatsApp 播放回执，其 data.event.receipt_type 为 played。普通工作区必须显式列出 call.answered、call.ended 才能收到相应 WhatsApp 外呼事件，单独使用 `*`、空数组或省略列表不会收到。内测工作区的通配、空数组或省略列表也匹配通话事件。普通工作区显式订阅预留的 call.incoming 时返回 403 beta_feature_not_enabled（41002）。每次投递、重试及死信重放均重新核验资格及订阅。呼入暂未开放；message.* 通话记录独立。
 	SubscribedEvents *[]StandardEventType `json:"subscribed_events,omitempty"`
 
 	// URL 必须是绝对 HTTP(S) URL。
@@ -8285,6 +9306,52 @@ type WhatsAppContactCreateOptions struct {
 
 // WhatsAppDeviceID 已确认的 WhatsApp 设备编号；0 是有效值，未知时整个字段省略，不返回 null 或空串。
 type WhatsAppDeviceID = int
+
+// WhatsAppGroupMentionAllWebhookEvent defines model for WhatsAppGroupMentionAllWebhookEvent.
+type WhatsAppGroupMentionAllWebhookEvent struct {
+	AccountID string                                   `json:"account_id"`
+	Data      WhatsAppGroupMentionAllWebhookEvent_Data `json:"data"`
+
+	// ID Webhook 事件 ID，用于幂等处理。
+	ID                   string                                      `json:"id"`
+	OccurredAt           time.Time                                   `json:"occurred_at"`
+	Provider             WhatsAppGroupMentionAllWebhookEventProvider `json:"provider"`
+	Type                 WhatsAppGroupMentionAllWebhookEventType     `json:"type"`
+	AdditionalProperties map[string]interface{}                      `json:"-"`
+}
+
+// WhatsAppGroupMentionAllWebhookEventDataConversationType defines model for WhatsAppGroupMentionAllWebhookEvent.Data.Conversation.Type.
+type WhatsAppGroupMentionAllWebhookEventDataConversationType string
+
+// WhatsAppGroupMentionAllWebhookEvent_Data_Conversation defines model for WhatsAppGroupMentionAllWebhookEvent.Data.Conversation.
+type WhatsAppGroupMentionAllWebhookEvent_Data_Conversation struct {
+	ID                   string                                                  `json:"id"`
+	Type                 WhatsAppGroupMentionAllWebhookEventDataConversationType `json:"type"`
+	AdditionalProperties map[string]interface{}                                  `json:"-"`
+}
+
+// WhatsAppGroupMentionAllWebhookEvent_Data_Message defines model for WhatsAppGroupMentionAllWebhookEvent.Data.Message.
+type WhatsAppGroupMentionAllWebhookEvent_Data_Message struct {
+	// ID 消息 ID。编辑事件使用原消息 ID。
+	ID *string `json:"id,omitempty"`
+
+	// MentionAll 可选。true 表示全员提及。完整文本编辑可显式返回 false 清除旧状态，缺省时保留已保存的状态。
+	MentionAll           *bool                  `json:"mention_all,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// WhatsAppGroupMentionAllWebhookEvent_Data defines model for WhatsAppGroupMentionAllWebhookEvent.Data.
+type WhatsAppGroupMentionAllWebhookEvent_Data struct {
+	Conversation         WhatsAppGroupMentionAllWebhookEvent_Data_Conversation `json:"conversation"`
+	Message              WhatsAppGroupMentionAllWebhookEvent_Data_Message      `json:"message"`
+	AdditionalProperties map[string]interface{}                                `json:"-"`
+}
+
+// WhatsAppGroupMentionAllWebhookEventProvider defines model for WhatsAppGroupMentionAllWebhookEvent.Provider.
+type WhatsAppGroupMentionAllWebhookEventProvider string
+
+// WhatsAppGroupMentionAllWebhookEventType defines model for WhatsAppGroupMentionAllWebhookEvent.Type.
+type WhatsAppGroupMentionAllWebhookEventType string
 
 // WhatsAppMessageDeviceSender defines model for WhatsAppMessageDeviceSender.
 type WhatsAppMessageDeviceSender struct {
@@ -8494,6 +9561,9 @@ type Provider = ProviderInputName
 // WebhookAccountIDQuery defines model for WebhookAccountIdQuery.
 type WebhookAccountIDQuery = string
 
+// AccountCreateConflict defines model for AccountCreateConflict.
+type AccountCreateConflict = ErrorEnvelope
+
 // AccountWebhookAlreadyExists defines model for AccountWebhookAlreadyExists.
 type AccountWebhookAlreadyExists = ErrorEnvelope
 
@@ -8615,6 +9685,14 @@ type CreateAccountParams struct {
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
+// CreateAccountAuthSessionJSONBody defines parameters for CreateAccountAuthSession.
+type CreateAccountAuthSessionJSONBody struct {
+	// RedirectURL 可选的 HTTPS 绝对地址。普通扫码及 Passkey 授权最终成功后，托管页在当前标签页打开此地址。省略时显示成功提示。
+	//
+	// Examples: https://app.example.com/accounts/acc_example
+	RedirectURL *string `json:"redirect_url,omitempty"`
+}
+
 // ListContactsParams defines parameters for ListContacts.
 type ListContactsParams struct {
 	// Cursor Provider 不透明游标，应原样回传上一次响应的 `next_cursor`。 伪造、失效或跨查询复用的 cursor 可能被 Provider 忽略、重置为第一页，或返回 Provider 错误；客户端不得依赖统一的 400 行为。
@@ -8632,7 +9710,7 @@ type ListContactsParams struct {
 
 // GetContactParams defines parameters for GetContact.
 type GetContactParams struct {
-	// ContactID 渠道侧联系人标识，按不透明字符串传递。`whatsapp` 和 `whatsapp-protocol` 统一使用 LID（`xxx@lid`）；`whatsapp-protocol` 联系人资料字段缺失时仍可能返回成功， 调用方应以实际返回字段为准。
+	// ContactID 渠道侧联系人标识，按字符串传递。X（`twitter`）使用不带 `@` 的用户名，例如 `alice_example`。 TikTok 使用单个数字用户 ID，例如对方入站私信的 `data.sender.id`。 `whatsapp` 和 `whatsapp-protocol` 统一使用 LID（`xxx@lid`）；`whatsapp-protocol` 联系人资料字段缺失时仍可能返回成功， 调用方应以实际返回字段为准。
 	ContactID string `form:"contact_id" json:"contact_id"`
 }
 
@@ -8656,6 +9734,30 @@ type ListConversationsParams struct {
 	// LabelID WhatsApp 会话标签 ID；未提供时返回“特别关注”会话。
 	LabelID *string `form:"label_id,omitempty" json:"label_id,omitempty"`
 }
+
+// DeleteConversationJSONBody defines parameters for DeleteConversation.
+type DeleteConversationJSONBody struct {
+	// ConversationID 要删除的会话标识，去掉首尾空白后必须非空。原样传入已有会话的完整 JID，例如消息事件中的 `data.conversation.id`。 WhatsApp 私聊默认使用对方的 LID（如 `12345@lid`），也接受已有的手机号 JID（`@s.whatsapp.net`）。群聊使用群 JID（`@g.us`）。
+	ConversationID string `json:"conversation_id"`
+
+	// ProviderData WhatsApp 必填。所有字段来自当前账号在该会话的同一条真实末条消息。
+	ProviderData struct {
+		// LastMessageDirection 当前账号收到该消息时传 `inbound`，发出时传 `outbound`。实时消息取 `data.message.direction`，历史消息取对应的 `data.messages[].direction`。
+		LastMessageDirection DeleteConversationJSONBodyProviderDataLastMessageDirection `json:"last_message_direction"`
+
+		// LastMessageID 末条消息的原始 ID。实时消息取 `data.message.id`，历史消息取对应的 `data.messages[].id`。
+		LastMessageID string `json:"last_message_id"`
+
+		// LastMessageSenderID 群聊入站消息必填，传该条消息实际发送者的完整用户标识，默认使用不带设备后缀的 LID（如 `987654@lid`）。 实时消息取 `data.sender.id`，历史消息取该条 `data.messages[].sender.id`。原样传入；若事件返回手机号 JID，也使用该原值。 私聊省略，群聊出站可省略。
+		LastMessageSenderID *string `json:"last_message_sender_id,omitempty"`
+
+		// LastMessageSentAt 末条消息的发送时间，使用带时区的 RFC3339 字符串，可含毫秒。实时消息取 `data.message.sent_at`，历史消息取对应的 `data.messages[].sent_at`。折算为 Unix 秒后须大于零且不晚于当前时间。
+		LastMessageSentAt time.Time `json:"last_message_sent_at"`
+	} `json:"provider_data"`
+}
+
+// DeleteConversationJSONBodyProviderDataLastMessageDirection defines parameters for DeleteConversation.
+type DeleteConversationJSONBodyProviderDataLastMessageDirection string
 
 // GetConversationParams defines parameters for GetConversation.
 type GetConversationParams struct {
@@ -8772,6 +9874,9 @@ type CreateAccountJSONRequestBody = AccountCreateRequest
 // UpdateAccountJSONRequestBody defines body for UpdateAccount for application/json ContentType.
 type UpdateAccountJSONRequestBody = AccountUpdateRequest
 
+// CreateAccountAuthSessionJSONRequestBody defines body for CreateAccountAuthSession for application/json ContentType.
+type CreateAccountAuthSessionJSONRequestBody CreateAccountAuthSessionJSONBody
+
 // CancelAccountAuthJSONRequestBody defines body for CancelAccountAuth for application/json ContentType.
 type CancelAccountAuthJSONRequestBody = FreeFormObject
 
@@ -8807,6 +9912,9 @@ type SetContactNoteJSONRequestBody = ContactNoteRequest
 
 // UnblockContactJSONRequestBody defines body for UnblockContact for application/json ContentType.
 type UnblockContactJSONRequestBody = ContactIDRequest
+
+// DeleteConversationJSONRequestBody defines body for DeleteConversation for application/json ContentType.
+type DeleteConversationJSONRequestBody DeleteConversationJSONBody
 
 // RequestConversationHistoryJSONRequestBody defines body for RequestConversationHistory for application/json ContentType.
 type RequestConversationHistoryJSONRequestBody = ConversationHistoryRequest
@@ -8864,6 +9972,9 @@ type ReplyPostCommentJSONRequestBody = PostCommentReplyRequest
 
 // GetPostJSONRequestBody defines body for GetPost for application/json ContentType.
 type GetPostJSONRequestBody = PostInfoRequest
+
+// UpdateAccountProfileJSONRequestBody defines body for UpdateAccountProfile for application/json ContentType.
+type UpdateAccountProfileJSONRequestBody = AccountProfileUpdateRequest
 
 // ReconnectAccountRuntimeJSONRequestBody defines body for ReconnectAccountRuntime for application/json ContentType.
 type ReconnectAccountRuntimeJSONRequestBody = FreeFormObject
@@ -9012,6 +10123,9 @@ type ReceiveMessageLiveLocationReceivedWebhookEventJSONRequestBody = MessageLive
 // ReceiveMessageLiveLocationUpdatedWebhookEventJSONRequestBody defines body for ReceiveMessageLiveLocationUpdatedWebhookEvent for application/json ContentType.
 type ReceiveMessageLiveLocationUpdatedWebhookEventJSONRequestBody = MessageLiveLocationUpdatedWebhookEvent
 
+// ReceiveMessagePaymentReceivedWebhookJSONRequestBody defines body for ReceiveMessagePaymentReceivedWebhook for application/json ContentType.
+type ReceiveMessagePaymentReceivedWebhookJSONRequestBody = MessagePaymentReceivedWebhookEvent
+
 // ReceiveMessagePinUpdatedWebhookJSONRequestBody defines body for ReceiveMessagePinUpdatedWebhook for application/json ContentType.
 type ReceiveMessagePinUpdatedWebhookJSONRequestBody = MessagePinUpdatedWebhookEvent
 
@@ -9035,6 +10149,15 @@ type ReceiveMessageReferralUpdatedWebhookJSONRequestBody = MessageReferralUpdate
 
 // ReceivePostCommentCreatedWebhookEventJSONRequestBody defines body for ReceivePostCommentCreatedWebhookEvent for application/json ContentType.
 type ReceivePostCommentCreatedWebhookEventJSONRequestBody = PostCommentCreatedWebhookEvent
+
+// ReceiveQuotedMessageWebhookJSONRequestBody defines body for ReceiveQuotedMessageWebhook for application/json ContentType.
+type ReceiveQuotedMessageWebhookJSONRequestBody = QuotedMessageWebhookEvent
+
+// ReceiveTikTokSharedPostWebhookJSONRequestBody defines body for ReceiveTikTokSharedPostWebhook for application/json ContentType.
+type ReceiveTikTokSharedPostWebhookJSONRequestBody = TikTokSharedPostReceivedWebhookEvent
+
+// ReceiveWhatsAppGroupMentionAllWebhookJSONRequestBody defines body for ReceiveWhatsAppGroupMentionAllWebhook for application/json ContentType.
+type ReceiveWhatsAppGroupMentionAllWebhookJSONRequestBody = WhatsAppGroupMentionAllWebhookEvent
 
 // Getter for additional properties for ContactExtra. Returns the specified
 // element and whether it was found
@@ -9565,6 +10688,14 @@ func (a *ConversationHistoryMessage) UnmarshalJSON(b []byte) error {
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -9627,6 +10758,13 @@ func (a ConversationHistoryMessage) MarshalJSON() ([]byte, error) {
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -13291,6 +14429,14 @@ func (a *MessageCommerceWebhookEventDataMessage1) UnmarshalJSON(b []byte) error 
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -13344,6 +14490,13 @@ func (a MessageCommerceWebhookEventDataMessage1) MarshalJSON() ([]byte, error) {
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -14981,6 +16134,14 @@ func (a *MessageInteractiveWebhookEventDataMessage11) UnmarshalJSON(b []byte) er
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -15034,6 +16195,13 @@ func (a MessageInteractiveWebhookEventDataMessage11) MarshalJSON() ([]byte, erro
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -15430,6 +16598,14 @@ func (a *MessageLinkPreviewMessage) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -15510,6 +16686,13 @@ func (a MessageLinkPreviewMessage) MarshalJSON() ([]byte, error) {
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -16335,6 +17518,14 @@ func (a *MessageLinkPreviewWebhookEventDataMessage111) UnmarshalJSON(b []byte) e
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -16388,6 +17579,13 @@ func (a MessageLinkPreviewWebhookEventDataMessage111) MarshalJSON() ([]byte, err
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -17114,6 +18312,14 @@ func (a *MessageLiveLocationReceivedWebhookEvent_Data_Message) UnmarshalJSON(b [
 		delete(object, "longitude")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -17202,6 +18408,13 @@ func (a MessageLiveLocationReceivedWebhookEvent_Data_Message) MarshalJSON() ([]b
 		object["longitude"], err = json.Marshal(a.Longitude)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'longitude': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -17708,6 +18921,237 @@ func (a *MessageLiveLocationUpdatedWebhookEvent_Data) UnmarshalJSON(b []byte) er
 
 // Override default JSON handling for MessageLiveLocationUpdatedWebhookEvent_Data to handle AdditionalProperties
 func (a MessageLiveLocationUpdatedWebhookEvent_Data) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["message"], err = json.Marshal(a.Message)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'message': %w", err)
+	}
+
+	if a.Messages != nil {
+		object["messages"], err = json.Marshal(a.Messages)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'messages': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for MessagePaymentReceivedWebhookEvent_Data_Message. Returns the specified
+// element and whether it was found
+func (a MessagePaymentReceivedWebhookEvent_Data_Message) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for MessagePaymentReceivedWebhookEvent_Data_Message
+func (a *MessagePaymentReceivedWebhookEvent_Data_Message) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for MessagePaymentReceivedWebhookEvent_Data_Message to handle AdditionalProperties
+func (a *MessagePaymentReceivedWebhookEvent_Data_Message) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["payment"]; found {
+		err = json.Unmarshal(raw, &a.Payment)
+		if err != nil {
+			return fmt.Errorf("error reading 'payment': %w", err)
+		}
+		delete(object, "payment")
+	}
+
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
+	if raw, found := object["referral"]; found {
+		err = json.Unmarshal(raw, &a.Referral)
+		if err != nil {
+			return fmt.Errorf("error reading 'referral': %w", err)
+		}
+		delete(object, "referral")
+	}
+
+	if raw, found := object["reply_token"]; found {
+		err = json.Unmarshal(raw, &a.ReplyToken)
+		if err != nil {
+			return fmt.Errorf("error reading 'reply_token': %w", err)
+		}
+		delete(object, "reply_token")
+	}
+
+	if raw, found := object["text"]; found {
+		err = json.Unmarshal(raw, &a.Text)
+		if err != nil {
+			return fmt.Errorf("error reading 'text': %w", err)
+		}
+		delete(object, "text")
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for MessagePaymentReceivedWebhookEvent_Data_Message to handle AdditionalProperties
+func (a MessagePaymentReceivedWebhookEvent_Data_Message) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["id"], err = json.Marshal(a.ID)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	object["payment"], err = json.Marshal(a.Payment)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'payment': %w", err)
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
+	if a.Referral != nil {
+		object["referral"], err = json.Marshal(a.Referral)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'referral': %w", err)
+		}
+	}
+
+	if a.ReplyToken != nil {
+		object["reply_token"], err = json.Marshal(a.ReplyToken)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'reply_token': %w", err)
+		}
+	}
+
+	object["text"], err = json.Marshal(a.Text)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'text': %w", err)
+	}
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for MessagePaymentReceivedWebhookEvent_Data. Returns the specified
+// element and whether it was found
+func (a MessagePaymentReceivedWebhookEvent_Data) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for MessagePaymentReceivedWebhookEvent_Data
+func (a *MessagePaymentReceivedWebhookEvent_Data) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for MessagePaymentReceivedWebhookEvent_Data to handle AdditionalProperties
+func (a *MessagePaymentReceivedWebhookEvent_Data) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["message"]; found {
+		err = json.Unmarshal(raw, &a.Message)
+		if err != nil {
+			return fmt.Errorf("error reading 'message': %w", err)
+		}
+		delete(object, "message")
+	}
+
+	if raw, found := object["messages"]; found {
+		err = json.Unmarshal(raw, &a.Messages)
+		if err != nil {
+			return fmt.Errorf("error reading 'messages': %w", err)
+		}
+		delete(object, "messages")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for MessagePaymentReceivedWebhookEvent_Data to handle AdditionalProperties
+func (a MessagePaymentReceivedWebhookEvent_Data) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -18824,6 +20268,14 @@ func (a *MessagePollWebhookEventDataMessage1111) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -18877,6 +20329,13 @@ func (a MessagePollWebhookEventDataMessage1111) MarshalJSON() ([]byte, error) {
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -19379,6 +20838,14 @@ func (a *MessageReferralReceivedWebhookEvent_Data_Message) UnmarshalJSON(b []byt
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -19410,6 +20877,13 @@ func (a MessageReferralReceivedWebhookEvent_Data_Message) MarshalJSON() ([]byte,
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -19672,6 +21146,14 @@ func (a *MessageReferralUpdatedWebhookEvent_Data_Message) UnmarshalJSON(b []byte
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -19702,6 +21184,13 @@ func (a MessageReferralUpdatedWebhookEvent_Data_Message) MarshalJSON() ([]byte, 
 	object["id"], err = json.Marshal(a.ID)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
 	}
 
 	object["referral"], err = json.Marshal(a.Referral)
@@ -20062,6 +21551,14 @@ func (a *MessageWithOptionalCommerce1) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -20115,6 +21612,13 @@ func (a MessageWithOptionalCommerce1) MarshalJSON() ([]byte, error) {
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -20273,6 +21777,14 @@ func (a *MessageWithOptionalInteractive11) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -20326,6 +21838,13 @@ func (a MessageWithOptionalInteractive11) MarshalJSON() ([]byte, error) {
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -20433,6 +21952,14 @@ func (a *MessageWithOptionalLinkPreview111) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -20486,6 +22013,13 @@ func (a MessageWithOptionalLinkPreview111) MarshalJSON() ([]byte, error) {
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -20610,6 +22144,14 @@ func (a *MessageWithOptionalPoll1111) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -20666,6 +22208,13 @@ func (a MessageWithOptionalPoll1111) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
 	if a.Referral != nil {
 		object["referral"], err = json.Marshal(a.Referral)
 		if err != nil {
@@ -20676,6 +22225,74 @@ func (a MessageWithOptionalPoll1111) MarshalJSON() ([]byte, error) {
 	object["type"], err = json.Marshal(a.Type)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for MessageWithOptionalQuotedMessage. Returns the specified
+// element and whether it was found
+func (a MessageWithOptionalQuotedMessage) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for MessageWithOptionalQuotedMessage
+func (a *MessageWithOptionalQuotedMessage) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for MessageWithOptionalQuotedMessage to handle AdditionalProperties
+func (a *MessageWithOptionalQuotedMessage) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for MessageWithOptionalQuotedMessage to handle AdditionalProperties
+func (a MessageWithOptionalQuotedMessage) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -20720,6 +22337,14 @@ func (a *MessageWithOptionalReferral) UnmarshalJSON(b []byte) error {
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -20754,11 +22379,138 @@ func (a MessageWithOptionalReferral) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
 	if a.Referral != nil {
 		object["referral"], err = json.Marshal(a.Referral)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'referral': %w", err)
 		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for PaymentCardMessage. Returns the specified
+// element and whether it was found
+func (a PaymentCardMessage) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for PaymentCardMessage
+func (a *PaymentCardMessage) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for PaymentCardMessage to handle AdditionalProperties
+func (a *PaymentCardMessage) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["payment"]; found {
+		err = json.Unmarshal(raw, &a.Payment)
+		if err != nil {
+			return fmt.Errorf("error reading 'payment': %w", err)
+		}
+		delete(object, "payment")
+	}
+
+	if raw, found := object["reply_token"]; found {
+		err = json.Unmarshal(raw, &a.ReplyToken)
+		if err != nil {
+			return fmt.Errorf("error reading 'reply_token': %w", err)
+		}
+		delete(object, "reply_token")
+	}
+
+	if raw, found := object["text"]; found {
+		err = json.Unmarshal(raw, &a.Text)
+		if err != nil {
+			return fmt.Errorf("error reading 'text': %w", err)
+		}
+		delete(object, "text")
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for PaymentCardMessage to handle AdditionalProperties
+func (a PaymentCardMessage) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["id"], err = json.Marshal(a.ID)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	object["payment"], err = json.Marshal(a.Payment)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'payment': %w", err)
+	}
+
+	if a.ReplyToken != nil {
+		object["reply_token"], err = json.Marshal(a.ReplyToken)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'reply_token': %w", err)
+		}
+	}
+
+	object["text"], err = json.Marshal(a.Text)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'text': %w", err)
+	}
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -21229,6 +22981,187 @@ func (a QRAuthCheckPayload) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// Getter for additional properties for QuotedMessageWebhookEvent_Data_Message. Returns the specified
+// element and whether it was found
+func (a QuotedMessageWebhookEvent_Data_Message) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for QuotedMessageWebhookEvent_Data_Message
+func (a *QuotedMessageWebhookEvent_Data_Message) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for QuotedMessageWebhookEvent_Data_Message to handle AdditionalProperties
+func (a *QuotedMessageWebhookEvent_Data_Message) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
+	if raw, found := object["referral"]; found {
+		err = json.Unmarshal(raw, &a.Referral)
+		if err != nil {
+			return fmt.Errorf("error reading 'referral': %w", err)
+		}
+		delete(object, "referral")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for QuotedMessageWebhookEvent_Data_Message to handle AdditionalProperties
+func (a QuotedMessageWebhookEvent_Data_Message) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.ID != nil {
+		object["id"], err = json.Marshal(a.ID)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
+	if a.Referral != nil {
+		object["referral"], err = json.Marshal(a.Referral)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'referral': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for QuotedMessageWebhookEvent_Data. Returns the specified
+// element and whether it was found
+func (a QuotedMessageWebhookEvent_Data) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for QuotedMessageWebhookEvent_Data
+func (a *QuotedMessageWebhookEvent_Data) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for QuotedMessageWebhookEvent_Data to handle AdditionalProperties
+func (a *QuotedMessageWebhookEvent_Data) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["message"]; found {
+		err = json.Unmarshal(raw, &a.Message)
+		if err != nil {
+			return fmt.Errorf("error reading 'message': %w", err)
+		}
+		delete(object, "message")
+	}
+
+	if raw, found := object["messages"]; found {
+		err = json.Unmarshal(raw, &a.Messages)
+		if err != nil {
+			return fmt.Errorf("error reading 'messages': %w", err)
+		}
+		delete(object, "messages")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for QuotedMessageWebhookEvent_Data to handle AdditionalProperties
+func (a QuotedMessageWebhookEvent_Data) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Message != nil {
+		object["message"], err = json.Marshal(a.Message)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'message': %w", err)
+		}
+	}
+
+	if a.Messages != nil {
+		object["messages"], err = json.Marshal(a.Messages)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'messages': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
 // Getter for additional properties for SendMessageProviderData. Returns the specified
 // element and whether it was found
 func (a SendMessageProviderData) Get(fieldName string) (value interface{}, found bool) {
@@ -21345,6 +23278,14 @@ func (a *SessionImportRequest) UnmarshalJSON(b []byte) error {
 		delete(object, "session_url")
 	}
 
+	if raw, found := object["tiktok"]; found {
+		err = json.Unmarshal(raw, &a.Tiktok)
+		if err != nil {
+			return fmt.Errorf("error reading 'tiktok': %w", err)
+		}
+		delete(object, "tiktok")
+	}
+
 	if raw, found := object["whatsapp-protocol"]; found {
 		err = json.Unmarshal(raw, &a.WhatsappProtocol)
 		if err != nil {
@@ -21376,6 +23317,13 @@ func (a SessionImportRequest) MarshalJSON() ([]byte, error) {
 		object["session_url"], err = json.Marshal(a.SessionURL)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'session_url': %w", err)
+		}
+	}
+
+	if a.Tiktok != nil {
+		object["tiktok"], err = json.Marshal(a.Tiktok)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'tiktok': %w", err)
 		}
 	}
 
@@ -21591,6 +23539,748 @@ func (a StartCodeAuthData_AuthPayload) MarshalJSON() ([]byte, error) {
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'type': %w", err)
 		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for TikTokSessionCookie. Returns the specified
+// element and whether it was found
+func (a TikTokSessionCookie) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for TikTokSessionCookie
+func (a *TikTokSessionCookie) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for TikTokSessionCookie to handle AdditionalProperties
+func (a *TikTokSessionCookie) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["domain"]; found {
+		err = json.Unmarshal(raw, &a.Domain)
+		if err != nil {
+			return fmt.Errorf("error reading 'domain': %w", err)
+		}
+		delete(object, "domain")
+	}
+
+	if raw, found := object["expires"]; found {
+		err = json.Unmarshal(raw, &a.Expires)
+		if err != nil {
+			return fmt.Errorf("error reading 'expires': %w", err)
+		}
+		delete(object, "expires")
+	}
+
+	if raw, found := object["http_only"]; found {
+		err = json.Unmarshal(raw, &a.HTTPOnly)
+		if err != nil {
+			return fmt.Errorf("error reading 'http_only': %w", err)
+		}
+		delete(object, "http_only")
+	}
+
+	if raw, found := object["name"]; found {
+		err = json.Unmarshal(raw, &a.Name)
+		if err != nil {
+			return fmt.Errorf("error reading 'name': %w", err)
+		}
+		delete(object, "name")
+	}
+
+	if raw, found := object["path"]; found {
+		err = json.Unmarshal(raw, &a.Path)
+		if err != nil {
+			return fmt.Errorf("error reading 'path': %w", err)
+		}
+		delete(object, "path")
+	}
+
+	if raw, found := object["same_site"]; found {
+		err = json.Unmarshal(raw, &a.SameSite)
+		if err != nil {
+			return fmt.Errorf("error reading 'same_site': %w", err)
+		}
+		delete(object, "same_site")
+	}
+
+	if raw, found := object["secure"]; found {
+		err = json.Unmarshal(raw, &a.Secure)
+		if err != nil {
+			return fmt.Errorf("error reading 'secure': %w", err)
+		}
+		delete(object, "secure")
+	}
+
+	if raw, found := object["value"]; found {
+		err = json.Unmarshal(raw, &a.Value)
+		if err != nil {
+			return fmt.Errorf("error reading 'value': %w", err)
+		}
+		delete(object, "value")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for TikTokSessionCookie to handle AdditionalProperties
+func (a TikTokSessionCookie) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["domain"], err = json.Marshal(a.Domain)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'domain': %w", err)
+	}
+
+	if a.Expires != nil {
+		object["expires"], err = json.Marshal(a.Expires)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'expires': %w", err)
+		}
+	}
+
+	if a.HTTPOnly != nil {
+		object["http_only"], err = json.Marshal(a.HTTPOnly)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'http_only': %w", err)
+		}
+	}
+
+	object["name"], err = json.Marshal(a.Name)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'name': %w", err)
+	}
+
+	object["path"], err = json.Marshal(a.Path)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'path': %w", err)
+	}
+
+	if a.SameSite != nil {
+		object["same_site"], err = json.Marshal(a.SameSite)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'same_site': %w", err)
+		}
+	}
+
+	if a.Secure != nil {
+		object["secure"], err = json.Marshal(a.Secure)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'secure': %w", err)
+		}
+	}
+
+	object["value"], err = json.Marshal(a.Value)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'value': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for TikTokSharedPostReceivedWebhookEvent_Data_Message. Returns the specified
+// element and whether it was found
+func (a TikTokSharedPostReceivedWebhookEvent_Data_Message) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for TikTokSharedPostReceivedWebhookEvent_Data_Message
+func (a *TikTokSharedPostReceivedWebhookEvent_Data_Message) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for TikTokSharedPostReceivedWebhookEvent_Data_Message to handle AdditionalProperties
+func (a *TikTokSharedPostReceivedWebhookEvent_Data_Message) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
+	if raw, found := object["referral"]; found {
+		err = json.Unmarshal(raw, &a.Referral)
+		if err != nil {
+			return fmt.Errorf("error reading 'referral': %w", err)
+		}
+		delete(object, "referral")
+	}
+
+	if raw, found := object["shared_post"]; found {
+		err = json.Unmarshal(raw, &a.SharedPost)
+		if err != nil {
+			return fmt.Errorf("error reading 'shared_post': %w", err)
+		}
+		delete(object, "shared_post")
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for TikTokSharedPostReceivedWebhookEvent_Data_Message to handle AdditionalProperties
+func (a TikTokSharedPostReceivedWebhookEvent_Data_Message) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.ID != nil {
+		object["id"], err = json.Marshal(a.ID)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
+	if a.Referral != nil {
+		object["referral"], err = json.Marshal(a.Referral)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'referral': %w", err)
+		}
+	}
+
+	object["shared_post"], err = json.Marshal(a.SharedPost)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'shared_post': %w", err)
+	}
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for TikTokSharedPostReceivedWebhookEvent_Data. Returns the specified
+// element and whether it was found
+func (a TikTokSharedPostReceivedWebhookEvent_Data) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for TikTokSharedPostReceivedWebhookEvent_Data
+func (a *TikTokSharedPostReceivedWebhookEvent_Data) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for TikTokSharedPostReceivedWebhookEvent_Data to handle AdditionalProperties
+func (a *TikTokSharedPostReceivedWebhookEvent_Data) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["message"]; found {
+		err = json.Unmarshal(raw, &a.Message)
+		if err != nil {
+			return fmt.Errorf("error reading 'message': %w", err)
+		}
+		delete(object, "message")
+	}
+
+	if raw, found := object["messages"]; found {
+		err = json.Unmarshal(raw, &a.Messages)
+		if err != nil {
+			return fmt.Errorf("error reading 'messages': %w", err)
+		}
+		delete(object, "messages")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for TikTokSharedPostReceivedWebhookEvent_Data to handle AdditionalProperties
+func (a TikTokSharedPostReceivedWebhookEvent_Data) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["message"], err = json.Marshal(a.Message)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'message': %w", err)
+	}
+
+	if a.Messages != nil {
+		object["messages"], err = json.Marshal(a.Messages)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'messages': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for WhatsAppGroupMentionAllWebhookEvent. Returns the specified
+// element and whether it was found
+func (a WhatsAppGroupMentionAllWebhookEvent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for WhatsAppGroupMentionAllWebhookEvent
+func (a *WhatsAppGroupMentionAllWebhookEvent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent to handle AdditionalProperties
+func (a *WhatsAppGroupMentionAllWebhookEvent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["account_id"]; found {
+		err = json.Unmarshal(raw, &a.AccountID)
+		if err != nil {
+			return fmt.Errorf("error reading 'account_id': %w", err)
+		}
+		delete(object, "account_id")
+	}
+
+	if raw, found := object["data"]; found {
+		err = json.Unmarshal(raw, &a.Data)
+		if err != nil {
+			return fmt.Errorf("error reading 'data': %w", err)
+		}
+		delete(object, "data")
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["occurred_at"]; found {
+		err = json.Unmarshal(raw, &a.OccurredAt)
+		if err != nil {
+			return fmt.Errorf("error reading 'occurred_at': %w", err)
+		}
+		delete(object, "occurred_at")
+	}
+
+	if raw, found := object["provider"]; found {
+		err = json.Unmarshal(raw, &a.Provider)
+		if err != nil {
+			return fmt.Errorf("error reading 'provider': %w", err)
+		}
+		delete(object, "provider")
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent to handle AdditionalProperties
+func (a WhatsAppGroupMentionAllWebhookEvent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["account_id"], err = json.Marshal(a.AccountID)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'account_id': %w", err)
+	}
+
+	object["data"], err = json.Marshal(a.Data)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'data': %w", err)
+	}
+
+	object["id"], err = json.Marshal(a.ID)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	object["occurred_at"], err = json.Marshal(a.OccurredAt)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'occurred_at': %w", err)
+	}
+
+	object["provider"], err = json.Marshal(a.Provider)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'provider': %w", err)
+	}
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for WhatsAppGroupMentionAllWebhookEvent_Data_Conversation. Returns the specified
+// element and whether it was found
+func (a WhatsAppGroupMentionAllWebhookEvent_Data_Conversation) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for WhatsAppGroupMentionAllWebhookEvent_Data_Conversation
+func (a *WhatsAppGroupMentionAllWebhookEvent_Data_Conversation) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent_Data_Conversation to handle AdditionalProperties
+func (a *WhatsAppGroupMentionAllWebhookEvent_Data_Conversation) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &a.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+		delete(object, "type")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent_Data_Conversation to handle AdditionalProperties
+func (a WhatsAppGroupMentionAllWebhookEvent_Data_Conversation) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["id"], err = json.Marshal(a.ID)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	object["type"], err = json.Marshal(a.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for WhatsAppGroupMentionAllWebhookEvent_Data_Message. Returns the specified
+// element and whether it was found
+func (a WhatsAppGroupMentionAllWebhookEvent_Data_Message) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for WhatsAppGroupMentionAllWebhookEvent_Data_Message
+func (a *WhatsAppGroupMentionAllWebhookEvent_Data_Message) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent_Data_Message to handle AdditionalProperties
+func (a *WhatsAppGroupMentionAllWebhookEvent_Data_Message) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if raw, found := object["mention_all"]; found {
+		err = json.Unmarshal(raw, &a.MentionAll)
+		if err != nil {
+			return fmt.Errorf("error reading 'mention_all': %w", err)
+		}
+		delete(object, "mention_all")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent_Data_Message to handle AdditionalProperties
+func (a WhatsAppGroupMentionAllWebhookEvent_Data_Message) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.ID != nil {
+		object["id"], err = json.Marshal(a.ID)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.MentionAll != nil {
+		object["mention_all"], err = json.Marshal(a.MentionAll)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'mention_all': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for WhatsAppGroupMentionAllWebhookEvent_Data. Returns the specified
+// element and whether it was found
+func (a WhatsAppGroupMentionAllWebhookEvent_Data) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for WhatsAppGroupMentionAllWebhookEvent_Data
+func (a *WhatsAppGroupMentionAllWebhookEvent_Data) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent_Data to handle AdditionalProperties
+func (a *WhatsAppGroupMentionAllWebhookEvent_Data) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["conversation"]; found {
+		err = json.Unmarshal(raw, &a.Conversation)
+		if err != nil {
+			return fmt.Errorf("error reading 'conversation': %w", err)
+		}
+		delete(object, "conversation")
+	}
+
+	if raw, found := object["message"]; found {
+		err = json.Unmarshal(raw, &a.Message)
+		if err != nil {
+			return fmt.Errorf("error reading 'message': %w", err)
+		}
+		delete(object, "message")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for WhatsAppGroupMentionAllWebhookEvent_Data to handle AdditionalProperties
+func (a WhatsAppGroupMentionAllWebhookEvent_Data) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["conversation"], err = json.Marshal(a.Conversation)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'conversation': %w", err)
+	}
+
+	object["message"], err = json.Marshal(a.Message)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'message': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -22065,6 +24755,68 @@ func (a WhatsAppMessageDeviceWebhookEvent_Data) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// AsAccountProfileUpdateResult0 returns the union data inside the AccountProfileUpdateResult as a AccountProfileUpdateResult0
+func (t AccountProfileUpdateResult) AsAccountProfileUpdateResult0() (AccountProfileUpdateResult0, error) {
+	var body AccountProfileUpdateResult0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAccountProfileUpdateResult0 overwrites any union data inside the AccountProfileUpdateResult as the provided AccountProfileUpdateResult0
+func (t *AccountProfileUpdateResult) FromAccountProfileUpdateResult0(v AccountProfileUpdateResult0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAccountProfileUpdateResult0 performs a merge with any union data inside the AccountProfileUpdateResult, using the provided AccountProfileUpdateResult0
+func (t *AccountProfileUpdateResult) MergeAccountProfileUpdateResult0(v AccountProfileUpdateResult0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAccountProfileUpdateResult1 returns the union data inside the AccountProfileUpdateResult as a AccountProfileUpdateResult1
+func (t AccountProfileUpdateResult) AsAccountProfileUpdateResult1() (AccountProfileUpdateResult1, error) {
+	var body AccountProfileUpdateResult1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAccountProfileUpdateResult1 overwrites any union data inside the AccountProfileUpdateResult as the provided AccountProfileUpdateResult1
+func (t *AccountProfileUpdateResult) FromAccountProfileUpdateResult1(v AccountProfileUpdateResult1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAccountProfileUpdateResult1 performs a merge with any union data inside the AccountProfileUpdateResult, using the provided AccountProfileUpdateResult1
+func (t *AccountProfileUpdateResult) MergeAccountProfileUpdateResult1(v AccountProfileUpdateResult1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t AccountProfileUpdateResult) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *AccountProfileUpdateResult) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsCallMessageUpdatedWebhookEventDataMessageCall0 returns the union data inside the CallMessageUpdatedWebhookEvent_Data_Message_Call as a CallMessageUpdatedWebhookEventDataMessageCall0
 func (t CallMessageUpdatedWebhookEvent_Data_Message_Call) AsCallMessageUpdatedWebhookEventDataMessageCall0() (CallMessageUpdatedWebhookEventDataMessageCall0, error) {
 	var body CallMessageUpdatedWebhookEventDataMessageCall0
@@ -22349,6 +25101,241 @@ func (t *ContactCreateRequest) UnmarshalJSON(b []byte) error {
 		}
 	}
 
+	return err
+}
+
+// AsContactUpdatedData0 returns the union data inside the ContactUpdatedData as a ContactUpdatedData0
+func (t ContactUpdatedData) AsContactUpdatedData0() (ContactUpdatedData0, error) {
+	var body ContactUpdatedData0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContactUpdatedData0 overwrites any union data inside the ContactUpdatedData as the provided ContactUpdatedData0
+func (t *ContactUpdatedData) FromContactUpdatedData0(v ContactUpdatedData0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContactUpdatedData0 performs a merge with any union data inside the ContactUpdatedData, using the provided ContactUpdatedData0
+func (t *ContactUpdatedData) MergeContactUpdatedData0(v ContactUpdatedData0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContactUpdatedData1 returns the union data inside the ContactUpdatedData as a ContactUpdatedData1
+func (t ContactUpdatedData) AsContactUpdatedData1() (ContactUpdatedData1, error) {
+	var body ContactUpdatedData1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContactUpdatedData1 overwrites any union data inside the ContactUpdatedData as the provided ContactUpdatedData1
+func (t *ContactUpdatedData) FromContactUpdatedData1(v ContactUpdatedData1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContactUpdatedData1 performs a merge with any union data inside the ContactUpdatedData, using the provided ContactUpdatedData1
+func (t *ContactUpdatedData) MergeContactUpdatedData1(v ContactUpdatedData1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContactUpdatedData2 returns the union data inside the ContactUpdatedData as a ContactUpdatedData2
+func (t ContactUpdatedData) AsContactUpdatedData2() (ContactUpdatedData2, error) {
+	var body ContactUpdatedData2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContactUpdatedData2 overwrites any union data inside the ContactUpdatedData as the provided ContactUpdatedData2
+func (t *ContactUpdatedData) FromContactUpdatedData2(v ContactUpdatedData2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContactUpdatedData2 performs a merge with any union data inside the ContactUpdatedData, using the provided ContactUpdatedData2
+func (t *ContactUpdatedData) MergeContactUpdatedData2(v ContactUpdatedData2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsContactUpdatedData3 returns the union data inside the ContactUpdatedData as a ContactUpdatedData3
+func (t ContactUpdatedData) AsContactUpdatedData3() (ContactUpdatedData3, error) {
+	var body ContactUpdatedData3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContactUpdatedData3 overwrites any union data inside the ContactUpdatedData as the provided ContactUpdatedData3
+func (t *ContactUpdatedData) FromContactUpdatedData3(v ContactUpdatedData3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeContactUpdatedData3 performs a merge with any union data inside the ContactUpdatedData, using the provided ContactUpdatedData3
+func (t *ContactUpdatedData) MergeContactUpdatedData3(v ContactUpdatedData3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ContactUpdatedData) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Account != nil {
+		object["account"], err = json.Marshal(t.Account)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'account': %w", err)
+		}
+	}
+
+	object["contact"], err = json.Marshal(t.Contact)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'contact': %w", err)
+	}
+
+	object["event"], err = json.Marshal(t.Event)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'event': %w", err)
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *ContactUpdatedData) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["account"]; found {
+		err = json.Unmarshal(raw, &t.Account)
+		if err != nil {
+			return fmt.Errorf("error reading 'account': %w", err)
+		}
+	}
+
+	if raw, found := object["contact"]; found {
+		err = json.Unmarshal(raw, &t.Contact)
+		if err != nil {
+			return fmt.Errorf("error reading 'contact': %w", err)
+		}
+	}
+
+	if raw, found := object["event"]; found {
+		err = json.Unmarshal(raw, &t.Event)
+		if err != nil {
+			return fmt.Errorf("error reading 'event': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsConversationHistoryBefore returns the union data inside the ConversationHistoryRequest_Before as a ConversationHistoryBefore
+func (t ConversationHistoryRequest_Before) AsConversationHistoryBefore() (ConversationHistoryBefore, error) {
+	var body ConversationHistoryBefore
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConversationHistoryBefore overwrites any union data inside the ConversationHistoryRequest_Before as the provided ConversationHistoryBefore
+func (t *ConversationHistoryRequest_Before) FromConversationHistoryBefore(v ConversationHistoryBefore) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeConversationHistoryBefore performs a merge with any union data inside the ConversationHistoryRequest_Before, using the provided ConversationHistoryBefore
+func (t *ConversationHistoryRequest_Before) MergeConversationHistoryBefore(v ConversationHistoryBefore) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsConversationHistoryRequestBefore1 returns the union data inside the ConversationHistoryRequest_Before as a ConversationHistoryRequestBefore1
+func (t ConversationHistoryRequest_Before) AsConversationHistoryRequestBefore1() (ConversationHistoryRequestBefore1, error) {
+	var body ConversationHistoryRequestBefore1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConversationHistoryRequestBefore1 overwrites any union data inside the ConversationHistoryRequest_Before as the provided ConversationHistoryRequestBefore1
+func (t *ConversationHistoryRequest_Before) FromConversationHistoryRequestBefore1(v ConversationHistoryRequestBefore1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeConversationHistoryRequestBefore1 performs a merge with any union data inside the ConversationHistoryRequest_Before, using the provided ConversationHistoryRequestBefore1
+func (t *ConversationHistoryRequest_Before) MergeConversationHistoryRequestBefore1(v ConversationHistoryRequestBefore1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ConversationHistoryRequest_Before) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ConversationHistoryRequest_Before) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
@@ -25568,6 +28555,161 @@ func (t *PostListResult) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsQuotedMessageWebhookEvent0 returns the union data inside the QuotedMessageWebhookEvent as a QuotedMessageWebhookEvent0
+func (t QuotedMessageWebhookEvent) AsQuotedMessageWebhookEvent0() (QuotedMessageWebhookEvent0, error) {
+	var body QuotedMessageWebhookEvent0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQuotedMessageWebhookEvent0 overwrites any union data inside the QuotedMessageWebhookEvent as the provided QuotedMessageWebhookEvent0
+func (t *QuotedMessageWebhookEvent) FromQuotedMessageWebhookEvent0(v QuotedMessageWebhookEvent0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQuotedMessageWebhookEvent0 performs a merge with any union data inside the QuotedMessageWebhookEvent, using the provided QuotedMessageWebhookEvent0
+func (t *QuotedMessageWebhookEvent) MergeQuotedMessageWebhookEvent0(v QuotedMessageWebhookEvent0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsQuotedMessageWebhookEvent1 returns the union data inside the QuotedMessageWebhookEvent as a QuotedMessageWebhookEvent1
+func (t QuotedMessageWebhookEvent) AsQuotedMessageWebhookEvent1() (QuotedMessageWebhookEvent1, error) {
+	var body QuotedMessageWebhookEvent1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromQuotedMessageWebhookEvent1 overwrites any union data inside the QuotedMessageWebhookEvent as the provided QuotedMessageWebhookEvent1
+func (t *QuotedMessageWebhookEvent) FromQuotedMessageWebhookEvent1(v QuotedMessageWebhookEvent1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeQuotedMessageWebhookEvent1 performs a merge with any union data inside the QuotedMessageWebhookEvent, using the provided QuotedMessageWebhookEvent1
+func (t *QuotedMessageWebhookEvent) MergeQuotedMessageWebhookEvent1(v QuotedMessageWebhookEvent1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t QuotedMessageWebhookEvent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	object["account_id"], err = json.Marshal(t.AccountID)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'account_id': %w", err)
+	}
+
+	object["data"], err = json.Marshal(t.Data)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'data': %w", err)
+	}
+
+	object["id"], err = json.Marshal(t.ID)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
+	}
+
+	object["occurred_at"], err = json.Marshal(t.OccurredAt)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'occurred_at': %w", err)
+	}
+
+	object["provider"], err = json.Marshal(t.Provider)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'provider': %w", err)
+	}
+
+	object["type"], err = json.Marshal(t.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *QuotedMessageWebhookEvent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["account_id"]; found {
+		err = json.Unmarshal(raw, &t.AccountID)
+		if err != nil {
+			return fmt.Errorf("error reading 'account_id': %w", err)
+		}
+	}
+
+	if raw, found := object["data"]; found {
+		err = json.Unmarshal(raw, &t.Data)
+		if err != nil {
+			return fmt.Errorf("error reading 'data': %w", err)
+		}
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &t.ID)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+	}
+
+	if raw, found := object["occurred_at"]; found {
+		err = json.Unmarshal(raw, &t.OccurredAt)
+		if err != nil {
+			return fmt.Errorf("error reading 'occurred_at': %w", err)
+		}
+	}
+
+	if raw, found := object["provider"]; found {
+		err = json.Unmarshal(raw, &t.Provider)
+		if err != nil {
+			return fmt.Errorf("error reading 'provider': %w", err)
+		}
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &t.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
+	return err
+}
+
 // AsStickerMessagePayload0 returns the union data inside the StickerMessagePayload as a StickerMessagePayload0
 func (t StickerMessagePayload) AsStickerMessagePayload0() (StickerMessagePayload0, error) {
 	var body StickerMessagePayload0
@@ -25828,6 +28970,14 @@ func (a *MessageCommerce) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -25894,6 +29044,13 @@ func (a MessageCommerce) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
 	if a.Referral != nil {
 		object["referral"], err = json.Marshal(a.Referral)
 		if err != nil {
@@ -25949,6 +29106,14 @@ func (a *MessageCommerceUpdatedWebhookEvent_Data_Message) UnmarshalJSON(b []byte
 			return fmt.Errorf("error reading 'product': %w", err)
 		}
 		delete(object, "product")
+	}
+
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
 	}
 
 	if raw, found := object["referral"]; found {
@@ -26015,6 +29180,13 @@ func (a MessageCommerceUpdatedWebhookEvent_Data_Message) MarshalJSON() ([]byte, 
 		}
 	}
 
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
 	if a.Referral != nil {
 		object["referral"], err = json.Marshal(a.Referral)
 		if err != nil {
@@ -26054,6 +29226,14 @@ func (a *MessageCommerceWebhookEvent_Data_Message) UnmarshalJSON(b []byte) error
 			return fmt.Errorf("error reading 'id': %w", err)
 		}
 		delete(object, "id")
+	}
+
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
 	}
 
 	if raw, found := object["referral"]; found {
@@ -26097,6 +29277,13 @@ func (a MessageCommerceWebhookEvent_Data_Message) MarshalJSON() ([]byte, error) 
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -26239,6 +29426,14 @@ func (a *MessageContactCardsReceivedWebhookEvent_Data_Message) UnmarshalJSON(b [
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -26295,6 +29490,13 @@ func (a MessageContactCardsReceivedWebhookEvent_Data_Message) MarshalJSON() ([]b
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -26481,6 +29683,14 @@ func (a *MessageInteractiveMessage) UnmarshalJSON(b []byte) error {
 		delete(object, "product")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -26561,6 +29771,13 @@ func (a MessageInteractiveMessage) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
+		}
+	}
+
 	if a.Referral != nil {
 		object["referral"], err = json.Marshal(a.Referral)
 		if err != nil {
@@ -26632,6 +29849,14 @@ func (a *MessageInteractiveUpdatedWebhookEvent_Data_Message) UnmarshalJSON(b []b
 			return fmt.Errorf("error reading 'product': %w", err)
 		}
 		delete(object, "product")
+	}
+
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
 	}
 
 	if raw, found := object["referral"]; found {
@@ -26709,6 +29934,13 @@ func (a MessageInteractiveUpdatedWebhookEvent_Data_Message) MarshalJSON() ([]byt
 		object["product"], err = json.Marshal(a.Product)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'product': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -26846,6 +30078,14 @@ func (a *MessageInteractiveWebhookEvent_Data_Message) UnmarshalJSON(b []byte) er
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -26887,6 +30127,13 @@ func (a MessageInteractiveWebhookEvent_Data_Message) MarshalJSON() ([]byte, erro
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -27160,6 +30407,14 @@ func (a *MessageLinkPreviewWebhookEvent_Data_Message) UnmarshalJSON(b []byte) er
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -27201,6 +30456,13 @@ func (a MessageLinkPreviewWebhookEvent_Data_Message) MarshalJSON() ([]byte, erro
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -27504,6 +30766,14 @@ func (a *MessagePollWebhookEvent_Data_Message) UnmarshalJSON(b []byte) error {
 		delete(object, "id")
 	}
 
+	if raw, found := object["quoted_message"]; found {
+		err = json.Unmarshal(raw, &a.QuotedMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'quoted_message': %w", err)
+		}
+		delete(object, "quoted_message")
+	}
+
 	if raw, found := object["referral"]; found {
 		err = json.Unmarshal(raw, &a.Referral)
 		if err != nil {
@@ -27545,6 +30815,13 @@ func (a MessagePollWebhookEvent_Data_Message) MarshalJSON() ([]byte, error) {
 		object["id"], err = json.Marshal(a.ID)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'id': %w", err)
+		}
+	}
+
+	if a.QuotedMessage != nil {
+		object["quoted_message"], err = json.Marshal(a.QuotedMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'quoted_message': %w", err)
 		}
 	}
 
@@ -28168,7 +31445,7 @@ type ClientInterface interface {
 
 	// GetAccountOperation 查询账号计费操作
 	//
-	// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。.
+	// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。 CREATE 操作处于 PENDING 或 PROCESSING 时继续等待，SUCCEEDED 后可启动授权；FAILED 或 REVIEW 时停止自动启动并核查原账号。.
 	//
 	// Corresponds with GET /v1/account-operations/{operation_id} (the `GetAccountOperation` operationId).
 	GetAccountOperation(ctx context.Context, operationID string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -28182,7 +31459,7 @@ type ClientInterface interface {
 
 	// CreateAccountWithBody 创建账号
 	//
-	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28191,7 +31468,7 @@ type ClientInterface interface {
 
 	// CreateAccount 创建账号
 	//
-	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28212,7 +31489,7 @@ type ClientInterface interface {
 
 	// UpdateAccountWithBody 更新账号
 	//
-	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28221,7 +31498,7 @@ type ClientInterface interface {
 
 	// UpdateAccount 更新账号
 	//
-	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28233,12 +31510,23 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/accounts/{account_id}/auth (the `GetAccountAuthState` operationId).
 	GetAccountAuthState(ctx context.Context, accountID AccountID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateAccountAuthSession 创建 Provider 授权会话
+	// CreateAccountAuthSessionWithBody 创建 Provider 授权会话
 	//
-	// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。.
+	// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
+	//
+	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
-	CreateAccountAuthSession(ctx context.Context, accountID AccountID, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateAccountAuthSessionWithBody(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAccountAuthSession 创建 Provider 授权会话
+	//
+	// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
+	CreateAccountAuthSession(ctx context.Context, accountID AccountID, body CreateAccountAuthSessionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CancelAccountAuthWithBody 取消授权流程
 	//
@@ -28281,7 +31569,7 @@ type ClientInterface interface {
 
 	// SubmitAccountPasskeyResponseWithBody 提交 Passkey 凭证响应
 	//
-	// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+	// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28290,7 +31578,7 @@ type ClientInterface interface {
 
 	// SubmitAccountPasskeyResponse 提交 Passkey 凭证响应
 	//
-	// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+	// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28331,7 +31619,7 @@ type ClientInterface interface {
 
 	// StartAccountQRAuthWithBody 启动二维码授权
 	//
-	// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+	// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28340,7 +31628,7 @@ type ClientInterface interface {
 
 	// StartAccountQRAuth 启动二维码授权
 	//
-	// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+	// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28349,12 +31637,16 @@ type ClientInterface interface {
 
 	// ImportAccountAuthSessionWithBody 导入会话授权
 	//
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/accounts/{account_id}/auth/session (the `ImportAccountAuthSession` operationId).
 	ImportAccountAuthSessionWithBody(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ImportAccountAuthSession 导入会话授权
+	//
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28363,7 +31655,7 @@ type ClientInterface interface {
 
 	// StartAccountAuthWithBody 启动验证码类授权
 	//
-	// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28372,7 +31664,7 @@ type ClientInterface interface {
 
 	// StartAccountAuth 启动验证码类授权
 	//
-	// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28423,6 +31715,8 @@ type ClientInterface interface {
 
 	// GetContact 获取联系人详情
 	//
+	// 支持 `whatsapp`、`whatsapp-protocol`、`line`、`twitter`（X）和 `tiktok`。 TikTok 返回昵称 `display_name`、可用的头像 `avatar_url` 和可选的用户名 `extra.username`。 `id` 和 `provider_user_id` 均为 TikTok 用户 ID，`conversation_id` 为空字符串。 X 按用户名查询资料，返回的 `id` 是 X 用户名，`provider_user_id` 和 `conversation_id` 都是该用户的数字 ID 字符串。查询成功仅表示已取得用户资料。
+	//
 	// Corresponds with GET /v1/accounts/{account_id}/contacts/info (the `GetContact` operationId).
 	GetContact(ctx context.Context, accountID AccountID, params *GetContactParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -28463,14 +31757,32 @@ type ClientInterface interface {
 
 	// ListConversations 列出会话
 	//
-	// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。.
+	// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。 Facebook 返回当前同步范围内可发送的个人 E2EE 单聊或可回复的公共主页私信，均使用 type=user。发送时使用同一账号和返回的 conversation_id。过滤后的页面可以为空，has_more 为 true 时仍可继续翻页。.
 	//
 	// Corresponds with GET /v1/accounts/{account_id}/conversations (the `ListConversations` operationId).
 	ListConversations(ctx context.Context, accountID AccountID, params *ListConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteConversationWithBody 删除会话
+	//
+	// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+	DeleteConversationWithBody(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteConversation 删除会话
+	//
+	// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+	DeleteConversation(ctx context.Context, accountID AccountID, body DeleteConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RequestConversationHistoryWithBody 请求补拉会话历史消息
 	//
-	// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+	// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28479,7 +31791,7 @@ type ClientInterface interface {
 
 	// RequestConversationHistory 请求补拉会话历史消息
 	//
-	// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+	// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28488,7 +31800,7 @@ type ClientInterface interface {
 
 	// GetConversation 获取会话详情
 	//
-	// 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
+	// WhatsApp 私聊和群聊的 `is_pinned` 表示当前账号的会话置顶状态。状态未知时也返回 `false`。 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
 	//
 	// Corresponds with GET /v1/accounts/{account_id}/conversations/info (the `GetConversation` operationId).
 	GetConversation(ctx context.Context, accountID AccountID, params *GetConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -28575,7 +31887,7 @@ type ClientInterface interface {
 
 	// MarkConversationReadWithBody 标记会话已读
 	//
-	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28584,7 +31896,7 @@ type ClientInterface interface {
 
 	// MarkConversationRead 标记会话已读
 	//
-	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28743,14 +32055,14 @@ type ClientInterface interface {
 
 	// ListPosts 列出本账号帖子
 	//
-	// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
+	// 支持 TikTok 当前登录账号的帖子、Facebook 当前登录账号的个人主页时间线；其他渠道返回 501 unsupported_by_provider。 Facebook 时间线可能包含他人在该主页发布的内容，不是首页信息流，也不保证覆盖全部历史。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
 	//
 	// Corresponds with GET /v1/accounts/{account_id}/posts (the `ListPosts` operationId).
 	ListPosts(ctx context.Context, accountID AccountID, params *ListPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPostCommentsWithBody 列出帖子的一级评论
 	//
-	// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+	// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28759,7 +32071,7 @@ type ClientInterface interface {
 
 	// ListPostComments 列出帖子的一级评论
 	//
-	// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+	// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28768,7 +32080,7 @@ type ClientInterface interface {
 
 	// ReplyPostCommentWithBody 发布一级评论或回复一级评论
 	//
-	// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+	// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28777,7 +32089,7 @@ type ClientInterface interface {
 
 	// ReplyPostComment 发布一级评论或回复一级评论
 	//
-	// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+	// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28786,7 +32098,7 @@ type ClientInterface interface {
 
 	// GetPostWithBody 获取帖子详情
 	//
-	// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+	// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28795,12 +32107,30 @@ type ClientInterface interface {
 
 	// GetPost 获取帖子详情
 	//
-	// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+	// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/accounts/{account_id}/posts/info (the `GetPost` operationId).
 	GetPost(ctx context.Context, accountID AccountID, body GetPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAccountProfileWithBody 修改渠道账号本人资料
+	//
+	// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+	UpdateAccountProfileWithBody(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAccountProfile 修改渠道账号本人资料
+	//
+	// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+	UpdateAccountProfile(ctx context.Context, accountID AccountID, body UpdateAccountProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReconnectAccountRuntimeWithBody 重连账号运行态
 	//
@@ -28836,7 +32166,7 @@ type ClientInterface interface {
 
 	// StartAccountRuntimeWithBody 启动账号运行态
 	//
-	// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+	// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28845,7 +32175,7 @@ type ClientInterface interface {
 
 	// StartAccountRuntime 启动账号运行态
 	//
-	// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+	// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28923,7 +32253,7 @@ type ClientInterface interface {
 
 	// CreateCallWithBody 准备主动通话
 	//
-	// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+	// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28932,7 +32262,7 @@ type ClientInterface interface {
 
 	// CreateCall 准备主动通话
 	//
-	// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+	// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28941,14 +32271,14 @@ type ClientInterface interface {
 
 	// GetActiveCall 查询账号当前活动通话
 	//
-	// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
+	// 当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
 	//
 	// Corresponds with GET /v1/calls/active (the `GetActiveCall` operationId).
 	GetActiveCall(ctx context.Context, params *GetActiveCallParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HangupCallWithBody 挂断指定通话
 	//
-	// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+	// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28957,7 +32287,7 @@ type ClientInterface interface {
 
 	// HangupCall 挂断指定通话
 	//
-	// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+	// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28966,7 +32296,7 @@ type ClientInterface interface {
 
 	// SendMessageWithBody 发送消息
 	//
-	// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+	// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28975,7 +32305,7 @@ type ClientInterface interface {
 
 	// SendMessage 发送消息
 	//
-	// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+	// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -29133,7 +32463,7 @@ type ClientInterface interface {
 
 // GetAccountOperation 查询账号计费操作
 //
-// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。.
+// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。 CREATE 操作处于 PENDING 或 PROCESSING 时继续等待，SUCCEEDED 后可启动授权；FAILED 或 REVIEW 时停止自动启动并核查原账号。.
 //
 // Corresponds with GET /v1/account-operations/{operation_id} (the `GetAccountOperation` operationId).
 func (c *Client) GetAccountOperation(ctx context.Context, operationID string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -29167,7 +32497,7 @@ func (c *Client) ListAccounts(ctx context.Context, params *ListAccountsParams, r
 
 // CreateAccountWithBody 创建账号
 //
-// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 //
 // Takes any type of body and a specified content type.
 //
@@ -29186,7 +32516,7 @@ func (c *Client) CreateAccountWithBody(ctx context.Context, params *CreateAccoun
 
 // CreateAccount 创建账号
 //
-// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29237,7 +32567,7 @@ func (c *Client) GetAccount(ctx context.Context, accountID AccountID, reqEditors
 
 // UpdateAccountWithBody 更新账号
 //
-// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 //
 // Takes any type of body and a specified content type.
 //
@@ -29256,7 +32586,7 @@ func (c *Client) UpdateAccountWithBody(ctx context.Context, accountID AccountID,
 
 // UpdateAccount 更新账号
 //
-// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29288,13 +32618,34 @@ func (c *Client) GetAccountAuthState(ctx context.Context, accountID AccountID, r
 	return c.Client.Do(req)
 }
 
-// CreateAccountAuthSession 创建 Provider 授权会话
+// CreateAccountAuthSessionWithBody 创建 Provider 授权会话
 //
-// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。.
+// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
+//
+// Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
-func (c *Client) CreateAccountAuthSession(ctx context.Context, accountID AccountID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAccountAuthSessionRequest(c.Server, accountID)
+func (c *Client) CreateAccountAuthSessionWithBody(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAccountAuthSessionRequestWithBody(c.Server, accountID, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAccountAuthSession 创建 Provider 授权会话
+//
+// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
+func (c *Client) CreateAccountAuthSession(ctx context.Context, accountID AccountID, body CreateAccountAuthSessionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAccountAuthSessionRequest(c.Server, accountID, body)
 	if err != nil {
 		return nil, err
 	}
@@ -29396,7 +32747,7 @@ func (c *Client) ConfirmAccountPasskey(ctx context.Context, accountID AccountID,
 
 // SubmitAccountPasskeyResponseWithBody 提交 Passkey 凭证响应
 //
-// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 //
 // Takes any type of body and a specified content type.
 //
@@ -29415,7 +32766,7 @@ func (c *Client) SubmitAccountPasskeyResponseWithBody(ctx context.Context, accou
 
 // SubmitAccountPasskeyResponse 提交 Passkey 凭证响应
 //
-// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29506,7 +32857,7 @@ func (c *Client) CheckAccountQRAuth(ctx context.Context, accountID AccountID, bo
 
 // StartAccountQRAuthWithBody 启动二维码授权
 //
-// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 //
 // Takes any type of body and a specified content type.
 //
@@ -29525,7 +32876,7 @@ func (c *Client) StartAccountQRAuthWithBody(ctx context.Context, accountID Accou
 
 // StartAccountQRAuth 启动二维码授权
 //
-// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29544,6 +32895,8 @@ func (c *Client) StartAccountQRAuth(ctx context.Context, accountID AccountID, bo
 
 // ImportAccountAuthSessionWithBody 导入会话授权
 //
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/accounts/{account_id}/auth/session (the `ImportAccountAuthSession` operationId).
@@ -29560,6 +32913,8 @@ func (c *Client) ImportAccountAuthSessionWithBody(ctx context.Context, accountID
 }
 
 // ImportAccountAuthSession 导入会话授权
+//
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29578,7 +32933,7 @@ func (c *Client) ImportAccountAuthSession(ctx context.Context, accountID Account
 
 // StartAccountAuthWithBody 启动验证码类授权
 //
-// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 //
 // Takes any type of body and a specified content type.
 //
@@ -29597,7 +32952,7 @@ func (c *Client) StartAccountAuthWithBody(ctx context.Context, accountID Account
 
 // StartAccountAuth 启动验证码类授权
 //
-// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29718,6 +33073,8 @@ func (c *Client) ListContactBlocklist(ctx context.Context, accountID AccountID, 
 
 // GetContact 获取联系人详情
 //
+// 支持 `whatsapp`、`whatsapp-protocol`、`line`、`twitter`（X）和 `tiktok`。 TikTok 返回昵称 `display_name`、可用的头像 `avatar_url` 和可选的用户名 `extra.username`。 `id` 和 `provider_user_id` 均为 TikTok 用户 ID，`conversation_id` 为空字符串。 X 按用户名查询资料，返回的 `id` 是 X 用户名，`provider_user_id` 和 `conversation_id` 都是该用户的数字 ID 字符串。查询成功仅表示已取得用户资料。
+//
 // Corresponds with GET /v1/accounts/{account_id}/contacts/info (the `GetContact` operationId).
 func (c *Client) GetContact(ctx context.Context, accountID AccountID, params *GetContactParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetContactRequest(c.Server, accountID, params)
@@ -29818,7 +33175,7 @@ func (c *Client) UnblockContact(ctx context.Context, accountID AccountID, body U
 
 // ListConversations 列出会话
 //
-// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。.
+// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。 Facebook 返回当前同步范围内可发送的个人 E2EE 单聊或可回复的公共主页私信，均使用 type=user。发送时使用同一账号和返回的 conversation_id。过滤后的页面可以为空，has_more 为 true 时仍可继续翻页。.
 //
 // Corresponds with GET /v1/accounts/{account_id}/conversations (the `ListConversations` operationId).
 func (c *Client) ListConversations(ctx context.Context, accountID AccountID, params *ListConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -29833,9 +33190,47 @@ func (c *Client) ListConversations(ctx context.Context, accountID AccountID, par
 	return c.Client.Do(req)
 }
 
+// DeleteConversationWithBody 删除会话
+//
+// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+func (c *Client) DeleteConversationWithBody(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteConversationRequestWithBody(c.Server, accountID, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteConversation 删除会话
+//
+// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+func (c *Client) DeleteConversation(ctx context.Context, accountID AccountID, body DeleteConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteConversationRequest(c.Server, accountID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RequestConversationHistoryWithBody 请求补拉会话历史消息
 //
-// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 //
 // Takes any type of body and a specified content type.
 //
@@ -29854,7 +33249,7 @@ func (c *Client) RequestConversationHistoryWithBody(ctx context.Context, account
 
 // RequestConversationHistory 请求补拉会话历史消息
 //
-// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -29873,7 +33268,7 @@ func (c *Client) RequestConversationHistory(ctx context.Context, accountID Accou
 
 // GetConversation 获取会话详情
 //
-// 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
+// WhatsApp 私聊和群聊的 `is_pinned` 表示当前账号的会话置顶状态。状态未知时也返回 `false`。 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
 //
 // Corresponds with GET /v1/accounts/{account_id}/conversations/info (the `GetConversation` operationId).
 func (c *Client) GetConversation(ctx context.Context, accountID AccountID, params *GetConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -30090,7 +33485,7 @@ func (c *Client) PinConversation(ctx context.Context, accountID AccountID, body 
 
 // MarkConversationReadWithBody 标记会话已读
 //
-// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 //
 // Takes any type of body and a specified content type.
 //
@@ -30109,7 +33504,7 @@ func (c *Client) MarkConversationReadWithBody(ctx context.Context, accountID Acc
 
 // MarkConversationRead 标记会话已读
 //
-// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -30498,7 +33893,7 @@ func (c *Client) UpdateGroupInfo(ctx context.Context, accountID AccountID, body 
 
 // ListPosts 列出本账号帖子
 //
-// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
+// 支持 TikTok 当前登录账号的帖子、Facebook 当前登录账号的个人主页时间线；其他渠道返回 501 unsupported_by_provider。 Facebook 时间线可能包含他人在该主页发布的内容，不是首页信息流，也不保证覆盖全部历史。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
 //
 // Corresponds with GET /v1/accounts/{account_id}/posts (the `ListPosts` operationId).
 func (c *Client) ListPosts(ctx context.Context, accountID AccountID, params *ListPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -30515,7 +33910,7 @@ func (c *Client) ListPosts(ctx context.Context, accountID AccountID, params *Lis
 
 // ListPostCommentsWithBody 列出帖子的一级评论
 //
-// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 //
 // Takes any type of body and a specified content type.
 //
@@ -30534,7 +33929,7 @@ func (c *Client) ListPostCommentsWithBody(ctx context.Context, accountID Account
 
 // ListPostComments 列出帖子的一级评论
 //
-// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -30553,7 +33948,7 @@ func (c *Client) ListPostComments(ctx context.Context, accountID AccountID, body
 
 // ReplyPostCommentWithBody 发布一级评论或回复一级评论
 //
-// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 //
 // Takes any type of body and a specified content type.
 //
@@ -30572,7 +33967,7 @@ func (c *Client) ReplyPostCommentWithBody(ctx context.Context, accountID Account
 
 // ReplyPostComment 发布一级评论或回复一级评论
 //
-// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -30591,7 +33986,7 @@ func (c *Client) ReplyPostComment(ctx context.Context, accountID AccountID, body
 
 // GetPostWithBody 获取帖子详情
 //
-// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 //
 // Takes any type of body and a specified content type.
 //
@@ -30610,13 +34005,51 @@ func (c *Client) GetPostWithBody(ctx context.Context, accountID AccountID, conte
 
 // GetPost 获取帖子详情
 //
-// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/accounts/{account_id}/posts/info (the `GetPost` operationId).
 func (c *Client) GetPost(ctx context.Context, accountID AccountID, body GetPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetPostRequest(c.Server, accountID, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAccountProfileWithBody 修改渠道账号本人资料
+//
+// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+func (c *Client) UpdateAccountProfileWithBody(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAccountProfileRequestWithBody(c.Server, accountID, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAccountProfile 修改渠道账号本人资料
+//
+// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+func (c *Client) UpdateAccountProfile(ctx context.Context, accountID AccountID, body UpdateAccountProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAccountProfileRequest(c.Server, accountID, body)
 	if err != nil {
 		return nil, err
 	}
@@ -30701,7 +34134,7 @@ func (c *Client) RefreshAccountRuntime(ctx context.Context, accountID AccountID,
 
 // StartAccountRuntimeWithBody 启动账号运行态
 //
-// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 //
 // Takes any type of body and a specified content type.
 //
@@ -30720,7 +34153,7 @@ func (c *Client) StartAccountRuntimeWithBody(ctx context.Context, accountID Acco
 
 // StartAccountRuntime 启动账号运行态
 //
-// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -30898,7 +34331,7 @@ func (c *Client) RotateAPIKey(ctx context.Context, keyID KeyID, body RotateAPIKe
 
 // CreateCallWithBody 准备主动通话
 //
-// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 //
 // Takes any type of body and a specified content type.
 //
@@ -30917,7 +34350,7 @@ func (c *Client) CreateCallWithBody(ctx context.Context, contentType string, bod
 
 // CreateCall 准备主动通话
 //
-// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -30936,7 +34369,7 @@ func (c *Client) CreateCall(ctx context.Context, body CreateCallJSONRequestBody,
 
 // GetActiveCall 查询账号当前活动通话
 //
-// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
+// 当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
 //
 // Corresponds with GET /v1/calls/active (the `GetActiveCall` operationId).
 func (c *Client) GetActiveCall(ctx context.Context, params *GetActiveCallParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -30953,7 +34386,7 @@ func (c *Client) GetActiveCall(ctx context.Context, params *GetActiveCallParams,
 
 // HangupCallWithBody 挂断指定通话
 //
-// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 //
 // Takes any type of body and a specified content type.
 //
@@ -30972,7 +34405,7 @@ func (c *Client) HangupCallWithBody(ctx context.Context, callID string, contentT
 
 // HangupCall 挂断指定通话
 //
-// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -30991,7 +34424,7 @@ func (c *Client) HangupCall(ctx context.Context, callID string, body HangupCallJ
 
 // SendMessageWithBody 发送消息
 //
-// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 //
 // Takes any type of body and a specified content type.
 //
@@ -31010,7 +34443,7 @@ func (c *Client) SendMessageWithBody(ctx context.Context, contentType string, bo
 
 // SendMessage 发送消息
 //
-// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 //
 // Takes a body of the `application/json` content type.
 //
@@ -31679,8 +35112,19 @@ func NewGetAccountAuthStateRequest(server string, accountID AccountID) (*http.Re
 	return req, nil
 }
 
-// NewCreateAccountAuthSessionRequest constructs an http.Request for the CreateAccountAuthSession method
-func NewCreateAccountAuthSessionRequest(server string, accountID AccountID) (*http.Request, error) {
+// NewCreateAccountAuthSessionRequest calls the generic CreateAccountAuthSession builder with application/json body
+func NewCreateAccountAuthSessionRequest(server string, accountID AccountID, body CreateAccountAuthSessionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAccountAuthSessionRequestWithBody(server, accountID, "application/json", bodyReader)
+}
+
+// NewCreateAccountAuthSessionRequestWithBody constructs an http.Request for the CreateAccountAuthSession method, with any body, and a specified content type
+func NewCreateAccountAuthSessionRequestWithBody(server string, accountID AccountID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -31705,10 +35149,12 @@ func NewCreateAccountAuthSessionRequest(server string, accountID AccountID) (*ht
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -32649,6 +36095,53 @@ func NewListConversationsRequest(server string, accountID AccountID, params *Lis
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewDeleteConversationRequest calls the generic DeleteConversation builder with application/json body
+func NewDeleteConversationRequest(server string, accountID AccountID, body DeleteConversationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDeleteConversationRequestWithBody(server, accountID, "application/json", bodyReader)
+}
+
+// NewDeleteConversationRequestWithBody constructs an http.Request for the DeleteConversation method, with any body, and a specified content type
+func NewDeleteConversationRequestWithBody(server string, accountID AccountID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "account_id", accountID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/accounts/%s/conversations/delete", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -34098,6 +37591,53 @@ func NewGetPostRequestWithBody(server string, accountID AccountID, contentType s
 	return req, nil
 }
 
+// NewUpdateAccountProfileRequest calls the generic UpdateAccountProfile builder with application/json body
+func NewUpdateAccountProfileRequest(server string, accountID AccountID, body UpdateAccountProfileJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAccountProfileRequestWithBody(server, accountID, "application/json", bodyReader)
+}
+
+// NewUpdateAccountProfileRequestWithBody constructs an http.Request for the UpdateAccountProfile method, with any body, and a specified content type
+func NewUpdateAccountProfileRequestWithBody(server string, accountID AccountID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "account_id", accountID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/accounts/%s/profile", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewReconnectAccountRuntimeRequest calls the generic ReconnectAccountRuntime builder with application/json body
 func NewReconnectAccountRuntimeRequest(server string, accountID AccountID, body ReconnectAccountRuntimeJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -35255,7 +38795,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetAccountOperationWithResponse 查询账号计费操作
 	//
-	// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。.
+	// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。 CREATE 操作处于 PENDING 或 PROCESSING 时继续等待，SUCCEEDED 后可启动授权；FAILED 或 REVIEW 时停止自动启动并核查原账号。.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35273,7 +38813,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateAccountWithBodyWithResponse 创建账号
 	//
-	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35282,7 +38822,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateAccountWithResponse 创建账号
 	//
-	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+	// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35307,7 +38847,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateAccountWithBodyWithResponse 更新账号
 	//
-	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35316,7 +38856,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateAccountWithResponse 更新账号
 	//
-	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+	// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35330,14 +38870,23 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/accounts/{account_id}/auth (the `GetAccountAuthState` operationId).
 	GetAccountAuthStateWithResponse(ctx context.Context, accountID AccountID, reqEditors ...RequestEditorFn) (*GetAccountAuthStateResponse, error)
 
-	// CreateAccountAuthSessionWithResponse 创建 Provider 授权会话
+	// CreateAccountAuthSessionWithBodyWithResponse 创建 Provider 授权会话
 	//
-	// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。.
+	// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
-	CreateAccountAuthSessionWithResponse(ctx context.Context, accountID AccountID, reqEditors ...RequestEditorFn) (*CreateAccountAuthSessionResponse, error)
+	CreateAccountAuthSessionWithBodyWithResponse(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAccountAuthSessionResponse, error)
+
+	// CreateAccountAuthSessionWithResponse 创建 Provider 授权会话
+	//
+	// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
+	CreateAccountAuthSessionWithResponse(ctx context.Context, accountID AccountID, body CreateAccountAuthSessionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAccountAuthSessionResponse, error)
 
 	// CancelAccountAuthWithBodyWithResponse 取消授权流程
 	//
@@ -35382,7 +38931,7 @@ type ClientWithResponsesInterface interface {
 
 	// SubmitAccountPasskeyResponseWithBodyWithResponse 提交 Passkey 凭证响应
 	//
-	// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+	// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35391,7 +38940,7 @@ type ClientWithResponsesInterface interface {
 
 	// SubmitAccountPasskeyResponseWithResponse 提交 Passkey 凭证响应
 	//
-	// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+	// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35432,7 +38981,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartAccountQRAuthWithBodyWithResponse 启动二维码授权
 	//
-	// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+	// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35441,7 +38990,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartAccountQRAuthWithResponse 启动二维码授权
 	//
-	// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+	// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35450,12 +38999,16 @@ type ClientWithResponsesInterface interface {
 
 	// ImportAccountAuthSessionWithBodyWithResponse 导入会话授权
 	//
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/accounts/{account_id}/auth/session (the `ImportAccountAuthSession` operationId).
 	ImportAccountAuthSessionWithBodyWithResponse(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportAccountAuthSessionResponse, error)
 
 	// ImportAccountAuthSessionWithResponse 导入会话授权
+	//
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35464,7 +39017,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartAccountAuthWithBodyWithResponse 启动验证码类授权
 	//
-	// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35473,7 +39026,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartAccountAuthWithResponse 启动验证码类授权
 	//
-	// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+	// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35528,6 +39081,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetContactWithResponse 获取联系人详情
 	//
+	// 支持 `whatsapp`、`whatsapp-protocol`、`line`、`twitter`（X）和 `tiktok`。 TikTok 返回昵称 `display_name`、可用的头像 `avatar_url` 和可选的用户名 `extra.username`。 `id` 和 `provider_user_id` 均为 TikTok 用户 ID，`conversation_id` 为空字符串。 X 按用户名查询资料，返回的 `id` 是 X 用户名，`provider_user_id` 和 `conversation_id` 都是该用户的数字 ID 字符串。查询成功仅表示已取得用户资料。
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/accounts/{account_id}/contacts/info (the `GetContact` operationId).
@@ -35572,16 +39127,34 @@ type ClientWithResponsesInterface interface {
 
 	// ListConversationsWithResponse 列出会话
 	//
-	// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。.
+	// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。 Facebook 返回当前同步范围内可发送的个人 E2EE 单聊或可回复的公共主页私信，均使用 type=user。发送时使用同一账号和返回的 conversation_id。过滤后的页面可以为空，has_more 为 true 时仍可继续翻页。.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/accounts/{account_id}/conversations (the `ListConversations` operationId).
 	ListConversationsWithResponse(ctx context.Context, accountID AccountID, params *ListConversationsParams, reqEditors ...RequestEditorFn) (*ListConversationsResponse, error)
 
+	// DeleteConversationWithBodyWithResponse 删除会话
+	//
+	// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+	DeleteConversationWithBodyWithResponse(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteConversationResponse, error)
+
+	// DeleteConversationWithResponse 删除会话
+	//
+	// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+	DeleteConversationWithResponse(ctx context.Context, accountID AccountID, body DeleteConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteConversationResponse, error)
+
 	// RequestConversationHistoryWithBodyWithResponse 请求补拉会话历史消息
 	//
-	// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+	// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35590,7 +39163,7 @@ type ClientWithResponsesInterface interface {
 
 	// RequestConversationHistoryWithResponse 请求补拉会话历史消息
 	//
-	// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+	// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35599,7 +39172,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetConversationWithResponse 获取会话详情
 	//
-	// 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
+	// WhatsApp 私聊和群聊的 `is_pinned` 表示当前账号的会话置顶状态。状态未知时也返回 `false`。 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35692,7 +39265,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarkConversationReadWithBodyWithResponse 标记会话已读
 	//
-	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35701,7 +39274,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarkConversationReadWithResponse 标记会话已读
 	//
-	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+	// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35868,7 +39441,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListPostsWithResponse 列出本账号帖子
 	//
-	// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
+	// 支持 TikTok 当前登录账号的帖子、Facebook 当前登录账号的个人主页时间线；其他渠道返回 501 unsupported_by_provider。 Facebook 时间线可能包含他人在该主页发布的内容，不是首页信息流，也不保证覆盖全部历史。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -35877,7 +39450,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListPostCommentsWithBodyWithResponse 列出帖子的一级评论
 	//
-	// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+	// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35886,7 +39459,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListPostCommentsWithResponse 列出帖子的一级评论
 	//
-	// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+	// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35895,7 +39468,7 @@ type ClientWithResponsesInterface interface {
 
 	// ReplyPostCommentWithBodyWithResponse 发布一级评论或回复一级评论
 	//
-	// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+	// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35904,7 +39477,7 @@ type ClientWithResponsesInterface interface {
 
 	// ReplyPostCommentWithResponse 发布一级评论或回复一级评论
 	//
-	// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+	// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35913,7 +39486,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetPostWithBodyWithResponse 获取帖子详情
 	//
-	// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+	// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35922,12 +39495,30 @@ type ClientWithResponsesInterface interface {
 
 	// GetPostWithResponse 获取帖子详情
 	//
-	// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+	// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/accounts/{account_id}/posts/info (the `GetPost` operationId).
 	GetPostWithResponse(ctx context.Context, accountID AccountID, body GetPostJSONRequestBody, reqEditors ...RequestEditorFn) (*GetPostResponse, error)
+
+	// UpdateAccountProfileWithBodyWithResponse 修改渠道账号本人资料
+	//
+	// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+	UpdateAccountProfileWithBodyWithResponse(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAccountProfileResponse, error)
+
+	// UpdateAccountProfileWithResponse 修改渠道账号本人资料
+	//
+	// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+	UpdateAccountProfileWithResponse(ctx context.Context, accountID AccountID, body UpdateAccountProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAccountProfileResponse, error)
 
 	// ReconnectAccountRuntimeWithBodyWithResponse 重连账号运行态
 	//
@@ -35963,7 +39554,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartAccountRuntimeWithBodyWithResponse 启动账号运行态
 	//
-	// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+	// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -35972,7 +39563,7 @@ type ClientWithResponsesInterface interface {
 
 	// StartAccountRuntimeWithResponse 启动账号运行态
 	//
-	// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+	// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36052,7 +39643,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCallWithBodyWithResponse 准备主动通话
 	//
-	// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+	// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36061,7 +39652,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateCallWithResponse 准备主动通话
 	//
-	// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+	// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36070,7 +39661,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetActiveCallWithResponse 查询账号当前活动通话
 	//
-	// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
+	// 当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -36079,7 +39670,7 @@ type ClientWithResponsesInterface interface {
 
 	// HangupCallWithBodyWithResponse 挂断指定通话
 	//
-	// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+	// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36088,7 +39679,7 @@ type ClientWithResponsesInterface interface {
 
 	// HangupCallWithResponse 挂断指定通话
 	//
-	// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+	// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36097,7 +39688,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendMessageWithBodyWithResponse 发送消息
 	//
-	// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+	// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36106,7 +39697,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendMessageWithResponse 发送消息
 	//
-	// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+	// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -36416,6 +40007,11 @@ func (r ListAccountsResponse) ContentType() string {
 	return ""
 }
 
+// CreateAccountResponse409Headers the declared response headers of an HTTP 409 response for CreateAccount
+type CreateAccountResponse409Headers struct {
+	RetryAfter *int
+}
+
 type CreateAccountResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -36435,11 +40031,13 @@ type CreateAccountResponse struct {
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
 	// JSON409 the response for an HTTP 409 `application/json` response
-	JSON409 *Conflict
+	JSON409 *AccountCreateConflict
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *InternalError
 	// JSON503 the response for an HTTP 503 `application/json` response
 	JSON503 *ServiceUnavailable
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *CreateAccountResponse409Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
@@ -36467,7 +40065,7 @@ func (r CreateAccountResponse) GetJSON401() *Unauthorized {
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r CreateAccountResponse) GetJSON409() *Conflict {
+func (r CreateAccountResponse) GetJSON409() *AccountCreateConflict {
 	return r.JSON409
 }
 
@@ -38466,6 +42064,96 @@ func (r ListConversationsResponse) ContentType() string {
 	return ""
 }
 
+type DeleteConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OkResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Conflict
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorEnvelope
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *UnsupportedByProvider
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *BadGateway
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteConversationResponse) GetJSON200() *OkResult {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteConversationResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteConversationResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteConversationResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteConversationResponse) GetJSON409() *Conflict {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteConversationResponse) GetJSON500() *ErrorEnvelope {
+	return r.JSON500
+}
+
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r DeleteConversationResponse) GetJSON501() *UnsupportedByProvider {
+	return r.JSON501
+}
+
+// GetJSON502 returns the response for an HTTP 502 `application/json` response
+func (r DeleteConversationResponse) GetJSON502() *BadGateway {
+	return r.JSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RequestConversationHistoryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -40020,6 +43708,8 @@ type GetGroupInviteCodeResponse struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorEnvelope
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *NotFound
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -40052,6 +43742,11 @@ func (r GetGroupInviteCodeResponse) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r GetGroupInviteCodeResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetGroupInviteCodeResponse) GetJSON403() *ErrorEnvelope {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -41051,6 +44746,124 @@ func (r GetPostResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAccountProfileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// ClientRequestID 当客户端请求头传入合法 `X-Request-Id` 时回显。
+		ClientRequestID *string                    `json:"client_request_id,omitempty"`
+		Data            AccountProfileUpdateResult `json:"data"`
+
+		// RequestID 服务端生成的请求 ID。
+		RequestID *string `json:"request_id,omitempty"`
+	}
+	// JSON207 the response for an HTTP 207 `application/json` response
+	JSON207 *struct {
+		// ClientRequestID 当客户端请求头传入合法 `X-Request-Id` 时回显。
+		ClientRequestID *string                    `json:"client_request_id,omitempty"`
+		Data            AccountProfileFieldResults `json:"data"`
+
+		// RequestID 服务端生成的请求 ID。
+		RequestID *string `json:"request_id,omitempty"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthorized
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorEnvelope
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *UnsupportedByProvider
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *BadGateway
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON200() *struct {
+	// ClientRequestID 当客户端请求头传入合法 `X-Request-Id` 时回显。
+	ClientRequestID *string                    `json:"client_request_id,omitempty"`
+	Data            AccountProfileUpdateResult `json:"data"`
+
+	// RequestID 服务端生成的请求 ID。
+	RequestID *string `json:"request_id,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON207 returns the response for an HTTP 207 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON207() *struct {
+	// ClientRequestID 当客户端请求头传入合法 `X-Request-Id` 时回显。
+	ClientRequestID *string                    `json:"client_request_id,omitempty"`
+	Data            AccountProfileFieldResults `json:"data"`
+
+	// RequestID 服务端生成的请求 ID。
+	RequestID *string `json:"request_id,omitempty"`
+} {
+	return r.JSON207
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON400() *BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON401() *Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON409() *ErrorEnvelope {
+	return r.JSON409
+}
+
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON501() *UnsupportedByProvider {
+	return r.JSON501
+}
+
+// GetJSON502 returns the response for an HTTP 502 `application/json` response
+func (r UpdateAccountProfileResponse) GetJSON502() *BadGateway {
+	return r.JSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAccountProfileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAccountProfileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAccountProfileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAccountProfileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -42180,6 +45993,8 @@ type PinMessageResponse struct {
 	JSON400 *BadRequest
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorEnvelope
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Conflict
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -42203,6 +46018,11 @@ func (r PinMessageResponse) GetJSON400() *BadRequest {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r PinMessageResponse) GetJSON401() *Unauthorized {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r PinMessageResponse) GetJSON403() *ErrorEnvelope {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -43120,7 +46940,7 @@ func (r UpdateWorkspaceResponse) ContentType() string {
 
 // GetAccountOperationWithResponse 查询账号计费操作
 //
-// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。.
+// 只返回当前 API Key 工作区的安全业务结果。REVIEW 表示结果尚未确认，不代表已经退款。 创建成功后应复用原账号并查询本操作；没有提供幂等键的后续请求会视为新的建号。 CREATE 操作处于 PENDING 或 PROCESSING 时继续等待，SUCCEEDED 后可启动授权；FAILED 或 REVIEW 时停止自动启动并核查原账号。.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43150,7 +46970,7 @@ func (c *ClientWithResponses) ListAccountsWithResponse(ctx context.Context, para
 
 // CreateAccountWithBodyWithResponse 创建账号
 //
-// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43165,7 +46985,7 @@ func (c *ClientWithResponses) CreateAccountWithBodyWithResponse(ctx context.Cont
 
 // CreateAccountWithResponse 创建账号
 //
-// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 同一工作区同步建号执行中，第二笔请求立即返回 409 wallet_account_creation_in_progress（20030）；请等待前一笔完成。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。.
+// `region` 表示默认网络出口地区；指定自定义 `proxy` 时沿用原代理规则。已有账号不会因默认分配策略调整而迁移。 额度和余额模式没有合格默认容量时可能返回 409 `egress_region_unavailable`（20031）；配置暂不可确认返回 409 `egress_configuration_pending`（20032）；默认分配暂时关闭返回 503 `network_maintenance`（20035）。 额度模式创建不提供请求去重或历史结果重放；响应结果不明时请先核对账号列表，避免重复创建。 额度模式兼容原请求；余额模式直接创建，在同一事务内按当前梯度核价并扣款，不需要报价接口。 余额模式优先使用所选地区的直连容量；没有直连候选且未指定自定义 `proxy` 时，Telegram、WhatsApp 和 WhatsApp Protocol TCP 可使用已启用的平台代理补充。未开放的渠道仍沿用原分配规则。 代理分配与核价扣款原子提交；分配竞争或配置不可用不会自动改选其他候选。删除或退款完成不保证该地区立即有新容量。 额度和余额模式的短暂创建竞争会有限等待；超过等待上限仍繁忙时，同工作区余额建号竞争返回 409 wallet_account_creation_in_progress（20030），地区分配竞争返回 409 account_allocation_busy（20011），均附带 Retry-After: 1，建议稍后重试。 Idempotency-Key 可选。同工作区同键同参数返回原账号和周期，不重复扣款；同键异请求返回冲突。 未传幂等键时，前一笔完成后的再次请求视为新建号；调用方负责避免重复提交。 有键重试返回首次创建的安全身份与周期快照，即使账号随后删除也不会再次建号或扣款；当前状态请查询原操作。 新建事务提交后计时 720 小时，必要配置异步执行；返回账号不代表已完成渠道授权。 无需额外配置的余额账号在创建响应返回前完成 CREATE 操作；需要配置的账号通过 data.billing.operation_id 查询 GET /v1/account-operations/{operation_id}，等待 data.state=SUCCEEDED 后再启动授权。 billing.state=ACTIVE 仅表示计费周期有效，不代表 CREATE 操作完成；初始化期间启动授权返回 409 wallet_account_creation_in_progress（20030），等待完成后复用原账号重试，不要重新建号。 未扫码、重新授权、掉线和重连均不重新扣款或重置周期。本版不执行自动续费或到期停服。 余额不足返回 409 wallet_insufficient_funds（20023）；同键异请求返回 409 wallet_idempotency_conflict（20024）。 新消费关闭返回 409 wallet_workspace_disabled（20022）；资金或配置不可用返回 503 wallet_unavailable（20028）。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43208,7 +47028,7 @@ func (c *ClientWithResponses) GetAccountWithResponse(ctx context.Context, accoun
 
 // UpdateAccountWithBodyWithResponse 更新账号
 //
-// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43223,7 +47043,7 @@ func (c *ClientWithResponses) UpdateAccountWithBodyWithResponse(ctx context.Cont
 
 // UpdateAccountWithResponse 更新账号
 //
-// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
+// 实际改变 `auth_mode` 时，请求体必须仅包含该字段，目标模式必须为该渠道支持的方式。 同一账号须串行切换：先暂停授权（含二维码轮询）、运行、配置及删除操作并等待在途请求处理结束，切换完成后再继续；切换不能撤回已发给渠道的请求。 实际变更 `provider` 时也须暂停同账号其他业务操作并等待在途请求处理结束；变更请求处理结束且结果确认后再恢复。失败或超时导致处理状态或结果不确定时保持暂停，先确认后继续。原样回传当前 `provider` 不增加该串行要求。 切换至 `code` 前须先保存手机号；缺少手机号返回 400 `auth_mode_phone_required`。 Telegram、WhatsApp 实际切换会清除旧会话，包括已授权会话；完成后旧授权会话记录统一为 `cancelled`，临时材料清空，调用方应重新授权。 成功后保存目标模式，授权状态为 `pending_auth`，运行状态为 `stopped`；不自动启动授权或连接。 提交与当前相同的模式保留当前授权进度和临时材料，不重启授权；其他字段仍按普通部分更新处理。 清理失败时不提交目标模式，但远端会话可能已经清除；可重试仅包含同一目标 `auth_mode` 的 PATCH。 清理失败或切换结果未确认（包括超时）时仍须暂停上述操作，直到同一目标模式切换完成；提交当前模式的无操作成功不表示未决切换已完成。 请求明确在参数校验阶段被拒绝且没有此前未完成的切换时，可修正参数或补齐配置后重新发起。 切换冲突返回 409 `provider_not_ready`。成功响应继续使用原账号结构，授权状态通过既有授权查询读取。 TikTok 账号更新无法安全完成或被中断时返回 502 provider_unavailable。 TikTok 支持普通配置更新；扫码与 session 模式不能原地切换。 收到该错误后先重新查询账号状态，再决定是否重新提交更新。.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43249,15 +47069,30 @@ func (c *ClientWithResponses) GetAccountAuthStateWithResponse(ctx context.Contex
 	return ParseGetAccountAuthStateResponse(rsp)
 }
 
-// CreateAccountAuthSessionWithResponse 创建 Provider 授权会话
+// CreateAccountAuthSessionWithBodyWithResponse 创建 Provider 授权会话
 //
-// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。.
+// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
-func (c *ClientWithResponses) CreateAccountAuthSessionWithResponse(ctx context.Context, accountID AccountID, reqEditors ...RequestEditorFn) (*CreateAccountAuthSessionResponse, error) {
-	rsp, err := c.CreateAccountAuthSession(ctx, accountID, reqEditors...)
+func (c *ClientWithResponses) CreateAccountAuthSessionWithBodyWithResponse(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAccountAuthSessionResponse, error) {
+	rsp, err := c.CreateAccountAuthSessionWithBody(ctx, accountID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAccountAuthSessionResponse(rsp)
+}
+
+// CreateAccountAuthSessionWithResponse 创建 Provider 授权会话
+//
+// 为当前账号创建短期有效的 Provider 授权会话，并返回可在浏览器中打开的 `authorize_url`。当前仅支持使用 `qrcode` 授权模式的 WhatsApp 账号。 创建与授权模式切换冲突时返回 `409 provider_not_ready`，重新查询当前模式后再重试。 使用旧字段 `return_url` 或传入无效的 HTTPS 回跳地址时返回 `400 invalid_request`。.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/accounts/{account_id}/auth-sessions (the `CreateAccountAuthSession` operationId).
+func (c *ClientWithResponses) CreateAccountAuthSessionWithResponse(ctx context.Context, accountID AccountID, body CreateAccountAuthSessionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAccountAuthSessionResponse, error) {
+	rsp, err := c.CreateAccountAuthSession(ctx, accountID, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -43337,7 +47172,7 @@ func (c *ClientWithResponses) ConfirmAccountPasskeyWithResponse(ctx context.Cont
 
 // SubmitAccountPasskeyResponseWithBodyWithResponse 提交 Passkey 凭证响应
 //
-// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43352,7 +47187,7 @@ func (c *ClientWithResponses) SubmitAccountPasskeyResponseWithBodyWithResponse(c
 
 // SubmitAccountPasskeyResponseWithResponse 提交 Passkey 凭证响应
 //
-// 向当前账号的授权流程提交浏览器生成的 WebAuthn 凭证响应。 `webauthn_response` 必须是完整凭证响应序列化后的 JSON 字符串。当前仅支持 使用 `qrcode` 授权模式的 WhatsApp 账号。只有 Provider 明确拒绝输入时才恢复上一可操作步骤。.
+// 提交完整的 WebAuthn 凭证响应 JSON 字符串，仅适用于 WhatsApp 扫码授权。结果未知时先查询进度；收到 30021 时重新扫码。完成授权但仍未连接时显式启动运行态。.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43423,7 +47258,7 @@ func (c *ClientWithResponses) CheckAccountQRAuthWithResponse(ctx context.Context
 
 // StartAccountQRAuthWithBodyWithResponse 启动二维码授权
 //
-// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43438,7 +47273,7 @@ func (c *ClientWithResponses) StartAccountQRAuthWithBodyWithResponse(ctx context
 
 // StartAccountQRAuthWithResponse 启动二维码授权
 //
-// TikTok 可在 body 临时传入 Boolean enable_comment 覆盖账号配置；缺省 false，非法类型返回 400 invalid_request。 显式启动或继续二维码授权。WhatsApp Provider 返回 `init` 或尚未生成二维码时， 响应保持 `pending`，不会伪装成可扫码状态。 Provider 已进入 Passkey 时会继续现有流程；响应只保留标准 `auth_payload`， 不返回 Provider 原始 `code`、`info` 或二维码兼容字段。.
+// 显式启动或继续扫码授权。余额账号初始化完成后再发起授权。等待二维码或继续当前 Passkey 步骤；超时后先查询当前授权进度。授权完成但尚未连接时，显式启动运行态。.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43453,6 +47288,8 @@ func (c *ClientWithResponses) StartAccountQRAuthWithResponse(ctx context.Context
 
 // ImportAccountAuthSessionWithBodyWithResponse 导入会话授权
 //
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/accounts/{account_id}/auth/session (the `ImportAccountAuthSession` operationId).
@@ -43465,6 +47302,8 @@ func (c *ClientWithResponses) ImportAccountAuthSessionWithBodyWithResponse(ctx c
 }
 
 // ImportAccountAuthSessionWithResponse 导入会话授权
+//
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43479,7 +47318,7 @@ func (c *ClientWithResponses) ImportAccountAuthSessionWithResponse(ctx context.C
 
 // StartAccountAuthWithBodyWithResponse 启动验证码类授权
 //
-// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43494,7 +47333,7 @@ func (c *ClientWithResponses) StartAccountAuthWithBodyWithResponse(ctx context.C
 
 // StartAccountAuthWithResponse 启动验证码类授权
 //
-// 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
+// 余额账号尚在初始化时返回 409 wallet_account_creation_in_progress（20030），不会推进授权状态。查询创建响应 billing.operation_id 对应的账号操作，等待 SUCCEEDED 后使用原账号重试。 启动 `auth_mode=code` 的授权流程。通常发送 `{}`，手机号从账号的 `provider_data.phone` 读取。 WhatsApp 手机号配对从 `data.verify_code` 读取配对码，交由用户在手机端输入， 不调用 `/auth/code`。Telegram 等待用户收到验证码后调用 `/auth/code`， 如需二次密码再调用 `/auth/password`。 `awaiting_code` 仅表示等待用户操作，不代表授权成功；通过 `GET /auth` 查询后续授权状态，并在发送消息前确认账号连接可用。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43591,6 +47430,8 @@ func (c *ClientWithResponses) ListContactBlocklistWithResponse(ctx context.Conte
 
 // GetContactWithResponse 获取联系人详情
 //
+// 支持 `whatsapp`、`whatsapp-protocol`、`line`、`twitter`（X）和 `tiktok`。 TikTok 返回昵称 `display_name`、可用的头像 `avatar_url` 和可选的用户名 `extra.username`。 `id` 和 `provider_user_id` 均为 TikTok 用户 ID，`conversation_id` 为空字符串。 X 按用户名查询资料，返回的 `id` 是 X 用户名，`provider_user_id` 和 `conversation_id` 都是该用户的数字 ID 字符串。查询成功仅表示已取得用户资料。
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/accounts/{account_id}/contacts/info (the `GetContact` operationId).
@@ -43671,7 +47512,7 @@ func (c *ClientWithResponses) UnblockContactWithResponse(ctx context.Context, ac
 
 // ListConversationsWithResponse 列出会话
 //
-// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。.
+// WhatsApp 未提供 label_id 时返回“特别关注”会话，提供时返回指定标签成员；其他 Provider 使用各自的默认会话语义。 Twitter 仅返回用户会话；next_cursor 是不透明值，has_more 为 true 时调用方应将其原样用于下一页，分页结束时 has_more 为 false 且不返回 next_cursor。格式非法或不完整的 cursor 返回 400 provider_invalid_request。 Facebook 返回当前同步范围内可发送的个人 E2EE 单聊或可回复的公共主页私信，均使用 type=user。发送时使用同一账号和返回的 conversation_id。过滤后的页面可以为空，has_more 为 true 时仍可继续翻页。.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43684,9 +47525,39 @@ func (c *ClientWithResponses) ListConversationsWithResponse(ctx context.Context,
 	return ParseListConversationsResponse(rsp)
 }
 
+// DeleteConversationWithBodyWithResponse 删除会话
+//
+// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+func (c *ClientWithResponses) DeleteConversationWithBodyWithResponse(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteConversationResponse, error) {
+	rsp, err := c.DeleteConversationWithBody(ctx, accountID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteConversationResponse(rsp)
+}
+
+// DeleteConversationWithResponse 删除会话
+//
+// 当前仅支持 WhatsApp（`whatsapp`），后续将扩展至其他渠道。 支持删除当前 WhatsApp 账号的私聊和群聊。请传入选中会话的完整 WhatsApp JID。 渠道拒绝会话 JID 时返回 HTTP 400，错误码为 `provider_invalid_request`。 删除仅作用于当前账号的会话，保留媒体和群成员关系。 HTTP 200 表示删除同步请求已发出。设备侧的删除状态可结合 `conversation.deleted` 事件观察。 请求超时或结果未知时，请先核对会话状态，再决定是否重新发起删除。
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/accounts/{account_id}/conversations/delete (the `DeleteConversation` operationId).
+func (c *ClientWithResponses) DeleteConversationWithResponse(ctx context.Context, accountID AccountID, body DeleteConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteConversationResponse, error) {
+	rsp, err := c.DeleteConversation(ctx, accountID, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteConversationResponse(rsp)
+}
+
 // RequestConversationHistoryWithBodyWithResponse 请求补拉会话历史消息
 //
-// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43701,7 +47572,7 @@ func (c *ClientWithResponses) RequestConversationHistoryWithBodyWithResponse(ctx
 
 // RequestConversationHistoryWithResponse 请求补拉会话历史消息
 //
-// 仅支持 provider=whatsapp 的私聊，不包含 whatsapp-protocol；使用同一会话中一条原生内容消息的完整 before 请求更早的历史。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
+// 支持 WhatsApp 和 TikTok 私聊。WhatsApp 使用同一条原生内容消息的完整位置。TikTok 首次传会话项的 history_cursor 至 before.cursor，续页传历史回调的 data.history.next_cursor。 account_id 必须是单个非空路径段，不能包含空白或斜杠（包括编码斜杠）；入口账号参数校验失败返回 400 invalid_request。 HTTP 202 和 data.status=accepted 仅表示补拉请求已受理，不同步返回消息，也不表示历史已经拉取完成。 先订阅 conversation.history，再发起请求；可用历史批次通过该事件异步返回，并携带 data.history.source=on_demand。 顶层 request_id 仅用于本次 HTTP 请求排障，不是补拉任务 ID，不能用于关联后续回调；一次请求可能对应多个、重复或晚到的批次，也可能没有回调。 WhatsApp 继续补拉时，从已收到的原生内容消息中选择最早且 id、sent_at、direction 完整的消息构造 before。 type=call 的合成通话记录不能作为锚点；即使三个字段完整，合成记录 ID 也不是原生消息 ID。before 不增加 type 字段，由调用方选择消息时排除通话记录。 WhatsApp 不提供下一页游标或完成状态；不能根据空批次、消息少于 limit 或等待超时判断历史已到底，HTTP 超时后也可能收到回调，不应自动重试。 TikTok 游标无效或不属于当前账号、会话时返回 400 invalid_request。WhatsApp 群聊和频道返回 400 unsupported_conversation_type；其他渠道返回 501 unsupported_by_provider。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43716,7 +47587,7 @@ func (c *ClientWithResponses) RequestConversationHistoryWithResponse(ctx context
 
 // GetConversationWithResponse 获取会话详情
 //
-// 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
+// WhatsApp 私聊和群聊的 `is_pinned` 表示当前账号的会话置顶状态。状态未知时也返回 `false`。 查询目标会话详情。WhatsApp 群明确不存在或当前账号未参与该群时，返回 HTTP 404， `error.code` 为 `conversation_not_found`；`error.numeric_code` 分别为 `34004`（群不存在） 或 `34011`（账号未参与该群）。这类错误不应按临时网关故障自动重试。 未知上游业务失败、网络异常和超时仍返回 HTTP 502。
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -43887,7 +47758,7 @@ func (c *ClientWithResponses) PinConversationWithResponse(ctx context.Context, a
 
 // MarkConversationReadWithBodyWithResponse 标记会话已读
 //
-// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -43902,7 +47773,7 @@ func (c *ClientWithResponses) MarkConversationReadWithBodyWithResponse(ctx conte
 
 // MarkConversationReadWithResponse 标记会话已读
 //
-// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。
+// 按账号所属渠道校验已读目标。Telegram 必须提供单个 up_to_message_id， 来自当前账号在该会话收到的消息，例如 message.received 的 data.message.id，且 data.message.direction=inbound；不能使用发送响应的 data.message_id 或事件顶层 id。 将当前账号在该会话中截至该消息（含自身及此前消息）的记录标为已读； 不支持省略消息 ID 标记整个会话，也不支持非空 up_to_message_sender_id。 WhatsApp 的消息级已读须成对提供非空 up_to_message_id 和 up_to_message_sender_id； 省略两者，或两者去除首尾空白后均为空时，标记整个会话。成功返回 data.ok=true；本次操作不查询对方已读状态，也不新增 Webhook 事件。 WhatsApp 语音实际开始播放时可传 receipt_type=played，须成对提供目标消息 ID 和原消息发送者。 播放回执依赖渠道能力；旧版渠道按普通已读处理。data.ok=true 表示请求处理成功，无法据此确认对端显示已播放。 渠道返回的播放回执通过 message.read Webhook 投递，data.event.receipt_type 为 played；有效渠道时间由 data.message.played_at 提供。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44207,7 +48078,7 @@ func (c *ClientWithResponses) UpdateGroupInfoWithResponse(ctx context.Context, a
 
 // ListPostsWithResponse 列出本账号帖子
 //
-// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
+// 支持 TikTok 当前登录账号的帖子、Facebook 当前登录账号的个人主页时间线；其他渠道返回 501 unsupported_by_provider。 Facebook 时间线可能包含他人在该主页发布的内容，不是首页信息流，也不保证覆盖全部历史。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 归属或分页核验未完成返回可重试失败，不能视为资源不存在。 has_more=true 时提供 next_cursor；末页 has_more=false 并省略 next_cursor。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他读取失败返回 502 list_posts_failed（39002）。.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44222,7 +48093,7 @@ func (c *ClientWithResponses) ListPostsWithResponse(ctx context.Context, account
 
 // ListPostCommentsWithBodyWithResponse 列出帖子的一级评论
 //
-// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44237,7 +48108,7 @@ func (c *ClientWithResponses) ListPostCommentsWithBodyWithResponse(ctx context.C
 
 // ListPostCommentsWithResponse 列出帖子的一级评论
 //
-// 仅支持 TikTok 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
+// 支持 TikTok、Facebook 当前登录账号；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询帖子列表或详情；目标是否可访问由渠道结果决定。 非法字段、null、空白 ID、分页范围错误返回 400 invalid_request（10000）。limit 默认 20，范围 1–50。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）。 分页核验未完成返回可重试失败，不能视为资源不存在。 第三方 post_id 放在 JSON body，不要求帖子属于当前账号。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL。评论 id 使用返回的完整字符串，不使用 legacy ID。 仅保证一级评论，不提供完整回复分页。空列表为 []，has_more=false 时省略 next_cursor。 Facebook 保持账号可见的默认排序，可能经过相关性筛选；末页不代表远端全部评论均已获取。返回的 post_id 可为核验后的规范数字 ID。 读取失败保留既有 provider 错误分类；其他读取失败返回 502 list_post_comments_failed（39003）。.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44252,7 +48123,7 @@ func (c *ClientWithResponses) ListPostCommentsWithResponse(ctx context.Context, 
 
 // ReplyPostCommentWithBodyWithResponse 发布一级评论或回复一级评论
 //
-// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44267,7 +48138,7 @@ func (c *ClientWithResponses) ReplyPostCommentWithBodyWithResponse(ctx context.C
 
 // ReplyPostCommentWithResponse 发布一级评论或回复一级评论
 //
-// 仅支持 TikTok；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
+// 支持 TikTok、Facebook；省略 comment_id 时发布一级评论，提供非空白字符串 comment_id 时回复指定的一级评论。其他渠道返回 501 unsupported_by_provider。 不要求帖子属于当前账号；发布或回复无需先查询帖子列表、详情或评论。 接口不预先确认帖子可访问性、评论所属帖子或层级；调用方应提供目标帖子的一级评论 ID。实际是否允许评论或回复由渠道结果决定，不保证任意帖子都可写入。 第三方 post_id、可选 comment_id 和必填 text 放在 JSON body；正文保留实际发送的原文。 comment_id 只有省略字段才表示发布一级评论；显式空串、纯空白、null 或非字符串仍返回 400 invalid_request（10000），不会改为发布一级评论。 TikTok 的 post_id 须为无前导零的正十进制整数字符串；不符合渠道格式时返回 400 provider_invalid_request，comment_id 沿用非空字符串要求。 Facebook 的 post_id 支持 1–31 位无前导零的正十进制字符串或 pfbid 后跟 10–200 位字母数字，不接受 URL；comment_id 使用评论列表返回的完整 id（包括 +、/、=），不使用 legacy ID。仅支持文字，最多 16000 个 Unicode 字符；不支持附件。可选 comment.post_id 可为核验后的规范数字 ID。 账号不存在或不属于当前工作空间返回 404 account_not_found（20020）；非法参数返回 400 invalid_request（10000）。 200 data.status=accepted 表示请求已被接受，不表示已展示、送达或一定收到 Webhook；仅可靠取得新评论时附带 comment。 发布一级评论的 comment 不含 parent_comment_id；回复的 comment.parent_comment_id 对应本次请求的 comment_id。 写入后超时、断连或无法确认回执时结果未知，不自动重发；读取未找到评论或回复不能证明此前未创建。 写入前的 provider_not_ready、provider_invalid_request、provider_unavailable 分类保持不变；已确认的业务拒绝保留 provider_invalid_request。 写入后无法确认回执（如超时、断连）返回 502 reply_post_comment_failed（39004），结果可能未知；不自动重试写入。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44282,7 +48153,7 @@ func (c *ClientWithResponses) ReplyPostCommentWithResponse(ctx context.Context, 
 
 // GetPostWithBodyWithResponse 获取帖子详情
 //
-// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44297,7 +48168,7 @@ func (c *ClientWithResponses) GetPostWithBodyWithResponse(ctx context.Context, a
 
 // GetPostWithResponse 获取帖子详情
 //
-// 仅支持 TikTok；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 账号不在当前工作空间返回 404 account_not_found（20020）；可靠确认帖子不存在时返回 404 post_not_found（39000）。 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。 只有可靠取得与请求帖子 ID 一致的资源后才返回标准 Post；上游异常返回失败，不返回部分详情。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
+// 支持 TikTok、Facebook；其他渠道返回 501 unsupported_by_provider。 可直接提交已知 post_id，无需先查询本账号帖子列表。目标是否可访问由渠道结果决定，不保证其他账号的帖子可读取。 JSON body 必填非空字符串 post_id，不接受 null、未知字段或重复键；非法请求返回 400 invalid_request（10000）。 TikTok 的 post_id 须为无前导零的正十进制整数字符串，按原值传递；不符合渠道格式时返回 400 provider_invalid_request。 Facebook 的 post_id 支持无前导零的 1–31 位正十进制字符串，或 pfbid 后跟 10–200 位字母数字；不接受 URL。使用 pfbid 时，响应 id 可为核验后的规范数字 ID。 账号不在当前工作空间返回 404 account_not_found（20020）；TikTok 可靠确认帖子不存在时返回 404 post_not_found（39000）。 TikTok 当前账号无法访问目标时返回 403 post_inaccessible（39005），不能据此判断具体是登录、权限还是资源归属原因，也不能视为不存在。Facebook 读取不到目标或无法核验访问结果时返回读取失败，不据此断言帖子不存在。 只有可靠核验目标资源后才返回标准 Post；上游异常返回失败，不返回部分详情。Facebook 缺失的作者、创建时间等可选字段省略。 现有可选字段仅在可靠取得时提供，不新增帖子媒体或统计计数。 读取失败保留 provider_not_ready、provider_invalid_request、provider_unavailable 分类；其他详情读取失败返回 502 get_post_failed（39006）。.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44308,6 +48179,36 @@ func (c *ClientWithResponses) GetPostWithResponse(ctx context.Context, accountID
 		return nil, err
 	}
 	return ParseGetPostResponse(rsp)
+}
+
+// UpdateAccountProfileWithBodyWithResponse 修改渠道账号本人资料
+//
+// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+func (c *ClientWithResponses) UpdateAccountProfileWithBodyWithResponse(ctx context.Context, accountID AccountID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAccountProfileResponse, error) {
+	rsp, err := c.UpdateAccountProfileWithBody(ctx, accountID, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAccountProfileResponse(rsp)
+}
+
+// UpdateAccountProfileWithResponse 修改渠道账号本人资料
+//
+// 当前仅支持 WhatsApp 协议号（`whatsapp-protocol`）。账号须在线，修改昵称还须使用主设备会话。 至少提交 `display_name`、`avatar_url` 中的一项；省略的字段保持原值。请求格式或 HTTPS 链接无效时整单拒绝。 修改昵称返回 `sent`，表示请求已发出，业务方可用另一账号确认显示结果。 修改头像返回 `confirmed`，表示渠道已确认写入。客户端显示可能有延迟。 单项提交读取 `data.status`。同时提交时按昵称、头像顺序独立执行，分别读取 `data.display_name` 和 `data.avatar_url`。 账号详情的 `provider_profile` 是独立同步的资料快照。请求超时或结果不明时，先确认渠道侧资料再决定是否重试。
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/accounts/{account_id}/profile (the `UpdateAccountProfile` operationId).
+func (c *ClientWithResponses) UpdateAccountProfileWithResponse(ctx context.Context, accountID AccountID, body UpdateAccountProfileJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAccountProfileResponse, error) {
+	rsp, err := c.UpdateAccountProfile(ctx, accountID, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAccountProfileResponse(rsp)
 }
 
 // ReconnectAccountRuntimeWithBodyWithResponse 重连账号运行态
@@ -44368,7 +48269,7 @@ func (c *ClientWithResponses) RefreshAccountRuntimeWithResponse(ctx context.Cont
 
 // StartAccountRuntimeWithBodyWithResponse 启动账号运行态
 //
-// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44383,7 +48284,7 @@ func (c *ClientWithResponses) StartAccountRuntimeWithBodyWithResponse(ctx contex
 
 // StartAccountRuntimeWithResponse 启动账号运行态
 //
-// TikTok 可在 body 中临时传入 Boolean enable_comment 覆盖账号设置；默认沿用 provider_data.enable_comment，缺省 false。 在线 TikTok 账号重复 start 不保证配置更新，配置变化须通过 reconnect 生效。 HTTP 200 表示启动请求已被接受或由当前状态幂等满足，不等同于账号已经连接成功， 也不保证本次实际调用了 Provider。WhatsApp 在真正启动前会先只读探测 Provider； `client_connect=true` 是强在线证据，即使同一响应带有滞后的 QR/Passkey 标签也返回 `running`；`status=init` 且 `client_connect=false` 返回 `starting`，不推断需要授权。 当 Provider 明确返回需要继续授权的状态时，响应会额外包含 `auth_required=true` 和标准化的 `auth_status`；调用方应转入账号授权接口， 不应把 `runtime_status=disconnected` 当作启动接口失败并反复重试。Provider 已进入 QR 流程但二维码仍在异步生成时，`auth_status` 为 `pending`，不会把 Session 写成无二维码内容的 `awaiting_qr_scan`。其他情况下，共享 Session 已处于 `pending`、 `awaiting_qr_scan` 或 Passkey 进行态时，重复调用只返回当前授权提示，不会 再次启动 Provider 或刷新现有授权流程。
+// 启动账号并返回当前连接状态。HTTP 200 表示请求已受理。若返回 auth_required 和 auth_status，继续当前授权步骤。TikTok session 账号沿用已导入凭证，enable_comment 变化通过重新连接生效。.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44523,7 +48424,7 @@ func (c *ClientWithResponses) RotateAPIKeyWithResponse(ctx context.Context, keyI
 
 // CreateCallWithBodyWithResponse 准备主动通话
 //
-// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44538,7 +48439,7 @@ func (c *ClientWithResponses) CreateCallWithBodyWithResponse(ctx context.Context
 
 // CreateCallWithResponse 准备主动通话
 //
-// 仅 is_beta=true 的内测工作区可用；普通工作区返回 403 beta_feature_not_enabled（41002）。呼入暂未开放，内测资格不会自动开启呼入。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 接通和结束通过 call.answered、call.ended 事件通知；内测工作区可使用通配订阅或逐项订阅，外呼不会产生 call.incoming。
+// 所有工作区均可准备 WhatsApp 单聊语音或视频外呼。 为 WhatsApp 账号准备单聊语音或视频呼叫。创建成功仅表示准备完成，不会立即拨号。 to 与发送消息使用相同的 {id,type} 结构；id 填当前账号下的 conversation_id，type 填会话类型。 首期仅支持 WhatsApp 的 user 目标，id 必须是数字用户标识组成的 @lid 或 @s.whatsapp.net 单聊 JID，最长 128 字符；不支持裸手机号或字符串形式的 to。 group、channel 及其他尚未支持通话的渠道返回 501 unsupported_by_provider；WhatsApp user 目标 JID 无效返回 400 provider_invalid_request。 用户在 expires_at 前打开 join_url，允许麦克风并点击 Start call，媒体连接后才开始拨号。 视频通话的摄像头可选；未允许摄像头时仍可收看远端视频和语音通话。 一个账号最多同时保留一通活跃通话；准备期从创建通话起默认 2 分钟，可由服务端调整，实际截止时间以 expires_at 为准，过期后需重新创建。此期限不限制已接通通话的时长。 join_url 是短期一次性访问链接，应原样传递给预期用户，禁止写入日志或公开分享。 通过 Webhook 显式订阅 call.answered、call.ended 可接收外呼接通和结束事件；内测工作区也可使用通配订阅。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44553,7 +48454,7 @@ func (c *ClientWithResponses) CreateCallWithResponse(ctx context.Context, body C
 
 // GetActiveCallWithResponse 查询账号当前活动通话
 //
-// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
+// 当前账号没有活动通话时返回 200 且 data 为空对象 {}；这不表示通话服务不可用。有活动通话时仅返回通话 ID、状态、方向和媒体类型，不返回链接或凭证。.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44568,7 +48469,7 @@ func (c *ClientWithResponses) GetActiveCallWithResponse(ctx context.Context, par
 
 // HangupCallWithBodyWithResponse 挂断指定通话
 //
-// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44583,7 +48484,7 @@ func (c *ClientWithResponses) HangupCallWithBodyWithResponse(ctx context.Context
 
 // HangupCallWithResponse 挂断指定通话
 //
-// 仅内测工作区可用，普通工作区返回 403 beta_feature_not_enabled（41002）。挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。撤销内测资格前应先结束活动通话并等待准备链接过期；资格撤销不会立即使已发链接失效或强制结束通话。.
+// 挂断当前账号归属的指定通话。存储保留期内重复挂断已结束通话仍返回其终态对象；通话不存在或不属于该账号返回 404 call_not_found。.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44598,7 +48499,7 @@ func (c *ClientWithResponses) HangupCallWithResponse(ctx context.Context, callID
 
 // SendMessageWithBodyWithResponse 发送消息
 //
-// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -44613,7 +48514,7 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 
 // SendMessageWithResponse 发送消息
 //
-// `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
+// X（`twitter`）发送文本、图片和视频时，`to.id` 支持含冒号的会话 ID 或不含冒号的单个用户 ID。 用户 ID 可取自联系人详情的 `provider_user_id`。用户 ID 不接受逗号分隔的列表。 `message.type=sticker` 用于发送贴纸，当前仅 WhatsApp user/group 支持，不包含 whatsapp-protocol。 url/file_url/file_key 恰好提供一个非空来源；本期 WhatsApp 只支持 HTTP(S) url/file_url，file_key、非空 mentions 或不支持的目标返回 501 unsupported_by_provider。 API 按原字节提交 WebP，不设置静态性、像素尺寸或渠道业务大小限制；静态、动画及具体素材兼容性由渠道判定。 本接口仅检查基本 WebP 容器完整性，不解码或转码。下载与暂存的硬资源上限为 10 MiB（10485760 字节），下载最多 15 秒、3 次跳转。 该上限是本接口的资源边界，不代表渠道接受该大小以内的所有素材。accepted 仅表示受理，不保证送达、素材可解码或动画播放效果。 sticker 不允许 text/caption/contacts/poll/link_preview 等其他内容字段，即使为 null 或空值也返回 400 invalid_request。 sticker 的 provider_data 只能省略或为空对象；非对象为 400 invalid_request，非空对象为 400 provider_invalid_request。 支持既有 reply_to.reply_token；无效或无法解封的 token 返回 400 invalid_reply_token。 基本 WebP 容器不完整、不可接受的素材来源地址或超过硬资源上限时，发送前返回 400 provider_invalid_request、numeric_code=36007，表示贴纸尚未发送。 message 提供具体素材校验原因，原因缺失时为 Invalid sticker media；调用方按数字码判断，修正素材或来源地址后再发送。 非空 provider_data、公共结构错误和实际渠道参数拒绝沿用各自分类，实际渠道参数拒绝仍为 400 provider_invalid_request、numeric_code=30001。 贴纸实际发送失败保留既有 HTTP、code、numeric_code 和专属分类提示，提供可用的具体失败原因；上游未提供时沿用默认提示。其他消息类型保持既有行为。 素材获取的 HTTP 故障、超时、存储或其他准备失败返回 500 send_message_failed、numeric_code=36001，message 提供具体准备失败原因，缺失时沿用默认提示；不使用 36007。 sticker 超时或结果不明时不会自动重发；request_id/client_request_id 仅用于追踪，不提供发送幂等保证。 `message.type=poll` 用于创建投票；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 投票必须提供非空白题目、至少两个非空白标题的选项及整数 max_selections（1 到选项数）；原文保持不变。 本项目 WhatsApp 发送策略限制题目最多 255 个 Unicode 字符、选项最多 12 个、每项标题最多 100 个 Unicode 字符，并拒绝完全相同的原文标题；这些不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 投票不支持 reply_to 或非空 mentions；不支持的渠道、目标或组合返回 HTTP 501 unsupported_by_provider。 投票公共结构、null、未知字段或混合载荷错误返回 HTTP 400 invalid_request；违反 WhatsApp 字段策略或提供 provider_data.context_info/extra 返回 HTTP 400 provider_invalid_request。 创建成功沿用发送响应；引用上下文完整时可选返回 data.reply_token，普通文字消息可通过 reply_to.reply_token 引用该投票，无需等待创建回调。 缺少可引用上下文时省略 token，accepted 状态不因此改变；不能用 message_id 或 provider_ref 代替 token。新投票自身仍不支持 reply_to，不提供投票统计或代替账号投票。 超时或响应不完整时发送结果可能未知，先核对实际消息与回调再决定重试。 `message.type=link_preview` 用于发送自定义链接预览；当前仅 WhatsApp 的 user/group 目标支持，不包含 `whatsapp-protocol`。 公共结构要求非空正文和 HTTP(S) 目标链接；WhatsApp 还要求非空标题、图片 URL，以及目标链接原文出现在正文中。 本项目 WhatsApp 发送策略限制标题最多 255 个 Unicode 字符、摘要最多 1024 个 Unicode 字符；这不是其他渠道的公共限制或平台硬性限制声明。 WhatsApp 链接预览不支持 `reply_to` 或非空 `mentions`，不支持的渠道、目标或组合返回 HTTP 501 `unsupported_by_provider`。 公共字段格式错误返回 HTTP 400 `invalid_request`；违反上述 WhatsApp 字段策略或使用覆盖卡片数据的渠道扩展返回 HTTP 400 `provider_invalid_request`。 本接口不抓取目标网页生成预览，调用方提供卡片内容。HTTP 200 / accepted 不表示已送达，也不保证一定收到自同步回调。 `message.type=group_invite` 用于发送 WhatsApp 群邀请卡片。仅支持具备该能力的 `whatsapp` 账号和 user/group 目标。 `to` 指定卡片接收方，`message.group_invite.group_id` 指定受邀加入的群。发送账号须有权获取该群的邀请链接。 `preview_size` 省略时为 `small`，也可传 `large`。预览图由渠道准备，实际样式以接收端显示为准。 无效载荷返回 400 `invalid_request`。无效的接收方 JID 或非空 `provider_data` 返回 400 `provider_invalid_request`。 不支持的账号、目标、`reply_to` 或非空 `mentions` 返回 501 `unsupported_by_provider`。 群邀请发送受理后返回消息 ID，发送响应省略 `reply_token`。结果未知时先核对消息与回执再决定是否重发。 收到实时或历史回调时，按既有 `link_preview` 结构读取邀请链接和标题。 Facebook 公共主页私信仅支持向可回复会话发送文本。使用同一公共主页账号及会话列表返回的 conversation_id 作为 to.id，to.type 为 user。 Facebook 个人 E2EE 发送被明确拒绝时，返回 HTTP 400、`code=provider_invalid_request` 和 `numeric_code=30001`，调用方无需自动重试。 WhatsApp 消息发送被平台明确限制时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30019`。 调用方应按该数字码停止对此类失败的自动重试，确认平台限制解除后再发送。 `whatsapp` 群消息发送被明确拒绝为需要管理员权限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=34012`，`message` 为 `Group administrator privileges are required to send messages to this group`。 调用方应停止自动重试，核实群发言权限和当前账号角色，由群管理员调整权限后再发送。 此错误不表示该群一定是社群公告群，也不确认群设置或账号角色的具体状态；不适用于 `whatsapp-protocol`。 Device API 在 `whatsapp` 发送操作中识别到账号受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=20102`，与该渠道账号受限 Webhook 的数字码一致。调用方应停止该账号的自动发送和重试， 引导用户在官方 WhatsApp 客户端检查并处理限制，恢复正常后再按需重新授权。 此分类不会自动修改账号状态或产生额外回调，不能仅因运行状态为 `running` 恢复发送。 Device API 识别到 `whatsapp-protocol` 账号当前登录受限时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30020`。调用方必须停止自动重试，引导用户前往官方 WhatsApp 客户端检查， 处理完成并重新授权后再恢复发送。上述错误都不表示永久封号，也不能据此认定账号已确认封禁或存在固定恢复期限； 其他发送失败沿用原有错误分类。 Device API 识别到 WhatsApp 账号连接未建立时，返回 HTTP 502、`code=provider_unavailable` 和 `numeric_code=30021`，`message` 保留原始连接错误；此错误不表示已登出或授权失效。 调用方应暂停发送，调用 `POST /v1/accounts/{account_id}/runtime/refresh`，按最新状态恢复连接， 确认 `runtime_status=running` 后再发送。失败请求不会自动重发或重连。 `numeric_code=30010` 的 `message` 在有原因时为 `Provider operation failed: <原始错误原因>`， 没有原因时为 `Provider operation failed`；调用方应按数字码判断，不依赖可变化的文案。
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45053,7 +48954,7 @@ func ParseCreateAccountResponse(rsp *http.Response) (*CreateAccountResponse, err
 		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest Conflict
+		var dest AccountCreateConflict
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -45073,6 +48974,19 @@ func ParseCreateAccountResponse(rsp *http.Response) (*CreateAccountResponse, err
 		}
 		response.JSON503 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers CreateAccountResponse409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil
@@ -46616,6 +50530,81 @@ func ParseListConversationsResponse(rsp *http.Response) (*ListConversationsRespo
 	return response, nil
 }
 
+// ParseDeleteConversationResponse parses an HTTP response from a DeleteConversationWithResponse call
+func ParseDeleteConversationResponse(rsp *http.Response) (*DeleteConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OkResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest UnsupportedByProvider
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest BadGateway
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseRequestConversationHistoryResponse parses an HTTP response from a RequestConversationHistoryWithResponse call
 func ParseRequestConversationHistoryResponse(rsp *http.Response) (*RequestConversationHistoryResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -47886,6 +51875,13 @@ func ParseGetGroupInviteCodeResponse(rsp *http.Response) (*GetGroupInviteCodeRes
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest NotFound
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -48666,6 +52662,95 @@ func ParseGetPostResponse(rsp *http.Response) (*GetPostResponse, error) {
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Conflict
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest UnsupportedByProvider
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest BadGateway
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAccountProfileResponse parses an HTTP response from a UpdateAccountProfileWithResponse call
+func ParseUpdateAccountProfileResponse(rsp *http.Response) (*UpdateAccountProfileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAccountProfileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// ClientRequestID 当客户端请求头传入合法 `X-Request-Id` 时回显。
+			ClientRequestID *string                    `json:"client_request_id,omitempty"`
+			Data            AccountProfileUpdateResult `json:"data"`
+
+			// RequestID 服务端生成的请求 ID。
+			RequestID *string `json:"request_id,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 207:
+		var dest struct {
+			// ClientRequestID 当客户端请求头传入合法 `X-Request-Id` 时回显。
+			ClientRequestID *string                    `json:"client_request_id,omitempty"`
+			Data            AccountProfileFieldResults `json:"data"`
+
+			// RequestID 服务端生成的请求 ID。
+			RequestID *string `json:"request_id,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON207 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorEnvelope
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -49588,6 +53673,13 @@ func ParsePinMessageResponse(rsp *http.Response) (*PinMessageResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest Conflict
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -50493,6 +54585,11 @@ type WebhookInitiatorInterface interface {
 
 	ReceiveMessageLiveLocationUpdatedWebhookEvent(ctx context.Context, targetURL string, body ReceiveMessageLiveLocationUpdatedWebhookEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ReceiveMessagePaymentReceivedWebhookWithBody fires the messagePaymentReceived webhook with any body
+	ReceiveMessagePaymentReceivedWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ReceiveMessagePaymentReceivedWebhook(ctx context.Context, targetURL string, body ReceiveMessagePaymentReceivedWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ReceiveMessagePinUpdatedWebhookWithBody fires the messagePinUpdated webhook with any body
 	ReceiveMessagePinUpdatedWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -50532,6 +54629,21 @@ type WebhookInitiatorInterface interface {
 	ReceivePostCommentCreatedWebhookEventWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	ReceivePostCommentCreatedWebhookEvent(ctx context.Context, targetURL string, body ReceivePostCommentCreatedWebhookEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReceiveQuotedMessageWebhookWithBody fires the quotedMessage webhook with any body
+	ReceiveQuotedMessageWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ReceiveQuotedMessageWebhook(ctx context.Context, targetURL string, body ReceiveQuotedMessageWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReceiveTikTokSharedPostWebhookWithBody fires the tiktokSharedPostReceived webhook with any body
+	ReceiveTikTokSharedPostWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ReceiveTikTokSharedPostWebhook(ctx context.Context, targetURL string, body ReceiveTikTokSharedPostWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReceiveWhatsAppGroupMentionAllWebhookWithBody fires the whatsappGroupMentionAll webhook with any body
+	ReceiveWhatsAppGroupMentionAllWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ReceiveWhatsAppGroupMentionAllWebhook(ctx context.Context, targetURL string, body ReceiveWhatsAppGroupMentionAllWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 func (p *WebhookInitiator) ReceiveAccountAuthFailedWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -51302,6 +55414,30 @@ func (p *WebhookInitiator) ReceiveMessageLiveLocationUpdatedWebhookEvent(ctx con
 	return p.Client.Do(req)
 }
 
+func (p *WebhookInitiator) ReceiveMessagePaymentReceivedWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveMessagePaymentReceivedWebhookWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) ReceiveMessagePaymentReceivedWebhook(ctx context.Context, targetURL string, body ReceiveMessagePaymentReceivedWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveMessagePaymentReceivedWebhookWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
 func (p *WebhookInitiator) ReceiveMessagePinUpdatedWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReceiveMessagePinUpdatedWebhookWebhookRequestWithBody(targetURL, contentType, body)
 	if err != nil {
@@ -51484,6 +55620,78 @@ func (p *WebhookInitiator) ReceivePostCommentCreatedWebhookEventWithBody(ctx con
 
 func (p *WebhookInitiator) ReceivePostCommentCreatedWebhookEvent(ctx context.Context, targetURL string, body ReceivePostCommentCreatedWebhookEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReceivePostCommentCreatedWebhookEventWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) ReceiveQuotedMessageWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveQuotedMessageWebhookWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) ReceiveQuotedMessageWebhook(ctx context.Context, targetURL string, body ReceiveQuotedMessageWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveQuotedMessageWebhookWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) ReceiveTikTokSharedPostWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveTikTokSharedPostWebhookWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) ReceiveTikTokSharedPostWebhook(ctx context.Context, targetURL string, body ReceiveTikTokSharedPostWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveTikTokSharedPostWebhookWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) ReceiveWhatsAppGroupMentionAllWebhookWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveWhatsAppGroupMentionAllWebhookWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) ReceiveWhatsAppGroupMentionAllWebhook(ctx context.Context, targetURL string, body ReceiveWhatsAppGroupMentionAllWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceiveWhatsAppGroupMentionAllWebhookWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -52486,6 +56694,37 @@ func NewReceiveMessageLiveLocationUpdatedWebhookEventWebhookRequestWithBody(targ
 	return req, nil
 }
 
+// NewReceiveMessagePaymentReceivedWebhookWebhookRequest builds a application/json POST request for the messagePaymentReceived webhook
+func NewReceiveMessagePaymentReceivedWebhookWebhookRequest(targetURL string, body ReceiveMessagePaymentReceivedWebhookJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReceiveMessagePaymentReceivedWebhookWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewReceiveMessagePaymentReceivedWebhookWebhookRequestWithBody builds a POST request for the messagePaymentReceived webhook with any body
+func NewReceiveMessagePaymentReceivedWebhookWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewReceiveMessagePinUpdatedWebhookWebhookRequest builds a application/json POST request for the messagePinUpdated webhook
 func NewReceiveMessagePinUpdatedWebhookWebhookRequest(targetURL string, body ReceiveMessagePinUpdatedWebhookJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -52716,6 +56955,99 @@ func NewReceivePostCommentCreatedWebhookEventWebhookRequest(targetURL string, bo
 
 // NewReceivePostCommentCreatedWebhookEventWebhookRequestWithBody builds a POST request for the postCommentCreated webhook with any body
 func NewReceivePostCommentCreatedWebhookEventWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReceiveQuotedMessageWebhookWebhookRequest builds a application/json POST request for the quotedMessage webhook
+func NewReceiveQuotedMessageWebhookWebhookRequest(targetURL string, body ReceiveQuotedMessageWebhookJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReceiveQuotedMessageWebhookWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewReceiveQuotedMessageWebhookWebhookRequestWithBody builds a POST request for the quotedMessage webhook with any body
+func NewReceiveQuotedMessageWebhookWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReceiveTikTokSharedPostWebhookWebhookRequest builds a application/json POST request for the tiktokSharedPostReceived webhook
+func NewReceiveTikTokSharedPostWebhookWebhookRequest(targetURL string, body ReceiveTikTokSharedPostWebhookJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReceiveTikTokSharedPostWebhookWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewReceiveTikTokSharedPostWebhookWebhookRequestWithBody builds a POST request for the tiktokSharedPostReceived webhook with any body
+func NewReceiveTikTokSharedPostWebhookWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReceiveWhatsAppGroupMentionAllWebhookWebhookRequest builds a application/json POST request for the whatsappGroupMentionAll webhook
+func NewReceiveWhatsAppGroupMentionAllWebhookWebhookRequest(targetURL string, body ReceiveWhatsAppGroupMentionAllWebhookJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReceiveWhatsAppGroupMentionAllWebhookWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewReceiveWhatsAppGroupMentionAllWebhookWebhookRequestWithBody builds a POST request for the whatsappGroupMentionAll webhook with any body
+func NewReceiveWhatsAppGroupMentionAllWebhookWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 

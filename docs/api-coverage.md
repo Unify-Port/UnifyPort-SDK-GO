@@ -5,9 +5,9 @@
 This table maps every public Device API `operationId` in `parity/manifest.gen.json` to its Go method
 and reviewed operation policy. The checked-in contract is authoritative for parameters, request and
 response fields, statuses, and schema descriptions. The manifest records generated Go request/response
-types and all 225 component-schema mappings.
+types and all 245 component-schema mappings.
 
-`bash scripts/check-public-docs.sh` fails unless both language tables contain exactly the same 78
+`bash scripts/check-public-docs.sh` fails unless both language tables contain exactly the same 80
 operation IDs as the generated manifest.
 
 | operationId | Go method | Resource | HTTP path | Retry | Classification |
@@ -25,6 +25,7 @@ operation IDs as the generated manifest.
 | `createWebhookEndpoint` | `CreateWebhookEndpoint` | Webhook Endpoints | `POST /v1/webhook-endpoints` | No | write; secret input |
 | `deactivateWebhookEndpoint` | `DeactivateWebhookEndpoint` | Webhook Endpoints | `POST /v1/webhook-endpoints/{endpoint_id}/deactivate` | No | write |
 | `deleteAccount` | `DeleteAccount` | Accounts | `DELETE /v1/accounts/{account_id}` | No | destructive |
+| `deleteConversation` | `DeleteConversation` | Conversations | `POST /v1/accounts/{account_id}/conversations/delete` | No | destructive |
 | `deleteConversationLabel` | `DeleteConversationLabel` | Conversations | `POST /v1/accounts/{account_id}/conversations/labels/delete` | No | destructive |
 | `deleteWebhookEndpoint` | `DeleteWebhookEndpoint` | Webhook Endpoints | `DELETE /v1/webhook-endpoints/{endpoint_id}` | No | destructive |
 | `editMessage` | `EditMessage` | Messages | `POST /v1/messages/edit` | No | write |
@@ -83,6 +84,7 @@ operation IDs as the generated manifest.
 | `unmuteConversation` | `UnmuteConversation` | Conversations | `POST /v1/accounts/{account_id}/conversations/unmute` | No | write |
 | `unpinConversation` | `UnpinConversation` | Conversations | `POST /v1/accounts/{account_id}/conversations/unpin` | No | write |
 | `updateAccount` | `UpdateAccount` | Accounts | `PATCH /v1/accounts/{account_id}` | No | write; secret input; secret output |
+| `updateAccountProfile` | `UpdateAccountProfile` | Accounts | `PATCH /v1/accounts/{account_id}/profile` | No | write; secret input |
 | `updateApiKeyStatus` | `UpdateAPIKeyStatus` | API Keys | `PATCH /v1/api-keys/{key_id}` | No | write |
 | `updateGroupInfo` | `UpdateGroupInfo` | Groups | `POST /v1/accounts/{account_id}/groups/update-info` | No | write |
 | `updateGroupJoinRequests` | `UpdateGroupJoinRequests` | Groups | `POST /v1/accounts/{account_id}/groups/join-requests/update` | No | destructive |

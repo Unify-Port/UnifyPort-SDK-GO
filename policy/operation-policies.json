@@ -41,6 +41,7 @@
     "createWebhookEndpoint": "write",
     "deactivateWebhookEndpoint": "write",
     "deleteAccount": "destructive",
+    "deleteConversation": "destructive",
     "deleteConversationLabel": "destructive",
     "deleteWebhookEndpoint": "destructive",
     "editMessage": "write",
@@ -99,6 +100,7 @@
     "unmuteConversation": "write",
     "unpinConversation": "write",
     "updateAccount": "write",
+    "updateAccountProfile": "write",
     "updateApiKeyStatus": "write",
     "updateGroupInfo": "write",
     "updateGroupJoinRequests": "destructive",
@@ -116,6 +118,7 @@
     "submitAccountAuthPassword",
     "submitAccountPasskeyResponse",
     "updateAccount",
+    "updateAccountProfile",
     "updateWebhookEndpoint"
   ],
   "secretOutput": [

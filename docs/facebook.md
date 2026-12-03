@@ -6,9 +6,11 @@ This source update adds `provider=facebook` to the existing Device API client. I
 
 Create an account with `provider=facebook`, `auth_mode=session` and an available `region`. Submit a short-lived HTTPS `session_url` through `POST /v1/accounts/{account_id}/auth/session`, then inspect `POST /v1/accounts/{account_id}/runtime/refresh`. Imported/authorized session material does not prove the account is running; wait for `runtime_status=running` before sending. Session material and its URL are credentials: keep them out of logs and model input.
 
-Use `GET /v1/accounts/{account_id}/conversations` with `type=user`. It covers the currently synchronized sendable E2EE direct conversations, not full history. Preserve opaque cursors; an empty filtered page with `has_more=true` is not the end. Use its string conversation IDs unchanged for `POST /v1/messages`.
+Use `GET /v1/accounts/{account_id}/conversations` with `type=user`. It covers the currently synchronized sendable personal E2EE conversations and Page conversations, not full history. Preserve opaque cursors; an empty filtered page with `has_more=true` is not the end. Use its string conversation IDs unchanged for `POST /v1/messages`.
 
-Send one text message or one image/video/audio/document/file attachment per request. Groups, channels, QR/code authorization, caption, mentions, quoted replies, conversation detail/write actions, contacts, message actions, posts/comments and calls are outside this channel's initial scope. Existing shared request types do not prove every provider implements every option. `accepted` proves channel acknowledgement, not delivery/read status. Do not automatically resend an uncertain result or extend the retry allowlist.
+Send one text message or one image/video/audio/document/file attachment per request. Groups, channels, QR/code authorization, caption, mentions, quoted replies, conversation detail/write actions, contacts, message actions, calls are outside this channel's initial scope. Existing shared request types do not prove every provider implements every option. `accepted` proves channel acknowledgement, not delivery/read status. Do not automatically resend an uncertain result or extend the retry allowlist.
+
+Each Facebook Page uses a separate account and its Page session. Page messaging supports text. The listed media types apply to personal E2EE messages. The post endpoints support timelines, post details, top-level text comments and replies.
 
 ## Standard Webhooks
 
